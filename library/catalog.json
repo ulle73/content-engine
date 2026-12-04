@@ -1,8 +1,8 @@
 {
  "version": 1,
- "generated": "2026-11-27",
- "count": 1718,
- "verified": 453,
+ "generated": "2026-12-04",
+ "count": 1719,
+ "verified": 454,
  "by_type": {
   "background": 63,
   "caption": 29,
@@ -17,7 +17,7 @@
   "skill": 61,
   "sound": 102,
   "technique": 28,
-  "template": 145,
+  "template": 146,
   "text": 128,
   "tool": 85,
   "transition": 123
@@ -16364,6 +16364,57 @@
     "feed"
    ],
    "path": "library/templates/golfkuponger-golfare-i-stad/README.md",
+   "status": "verified"
+  },
+  {
+   "kit": "golfkuponger",
+   "kit_title": "Golfkuponger – 3D-golfbollen (Blender, Titleist + GK-tryck)",
+   "source": {
+    "name": "Golfkuponger (egen produktion)",
+    "url": "",
+    "license": "Egen modell (Blender, GPL-verktyg; skripten är våra). Titleist-trycket är hämtat ur ett produktfoto; Titleist är ett varumärke som tillhör Acushnet."
+   },
+   "cost": "free",
+   "requires": [
+    "blender 5.2",
+    "python + pillow (masker.py, ark.py)"
+   ],
+   "use": "Läs library/templates/golfkuponger-golfboll3d/README.md. Kör golfboll.py headless i Blender 5.2 med egna vinklar som JSON (angles: [namn, azimut, elevation, brännvidd, fyllnad, bländare]). Bilderna hamnar i work/golfboll3d/out om inget annat anges. Byt logga: lägg ny logga i assets och kör masker.py.",
+   "notes": "Ursprung: work/gk-golfboll-3d (v1 och v2; v2 = nytt dimpelmönster 2026-12-03). Ca 4–5 min per bild i 1600 px/128 samples/subdiv 10 på Radeon 860M (Cycles HIP). Dimpelmönstret görs av dimplar.py (Titleists exakta koordinater är inte offentliga). Skuggfångaren får inte ge studsljus (gör bollen platt). .blend checkas inte in (stor); skriptet återskapar den med \"blend\": sökväg.",
+   "verified_at": "2026-12-03",
+   "preview": {
+    "still": "library/previews/golfkuponger.template.golfboll3d.jpg"
+   },
+   "id": "golfkuponger.template.golfboll3d",
+   "name": "3D-golfbollen – fotorealistisk boll med GK-loggan tryckt i guld",
+   "type": "template",
+   "medium": "image",
+   "formats": [
+    "1:1",
+    "any"
+   ],
+   "engine": "python",
+   "description": "Fotorealistisk golfboll i verklig storlek (42,67 mm) i Blender: 388 riktiga dimplar i ett tetraedriskt mönster som Pro V1 (tre storlekar, tätt packade kant i kant), klarlack. Titleist-skriptet och siffran 1 på framsidan (kan stängas av) och Golfkupongers logga i guldfärg på sidan. Trycken ligger i materialet och projiceras från bollens mitt, så de följer varje dimpel utan att ändra någon – som fabrikstryck. Renderar stillbilder från valfri vinkel som PNG med alfa och mjuk skugga, plus närbilder. Godkänd av Jonas 2026-12-03.",
+   "tags": [
+    "388 dimplar",
+    "3d",
+    "blender",
+    "boll",
+    "dimplar",
+    "golfboll",
+    "golfkuponger",
+    "logga",
+    "logoboll",
+    "premium",
+    "pro v1",
+    "produkt",
+    "stillbild",
+    "studioljus",
+    "tetraedrisk",
+    "titleist",
+    "tryck"
+   ],
+   "path": "library/templates/golfkuponger-golfboll3d/golfboll.py",
    "status": "verified"
   },
   {
