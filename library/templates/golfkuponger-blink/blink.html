@@ -61,10 +61,14 @@ async function forbered(v, ctx) {
   const H = ctx.hojd;
   for (const el of [document.documentElement, document.body]) el.style.height = H + 'px';
   document.body.classList.remove('b');
-  // texten fyller bilden (beslut Jonas 2026-11-26): 46 px i sidorna, 96 px (9:16) eller 60 px (4:5) upptill och nedtill
-  const SID = 46, TB = H === 1920 ? 96 : 60, W = 1080 - 2 * SID, HY = H - 2 * TB;
+  // texten fyller bilden (beslut Jonas 2026-11-26): 46 px i sidorna, 60 px upptill och nedtill i 4:5.
+  // 9:16 (Jonas 2026-12-01): Reels knappar och kontonamn täckte texten, så texten börjar tidigast 270 px från överkanten
+  // och slutar senast 1560 px (360 px fritt i botten). Den stora raden får där högst 85 % av bredden (−15 %) och krymper
+  // mer om höjden kräver det; frågan, rubriken, sista raden och radavståndet är oförändrade.
+  const NIO = H === 1920, SID = 46, TOPP = NIO ? 270 : 60, BOTTEN = NIO ? 360 : 60;
+  const W = 1080 - 2 * SID, HY = H - TOPP - BOTTEN, WSTOR = NIO ? Math.floor(W * 0.85) : W;
   const yta = $('#yta');
-  Object.assign(yta.style, { left: SID + 'px', right: SID + 'px', top: TB + 'px', bottom: TB + 'px' });
+  Object.assign(yta.style, { left: SID + 'px', right: SID + 'px', top: TOPP + 'px', bottom: BOTTEN + 'px' });
   const fraga = $('#fraga'), stor = $('#stor'), rub = $('#rub'), golf = $('#golf');
   const F = v.fraga.trim(), S = v.stor.trim(), R = v.rad2.trim(), G = v.golf.trim();
   const TAL = /^\d{1,3}$/.test(S);
@@ -107,7 +111,7 @@ async function forbered(v, ctx) {
   golf.style.fontSize = (H === 1920 ? 64 : 56) + 'px';
   const hojd = () => syns.at(-1).getBoundingClientRect().bottom - syns[0].getBoundingClientRect().top;
   let sfs = TAL ? 1500 : 600; stor.style.fontSize = sfs + 'px';
-  while ((hojd() > HY || bredast(stor) > W) && sfs > 60) stor.style.fontSize = (sfs -= 10) + 'px';
+  while ((hojd() > HY || bredast(stor) > WSTOR) && sfs > 60) stor.style.fontSize = (sfs -= 10) + 'px';
   const VARNINGAR = [];
   if (hojd() > HY) VARNINGAR.push('Texten ryms inte i höjden. Korta texten eller minska luften mellan raderna.');
 
@@ -120,7 +124,8 @@ async function forbered(v, ctx) {
   const PAR = 2 * Math.round(PER * FPS);
   const LANGD = Math.ceil(Math.max(v.langd, LAS) * FPS / PAR) * PAR / FPS;
   INFO = { langd: LANGD, period: PER, las: +LAS.toFixed(2), fraga_px: ffs, stor_px: sfs, rubrik_px: rfs, fraga_rader: FR.length,
-    hojd: Math.round(hojd()), slutbild: v.slutbild, varningar: VARNINGAR };
+    hojd: Math.round(hojd()), topp: Math.round(syns[0].getBoundingClientRect().top),
+    botten: Math.round(syns.at(-1).getBoundingClientRect().bottom), slutbild: v.slutbild, varningar: VARNINGAR };
 
   // läge a (grönt, metallguld) vid t = 0 och i stillbilden; läge b (antikguld) varannan period
   ritaRuta = t => { document.body.classList.toggle('b', Math.floor(t / PER + 1e-6) % 2 === 1); };
