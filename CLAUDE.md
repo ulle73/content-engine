@@ -31,6 +31,13 @@ Alla filmer ligger som självständiga projekt i `work/<mapp>/` – översikt i 
 **`/film`** (`skills/film/SKILL.md`): ändra i filmens `film.json`, bygg bara det som behövs (`./make.sh del|ljud|bild`),
 läs `out/QA.md` och titta på `out/qa-kontakt.png` innan leverans.
 
+## Kvalitet mäts – den läses inte (Jonas 2026-12-09)
+Få regler med flit: för många ramar försämrar resultatet. Det som går att mäta kontrolleras när en version sparas –
+`scripts/qa_video.py` (säkra zoner, kontrast, läsregel, ryck, ljudnivå på den färdiga mp4:an, alla renderare) och
+AI-granskaren `engine/filmgranskare.py` (jämför mot storyboarden, Jonas tidigare kommentarer och `library/smak/jonas.md`).
+Läs båda innan Jonas ser en version. Jonas omdömen om smak läggs i `library/smak/jonas.md`, inte som nya regler i skills;
+går något att mäta, bygg in det i QA i stället.
+
 ## Versioner
 Varje film som visas för Jonas sparas som en låst version (`work/<film>/versioner/vNN/`) med `python scripts/versioner.py
 spara <film> <video.mp4> -m "vad som ändrats"` (görs automatiskt i `make.sh`). Jonas jämför versioner synkat i Content

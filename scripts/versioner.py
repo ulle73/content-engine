@@ -8,6 +8,11 @@
   python scripts/versioner.py aterstall <film> v03      # byggunderlaget till work/<film>/fran-v03/
   python scripts/versioner.py uppdrag <film> v03        # öppna kommentarer som uppdrag för nästa version
   python scripts/versioner.py backup [<film>] --mapp <drive-mapp-id>   # granskade versioner till Drive
+  python scripts/versioner.py granska <film> [v03]      # kör QA på mp4:an + AI-granskningen igen (senaste om ingen anges)
+
+`spara` kör automatiskt QA på den färdiga mp4:an (scripts/qa_video.py → vNN/qa/) och AI-granskningen
+(engine/filmgranskare.py → vNN/ai-granskning.json) så att varje version är kontrollerad innan Jonas ser den.
+Stäng av med --utan-kontroll, GK_QA_VIDEO=0 eller GK_AI_GRANSKNING=0.
 
 Renderare anropar `spara` sist (make-mall.sh gör det automatiskt). Visaren: Content Engine → /versioner/.
 """
@@ -38,6 +43,34 @@ def _las_env() -> None:
 _las_env()
 
 
+def kontrollera(vmapp: Path) -> None:
+    """QA på varje mp4 i versionen och sedan AI-granskningen. Stoppar aldrig sparandet."""
+    meta = json.loads((vmapp / "meta.json").read_text(encoding="utf-8"))
+    if os.environ.get("GK_QA_VIDEO", "1").strip().lower() not in {"0", "off", "nej"}:
+        sys.path.insert(0, str(ROT / "scripts"))
+        try:
+            import qa_video
+        except ImportError as exc:  # numpy/Pillow saknas i den här pythonmiljön
+            print(f"qa: hoppades över ({exc})")
+        else:
+            film_dir = vmapp.parent.parent
+            for f in meta["filer"]:
+                try:
+                    data = qa_video.kor(vmapp / f["namn"], vmapp / "qa" / Path(f["namn"]).stem,
+                                        av=qa_video.avstangda(film_dir / "film.json"))
+                    print(f"qa {f['namn']}: " + data["md"].splitlines()[2])
+                except Exception as exc:  # noqa: BLE001
+                    print(f"qa {f['namn']}: misslyckades ({exc})")
+    from engine import filmgranskare
+    print(filmgranskare.rad(filmgranskare.granska(vmapp)))
+    try:  # Jonas omdömen per biblioteksobjekt (rankningen i find.py)
+        sys.path.insert(0, str(ROT / "library" / "tools"))
+        import omdomen
+        omdomen.bygg()
+    except Exception as exc:  # noqa: BLE001
+        print(f"omdömen: hoppades över ({exc})")
+
+
 def main(argv=None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -47,6 +80,8 @@ def main(argv=None) -> int:
     s.add_argument("-m", "--andring", default=""); s.add_argument("--titel", default=""); s.add_argument("--av", default=os.environ.get("GK_AGENT", ""))
     s.add_argument("--kalla", nargs="*"); s.add_argument("--tvinga", action="store_true")
     s.add_argument("--tyst", action="store_true", help="avsluta med 0 även om arkivet inte kunde skrivas (för renderare)")
+    s.add_argument("--utan-kontroll", action="store_true", help="hoppa över QA på mp4:an och AI-granskningen")
+    gr = sub.add_parser("granska"); gr.add_argument("film"); gr.add_argument("version", nargs="?")
     li = sub.add_parser("lista"); li.add_argument("film", nargs="?")
     sub.add_parser("kontroll")
     sa = sub.add_parser("samla"); sa.add_argument("--av", default=os.environ.get("GK_AGENT", ""))
@@ -60,6 +95,14 @@ def main(argv=None) -> int:
         if a.cmd == "spara":
             meta = va.spara(a.film, a.video, andring=a.andring, kalla=a.kalla, titel=a.titel, av=a.av, tvinga=a.tvinga)
             print(f"version: {meta['film']} {meta['namn']} sparad" if meta else "version: oförändrad film – ingen ny version")
+            if meta and not a.utan_kontroll:
+                kontrollera(Path(meta["mapp"]))
+        elif a.cmd == "granska":
+            vs = va.versioner(a.film)
+            v = va.version(a.film, a.version) if a.version else (vs[-1] if vs else None)
+            if not v:
+                raise va.ArkivFel("filmen har inga versioner")
+            kontrollera(Path(v["mapp"]))
         elif a.cmd == "lista":
             if a.film:
                 for v in va.versioner(a.film):

@@ -73,7 +73,7 @@ SYSTEM = (
     "(blixtar, glow, guldsfär, 3D-text, konfetti) drar ner kraftigt. Känns det inbyggt i flödet, inte som reklam?\n"
     "3. Tempo: klipp ungefär varje sekund (dialog får vara längre), inget förutsägbart tempo, klipp på takten.\n"
     "4. Text: läsbar i mobil, kort, tillräckligt länge på skärmen, inga stavfel. Säkra ytor (9:16): text, logga "
-    "och produkt får inte ligga i översta 14 %, nedersta 35 % eller ytterkanterna (6 % vänster, 14 % höger) – där "
+    "och produkt får inte ligga i översta 14 %, nedersta 35 % eller ytterkanterna (14 % på båda sidor) – där "
     "ligger Instagrams namn, bildtext och knappar.\n"
     "5. Ljud: musik och effekter som passar, ingen tystnad, rimlig mix.\n"
     "6. Slut: tydlig uppmaning (CTA) och avsändare.\n"

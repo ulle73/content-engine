@@ -129,6 +129,8 @@ def versioner(film: str | Path) -> list[dict]:
         if not meta:
             continue
         meta["granskning"] = _las_json(d / "granskning.json", {"status": "utkast", "kommentarer": []})
+        meta["ai"] = _las_json(d / "ai-granskning.json", None)
+        meta["qa"] = [q for q in (_las_json(p, None) for p in sorted(d.glob("qa/*/qa-video.json"))) if q]
         meta["mapp"] = str(d)
         ut.append(meta)
     return sorted(ut, key=lambda v: v["nr"])

@@ -5,7 +5,7 @@ description: Regler och arbetsgång för ljud i video och annonser – musik, lj
 
 # Ljud i video – regler och arbetsgång
 
-> Bygger på professionella källor (längst ner) och på det ägaren sagt om våra egna filmer.
+> Bygger på professionella källor (`REFERENS.md`) och på det ägaren sagt om våra egna filmer.
 > Siffrorna är startpunkter, men lärdomarna under 0 är hårda regler.
 
 ## 0. Hårda regler
@@ -39,24 +39,13 @@ Ordning, starkast först: **tal → hjältljudet i huvudmomentet → musik → �
   Bas-impacter 9 dB över musiken i två sekunder dränkte allt och lät amatörmässigt (FAIV v3). Korta impacternas svans (≤ 1,3 s).
 - **Huvudmomentet ska vara starkast** (i FAIV-filmen: när ljuset tänds), detaljljud (siktet, tick) tydligt svagare.
 - **Kontrast före kraft:** ett ögonblicks tystnad (2 bildrutor) före ett stort moment gör mer än en högre smäll.
-- Mät nivån per moment efter mixen och skriv ut den (se 9), så att hierarkin går att kontrollera utan öron.
+- Mät nivån per moment efter mixen och skriv ut den (`REFERENS.md`), så att hierarkin går att kontrollera utan öron.
 
-## 3. Loudness och toppar vid leverans
+## 3. Loudness vid leverans
 
-| Mål | Integrerat | True peak |
-|---|---|---|
-| **Sociala medier/webb (vår standard)** | **-14 LUFS** | **≤ -1 dBTP** (motorn: -1,5) |
-| Spotify / YouTube | -14 LUFS (YouTube sänker bara, höjer aldrig) | -1 dBTP |
-| TikTok / Instagram | Ingen publicerad spec – använd -14 och provladda | -1 dBTP |
-| Apple Music | -16 LUFS | -1 dBTP |
-| AES TD1008 (strömmat ljud) | tal -18, musik -16 LUFS | – |
-| Broadcast EBU R128 | -23 LUFS | -1 dBTP |
-| Netflix | -27 LKFS (dialoggrindat) | -2 dBTP |
-
-- Normalisera med **två-pass `loudnorm` och `linear=true`**: hela mixen höjs lika mycket, så balansen bevaras (se 9).
-- **Normalisera inte ett glest spår** (några enstaka effekter utan musik eller tal) till -14 – det drar upp effekterna orimligt.
-  Leverera det på sin nivå och normalisera först när musik eller tal bär ljudet.
-- Motorns QA (`edit-renderer/src/qa.js`) varnar när nivån avviker mer än 1 LU från målet och när toppen går över -0,5 dBTP.
+**-14 LUFS och topp ≤ -1 dBTP** (två-pass `loudnorm` med `linear=true`, så att balansen bevaras). Normalisera inte ett
+glest spår med bara några effekter. QA på den färdiga filmen kontrollerar nivån. Plattformstabell, mätkommandon och
+källor: `skills/ljud/REFERENS.md`.
 
 ## 4. Synk
 
@@ -128,49 +117,7 @@ hämtar till `library/sounds/.cache/` (gitignorerat). Ljud som underkändes spar
 2. **Musik:** välj eller generera, mät takt och fas, bestäm var den börjar, byter karaktär och slutar.
 3. **Kandidater** per moment (3–6 st) ur källorna ovan; mät ansats, topp, längd, tonläge och energikurva.
 4. **Ljudprovning:** en video med varje kandidat i sitt moment, numrerad i bild. Beställaren väljer.
-5. **Mixa:** hjältljudet starkast, effekter 3–6 dB över musiken, tystnad före stora moment. Mät nivån per moment.
+5. **Mixa:** hjältljudet starkast, effekter 3–6 dB över musiken, tystnad före stora moment. Mät nivån per moment (`REFERENS.md`).
 6. **Loudness:** två-pass loudnorm till -14 LUFS, topp ≤ -1 dBTP.
 7. **Kontroll:** telefonhögtalare, mono, låg volym, och utan ljud (bär bilden budskapet?).
 8. **Leverera:** video + stems (musik, effekter) + `SOURCES.txt`.
-
-## 9. Mätkommandon
-
-```bash
-# Integrerad loudness, LRA och topp för en färdig fil
-ffmpeg -hide_banner -nostats -i film.mp4 -af ebur128=peak=true -f null - 2>&1 | grep -E " I:|LRA:|Peak:"
-
-# Två-pass loudnorm: mät först …
-ffmpeg -hide_banner -nostats -i mix.wav -af loudnorm=I=-14:TP=-1.0:LRA=20:print_format=json -f null -
-# … och använd sedan värdena (input_i, input_tp, input_lra, input_thresh, target_offset) med linear=true
-ffmpeg -i video.mp4 -i mix.wav -filter:a "loudnorm=I=-14:TP=-1.0:LRA=20:measured_I=…:measured_TP=…:measured_LRA=…:measured_thresh=…:offset=…:linear=true" -c:v copy -c:a aac -b:a 256k ut.mp4
-```
-
-Nivå per moment (Python): RMS i 50 ms-fönster runt varje händelse; jämför hjältljud, effekter och musik.
-Ansats: första punkten där energin (kvadrat, glidande 5 ms) passerar ~2–5 % av max. Takt: spektralt flöde, testa faser för känd period.
-Takt och fas i en låt: `node .claude/skills/animate/tools/beats.mjs <låt.wav> <utkatalog>` (tempo, slag, takter, starkaste träffar, tysta partier).
-Motorns egen mixning och QA: `edit-renderer/src/finish.js` och `edit-renderer/src/qa.js`.
-
-## Källor
-
-- Loudness per plattform: [Fora Soft – LUFS targets per platform 2026](https://www.forasoft.com/learn/audio-for-video/articles-audio/lufs-targets-per-platform-2026),
-  [OpenClip – LUFS targets](https://openclip.app/learn/audio-normalization), [AES TD1008 (Production Advice)](https://productionadvice.co.uk/td1008/),
-  [Telos – loudness för strömmat ljud](https://docs.telosalliance.com/docs/understanding-loudness-for-streaming-audio)
-- Netflix: [Sound Mix Specifications & Best Practices](https://backlothelp.netflix.com/hc/en-us/articles/360001794307-Netflix-Sound-Mix-Specifications-Best-Practices-v1-5)
-- Synk: [ITU-R BT.1359 toleransfönster (Fora Soft)](https://www.forasoft.com/learn/audio-for-video/articles-audio/lip-sync-itu-r-bt-1359-tolerance-windows),
-  [TV Technology – A/V sync, how bad is bad](https://www.tvtechnology.com/opinions/av-synchronization-how-bad-is-bad)
-- Musik till bild: [PremiumBeat – snyggt slut på musiken](https://www.premiumbeat.com/blog/cap-your-music-tracks-for-a-smooth-ending/),
-  [Storyblocks – klippa på slaget](https://www.storyblocks.com/resources/wp-json/wp/v2/tutorial/25313),
-  [Musikklipp som känns avsiktliga](https://davinciresolve21.com/blog/how-to-make-a-music-edit-sound-intentional)
-- Ducking: [Corel – audio ducking](https://learn.corel.com/tutorials/pinnacle-use-audio-ducking/),
-  [DaVinci Resolve – ducka musik under dialog](https://tryuncle.com/learn/davinci-resolve/how-to-duck-background-music-under-dialogue-in-davinci-resolve)
-- Mobilhögtalare: [Varför mixen låter annorlunda i telefonen](https://sounddesign.irpr.agency/guides/why-does-my-mix-sound-different-on-phone/),
-  [Varför basen försvinner](https://loststoriesacademy.com/blogs-and-tutorials/why-your-bass-disappears-on-speakers)
-- Lager och "less is more": [IRPR – layering](https://sounddesign.irpr.agency/glossary/layering/),
-  [Krotos – sound design i film](https://krotos.studio/blog/what-is-sound-design-in-film)
-- Filmljudets principer: [Randy Thom – Designing a Movie for Sound](https://filmsound.org/articles/designing_for_sound.htm),
-  [Walter Murch om lagen om två och en halv](https://sound.krotosaudio.com/?p=1418)
-- Plattformar: [TikTok – Commercial Music Library](https://ads.tiktok.com/business/zh/blog/audio-library-royalty-free-music),
-  [Social Media Today – TikToks musikregler för företag](https://www.socialmediatoday.com/news/tiktok-changes-rules-on-music-usage-by-businesses/577734/),
-  [Meta – video utan ljud (sammanställning)](https://www.jumpfly.com/blog/video-best-practices-for-meta-ads-maximizing-your-campaigns-impact/)
-- Licenser: [Mixkit License](https://mixkit.co/license/), [Pixabay FAQ](https://pixabay.com/service/faq/),
-  [Sonniss GDC 2026](https://rekkerd.org/sonniss-releases-gdc-2026-game-audio-bundle/), [Freesound (licenser)](https://en.wikipedia.org/wiki/Freesound)
