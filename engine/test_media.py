@@ -821,6 +821,89 @@ class MediaTests(TestCase):
             estimate_video(job)
         self.assertEqual(higgs.call_count, 1)
 
+    SELF_SERVE_RATES = (
+        "Standard self-serve rates in USD per video second: 480p: $0.1177; 720p: $0.2647; "
+        "1080p: $0.6518. Total price = selected rate × output duration in seconds."
+    )
+
+    @patch("engine.media_providers.higgs")
+    def test_seedance_25_self_serve_rates_price_the_chosen_resolution(self, higgs):
+        # Higgsfield's wording since 2026-12: the account's own rate per resolution is used, not a stored one.
+        job = create_job(
+            self.run,
+            token=uuid.uuid4(),
+            kind="video",
+            brief="Premium cinematic reel 5 sekunder i 9:16 480p",
+            priority="quality",
+        )
+        higgs.return_value = {"type": "description", "pricing_description": self.SELF_SERVE_RATES}
+
+        model, body, usage = estimate_video(job)
+
+        self.assertEqual(model, "bytedance/seedance-2.5/text-to-video")
+        self.assertEqual(body["resolution"], "480p")
+        self.assertEqual(usage["estimate"]["usd"], "0.5885")
+        self.assertEqual(usage["estimate"]["usd_per_second"], "0.1177")
+        self.assertEqual(usage["estimate"]["basis"], "account_estimate_self_serve_rate")
+        self.assertEqual(usage["estimate"]["pricing_source"], "higgsfield-account-estimate-live")
+        self.assertEqual(higgs.call_count, 1)
+
+    @patch("engine.media_providers.higgs")
+    def test_seedance_25_self_serve_rates_change_with_the_account(self, higgs):
+        job = create_job(
+            self.run,
+            token=uuid.uuid4(),
+            kind="video",
+            brief="Premium cinematic reel 5 sekunder i 9:16 480p",
+            priority="quality",
+        )
+        higgs.return_value = {
+            "type": "description",
+            "pricing_description": self.SELF_SERVE_RATES.replace("$0.1177", "$0.3000"),
+        }
+
+        _model, _body, usage = estimate_video(job)
+
+        self.assertEqual(usage["estimate"]["usd"], "1.5000")
+
+    @patch("engine.media_providers.higgs")
+    def test_seedance_25_self_serve_rates_fail_closed_on_other_wording(self, higgs):
+        job = create_job(
+            self.run,
+            token=uuid.uuid4(),
+            kind="video",
+            brief="Premium cinematic reel 5 sekunder i 9:16 480p",
+            priority="quality",
+        )
+        changed = (
+            self.SELF_SERVE_RATES.replace("Total price = selected rate × output duration in seconds.",
+                                          "Total price = selected rate × output duration plus setup fee."),
+            self.SELF_SERVE_RATES.replace("USD", "EUR"),
+            self.SELF_SERVE_RATES.replace("720p: $0.2647", "480p: $0.0100"),
+            self.SELF_SERVE_RATES.replace("480p: $0.1177; ", ""),
+        )
+        for description in changed:
+            with self.subTest(description=description):
+                higgs.return_value = {"type": "description", "pricing_description": description}
+                with self.assertRaises(MediaError):
+                    estimate_video(job)
+
+    @patch.dict("os.environ", {"HIGGSFIELD_MAX_USD": "2"}, clear=False)
+    @patch("engine.media_providers.higgs")
+    def test_seedance_25_self_serve_rates_respect_server_cost_ceiling(self, higgs):
+        with patch.dict("os.environ", {"HIGGSFIELD_MAX_USD": "10"}):
+            job = create_job(
+                self.run,
+                token=uuid.uuid4(),
+                kind="video",
+                brief="Premium cinematic reel 10 sekunder i 9:16 1080p",
+                priority="quality",
+            )
+        self.assertEqual(job.parameters["resolution"], "1080p")
+        higgs.return_value = {"type": "description", "pricing_description": self.SELF_SERVE_RATES}
+        with self.assertRaisesRegex(MediaError, "konservativa maxkostnad"):
+            estimate_video(job)
+
     @patch("engine.media_providers.higgs")
     @patch.dict("os.environ", {"HIGGSFIELD_MAX_USD": "10"})
     def test_seedance_25_t2v_estimate_uses_exact_compiled_path_and_silent_payload(self, higgs):
