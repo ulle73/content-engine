@@ -24,7 +24,7 @@ inte om budskapet till något svagare.
 | F1 | Golfkuponger finns att köpa i förmånsportaler. Nämnda i repot: Epassi, Benify/Benifex, Söderberg & Partners | `engine/motion/planner.py`, minne | ⚠️ Verifiera exakt aktuell portallista |
 | F2 | Vem som helst kan köpa direkt på golfkuponger.se (ingen portal behövs). Kvittot kommer som pdf på mejlen och kan användas som underlag för friskvårdsbidrag hos arbetsgivaren | Jonas 2026-10-13 + kvittot (pdf) | ✅ Godkänt av Jonas. Rak text ok: "Låt chefen betala din golf" |
 | F3 | Köpvägen i portalen: sök Golfkuponger → välj belopp → koden läggs in i appen | mall `friskvard-portal-ad` | ⚠️ Verifiera mot aktuell portal |
-| F4 | Golf på "300+ klubbar" | mall `friskvard-portal-ad` | ⚠️ Verifiera aktuellt antal |
+| F4 | Golf på "300+ klubbar" / "300+ golfklubbar" | Jonas 2026-12-04 (appen visade 361 banor 2026-11-11) | ✅ Bekräftat av Jonas 2026-12-04. Kontrollera igen om fler klubbar går ur |
 | F5 | Kupongerna kan användas "hela nästa säsong" | mall `friskvard-portal-ad` | ⚠️ Verifiera giltighetstid |
 | F6 | Friskvårdsbidraget brinner inne 31 december – säg det rakt: "31 december försvinner det" | Jonas 2026-10-13 | ✅ Godkänt av Jonas. Gäller nästan alla; ingen gardering |
 | F7 | Skattefri nivå och vad som räknas som friskvård | Skatteverket | ❌ Använd inte förrän formulering är verifierad mot Skatteverket och juridiskt OK |

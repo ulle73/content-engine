@@ -36,8 +36,8 @@ En film består av:
 4. **QA körs automatiskt** efter varje bygge (`./make.sh qa` för att köra igen). Läs `out/QA.md`:
    - Varje ❌ måste åtgärdas. Vanliga åtgärder: för lång text → kortare text eller längre `"tid"`; för bred rad →
      mindre `"storlek"` eller dela raden; utanför safe zone → ändra `"topp"`/`"storlek"`.
-5. **Titta på `out/qa-kontakt.png`** (röda linjer = safe zones x 65–929, y 270–1250) och bocka av den manuella listan i
-   QA.md. Öppna bilden och kontrollera på riktigt – rapportera vad du såg, inte "ser bra ut".
+5. **Titta på `out/qa-kontakt.png`** (röda linjer = säkra zoner x 151–929, y 270–1250) på riktigt – rapportera vad
+   du såg, inte "ser bra ut".
 6. **Leverera:** filmens fil i `resultat/` (`resultat/…-9x16.mp4` – dit kopieras filmen automatiskt när QA har gått
    igenom; `out/` är arbetsmaterial), vad som ändrats, QA-resultatet, och säg att ljud inte är avlyssnat.
    Uppdatera status i `work/FILMER.md` om något valts/godkänts.
@@ -45,30 +45,23 @@ En film består av:
    (film, poster, kontaktark, byggunderlaget i `kalla/`, meta.json; kommentarer och status i granskning.json).
    `make.sh` och `render-platta.mjs` sparar automatiskt – sätt `ANDRING="vad som ändrats"` före bygget. Egna renderare:
    `python scripts/versioner.py spara <film> <video.mp4> [fler format] -m "vad som ändrats" --av Claude`. Oförändrad film
-   ger ingen ny version. Jonas jämför och kommenterar i Content Engine → `/versioner/` (synkad uppspelning, gardin, A/B,
+   ger ingen ny version. **Sparandet kör QA på mp4:an och AI-granskningen** (`vNN/qa/`, `vNN/ai-granskning.json`) –
+   läs dem och rätta innan du visar Jonas; `versioner.py granska <film> [vNN]` kör dem igen. Jonas jämför och kommenterar i Content Engine → `/versioner/` (synkad uppspelning, gardin, A/B,
    kommentarer på tidpunkt, godkänn). Öppna kommentarer blir nästa uppdrag: `versioner.py uppdrag <film> vNN`. Gå tillbaka
    till en äldre version: `versioner.py aterstall <film> vNN` (underlaget hamnar i `fran-vNN/`, inget skrivs över).
    `versioner.py kontroll` listar färdiga filmer som saknar version; `versioner.py samla` arkiverar dem.
-8. **Godkänd → Drive:** när Jonas har godkänt filen lägger han den i Drive-mappen
-   VIDEOS (GOLFKUPONGER/VIDEOS, GOLFKUPONGER/BILDER eller FAIV). n8n-flödet "CE – Ny fil i Drive → Discord" ser nya filer
-   inom 5 minuter och postar "Ny video i drive: {url}" i Discord #google-drive. Lägg aldrig utkast där – allt i mappen
-   räknas som färdigt.
-   Ska Claude lägga filen där: kör `python scripts/drive_upload.py <mapp-id> <fil> [...]` (flödet "CE – Uppladdning
-   till Drive (Claude)" måste vara publicerat). Filen PUT:as direkt till Google; skicka aldrig filer till n8n-webhooks
+8. **Godkänd → Drive:** så fort Jonas har godkänt filen laddar Claude upp den direkt (Jonas 2026-12-01) med
+   `python scripts/drive_upload.py <mapp-id> <fil> [...]` till Drive-mappen VIDEOS (GOLFKUPONGER/VIDEOS,
+   GOLFKUPONGER/BILDER eller FAIV); ny version av en gammal fil får `_v2` osv. i namnet. n8n-flödet "CE – Ny fil i
+   Drive → Discord" postar notisen i Discord #google-drive inom 5 minuter. Lägg aldrig utkast där – allt i mappen
+   räknas som färdigt. (Filer från dashboardens Generera video godkänns med knappen där och hamnar i CONTENT.) Filen PUT:as direkt till Google; skicka aldrig filer till n8n-webhooks
    (de blir kvar som `temp` i PostgreSQL – incident 2026-11-05).
 
-## Regler som alltid gäller (källor: skills/video-regler, skills/ljud, skills/golfkuponger-brand, -friskvard)
-- Läsregeln: varje text syns ≥ max(5/6, tecken/12) + 0,9 s – renderingen stoppar annars.
-- Text 9:16 – **utgångspunkt, inte strikt regel**: varje rad, färgad ruta, etikett och logga centrerad på **bildens mitt
-  x 540** med lika marginal (≥ 151 px) båda sidor – aldrig x 497; en färgad ruta står ensam på sin rad; första
-  raden y ≈ 560 (mot mitten); ovanför en logga/motiv i mitten y ≈ 300; etiketter centrerade direkt under texten.
-  Har beställaren bestämt något annat för filmen gäller det: skriv det i `film.json` som `"beslut"` och stäng av
-  kontrollen med `"qa_av": ["centrering"]` (möjliga: `"centrering"`, `"radbredd"`, `"safe-zone"`). Stäng aldrig av en
-  kontroll utan ett sådant beslut.
-- Safe zones: allt viktigt inom x 65–929, y 270–1250 (Instagram + Facebook).
-- Fakta bara från faktabanken (31 december, köp direkt + pdf-kvitto, 300+ banor, "Låt chefen betala din golf"). Inga belopp.
-- Ljud: bara riktiga ljud (ljudbanken `library/sounds`), -14 LUFS, topp ≤ -1 dBTP. AI kan inte lyssna – låt Jonas välja.
-- Figurer: Tourleif (och Chefen) – rita aldrig nya figurer. Slutbilden (svingande logga) ligger alltid sist.
+## Det som alltid gäller
+- Husstandarden (Spotlight-slutbilden sist, riktigt material, textens utgångsläge, format): `skills/video-regler`
+  avsnitt 2. Mätbara saker (läsregel, säkra zoner, centrering, ljudnivå) kontrolleras av QA – stäng bara av en kontroll
+  med `"qa_av"` när Jonas har bestämt något annat för filmen, och skriv beslutet i `"beslut"`.
+- Fakta bara från faktabanken (`skills/golfkuponger-friskvard`). Ljud: `skills/ljud`. Figurer: Tourleif och Chefen.
 - Godkända val (ljud, banor, texter) ändras inte utan att beställaren bett om det.
 
 ## Ny film från en befintlig

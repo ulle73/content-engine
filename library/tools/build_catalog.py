@@ -405,6 +405,10 @@ def main() -> int:
         return 1 if problems else 0
     write_catalog(items)
     write_gallery(items)
+    if (LIBRARY.parent / "work").is_dir():  # Jonas omdömen per objekt (find.py rankar efter dem); bara lokalt
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import omdomen
+        omdomen.bygg()
     verified = sum(1 for i in items if i["status"] == "verified")
     print(f"✓ {len(items)} poster ({verified} verifierade) → library/catalog.json + library/gallery.html"
           + (f" · {len(problems)} problem" if problems else ""))

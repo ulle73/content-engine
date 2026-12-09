@@ -21,13 +21,13 @@ Referensen: 55 s – krok 4 s, 'Möt nya' 2,5 s, 'Introducerar' 2 s, funktionsko
 Lansering/uppdatering av Golfkuponger-appen: 'Möt nya Golfkuponger-appen' → 'Aktivera kupongen' → 'Se ditt saldo' → 'Greenfee. Range. Lektioner. Simulator.' → 'Ladda ner appen'. Påståenden enligt faktabanken (skills/golfkuponger-friskvard).
 
 ## Bevis
-- källa: Lokal fil: Downloads/spotify-new-app-reveal.mp4 (nedladdad av Jonas 2026-11-11)
-- kreatör: Spotify (officiell app-reveal/lanseringstrailer)
+- källa: https://storage.googleapis.com/pr-newsroom-wp/1/2023/03/New-Home-Feed_FTR-Sizzle-Video.mp4
+- kreatör: Spotify (officiell sizzle-film, Stream On 2023 – 'New Home Feed')
 - likes: None
 - kommentarer: None
-- datum: None
+- datum: 2023-03-08
 - lokal_kopia: work/references/spotify-new-app-reveal/
-- notering: 55 s, 16:9, inga hårda klipp – bara mjuka övergångar. Länk, siffror och datum saknas (lokal fil). Inspo för app-lanseringar. Vi lånar greppen, aldrig Spotifys färger, bilder, formuleringar, ljud eller logga.
+- notering: 55 s, 16:9, inga hårda klipp – bara mjuka övergångar. Publicerad i Spotifys pressrum (https://newsroom.spotify.com/2023-03-08/new-home-page-scroll-clips-previews/); länken återfunnen 2026-12-02 och verifierad mot filen (samma storlek och längd). Siffror saknas (ingen social post). Inspo för app-lanseringar. Vi lånar greppen, aldrig Spotifys färger, bilder, formuleringar, ljud eller logga.
 
 **Tekniken:** godkänd 2026-11-11 (bevisad – skickad/godkänd av Jonas).
 **Vårt eget exempel:** ej byggt än – visa ett utkast och låt beställaren godkänna

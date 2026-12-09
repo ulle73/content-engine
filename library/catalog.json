@@ -1,8 +1,8 @@
 {
  "version": 1,
- "generated": "2026-12-04",
- "count": 1719,
- "verified": 454,
+ "generated": "2026-12-09",
+ "count": 1726,
+ "verified": 461,
  "by_type": {
   "background": 63,
   "caption": 29,
@@ -15,9 +15,9 @@
   "recipe": 12,
   "scene": 190,
   "skill": 61,
-  "sound": 102,
-  "technique": 28,
-  "template": 146,
+  "sound": 104,
+  "technique": 32,
+  "template": 147,
   "text": 128,
   "tool": 85,
   "transition": 123
@@ -10728,7 +10728,7 @@
     "role": "Bädd under berättarröst i förklarings-/produktfilm – lätt, modern, inte glad reklampop",
     "source": "Mixkit musik 1167 – Close Up (Michael Ramir C.)",
     "license": "Mixkit Stock Music Free License (reklam ok; får inte ligga i mallar/verktyg – hämtas)",
-    "used_in": "GK Så funkar Golfkuponger (musikbädd under berättarröst, utzoomning, konfetti i appen), godkänd av Jonas 2026-10-23",
+    "used_in": "GK Så funkar Golfkuponger (musikbädd under berättarröst, utzoomning, konfetti i appen), godkänd av Jonas 2026-10-23; GK Så köper du golf i appen (instruktionsfilm, work/gk-demo-kop v06), godkänd av Jonas 2026-12-03",
     "level": "Naturligt slut 91,50 s i spåret (taktstart, bandet slutar): lägg det på sista klippet. ~-21 LUFS ensam, duckad 8 dB under rösten.",
     "url": "https://assets.mixkit.co/music/1167/1167.mp3",
     "md5": "624504b8c9f8340b6729d62b711c734d"
@@ -11807,6 +11807,59 @@
     "ffmpeg",
     "python"
    ],
+   "use": "python library/sounds/sounds.py copy sound.banmiljo-eftermiddag work/<film>/sfx/banmiljo-eftermiddag.wav",
+   "notes": "-18,8 LUFS original. Lägg som bädd ~10 dB under musiken; loopa med korsövertoning om scenen är längre än 10 s.",
+   "verified_at": "2026-10-13",
+   "preview": {
+    "video": null,
+    "still": "library/previews/sound.banmiljo-eftermiddag.png"
+   },
+   "id": "sound.banmiljo-eftermiddag",
+   "name": "Banmiljö, sommareftermiddag",
+   "type": "sound",
+   "medium": "audio",
+   "formats": [
+    "any"
+   ],
+   "engine": "python",
+   "description": "Lugn eftermiddag på golfbanan: fåglar, ett avlägset slag, svagt sorl utan ord (10 s, bädd under bild). Källa: Seed Audio 1.5 via OpenRouter (library/tools/make_audio.py), prompt i work/ljudtest-seed-audio/ljud.json (4B).",
+   "tags": [
+    "ljud",
+    "godkänt",
+    "ljudbank",
+    "golf",
+    "bana",
+    "miljö",
+    "ambience",
+    "fåglar",
+    "sommar",
+    "bakgrund",
+    "ai-genererat"
+   ],
+   "path": "library/sounds/files/banmiljo-eftermiddag_seed-audio.mp3",
+   "status": "verified",
+   "bank": {
+    "role": "Lugn eftermiddag på golfbanan: fåglar, ett avlägset slag, svagt sorl utan ord (10 s, bädd under bild)",
+    "source": "Seed Audio 1.5 via OpenRouter (library/tools/make_audio.py), prompt i work/ljudtest-seed-audio/ljud.json (4B)",
+    "license": "Eget AI-genererat ljud (ByteDance Seed Audio 1.5 via OpenRouter) – godkänt av Jonas 2026-12-09; läs modellens villkor före första annonsen",
+    "used_in": "Ljudtest Seed Audio 1.5 (work/ljudtest-seed-audio, 4B) – godkänd av Jonas 2026-12-09, ingen film än",
+    "level": "-18,8 LUFS original. Lägg som bädd ~10 dB under musiken; loopa med korsövertoning om scenen är längre än 10 s.",
+    "file": "library/sounds/files/banmiljo-eftermiddag_seed-audio.mp3"
+   }
+  },
+  {
+   "kit": "sounds",
+   "kit_title": "Ljudbanken – godkända ljud",
+   "source": {
+    "name": "Content Engine",
+    "url": "",
+    "license": "Per ljud, se bank.license"
+   },
+   "cost": "free",
+   "requires": [
+    "ffmpeg",
+    "python"
+   ],
    "use": "python library/sounds/sounds.py copy sound.bekraftelse work/<film>/sfx/bekraftelse.wav",
    "notes": "Lägg på när bocken ritas klart. ~3 dB över musiken.",
    "verified_at": "2026-10-14",
@@ -12382,6 +12435,60 @@
     "ffmpeg",
     "python"
    ],
+   "use": "python library/sounds/sounds.py copy sound.iphone-tangentklick work/<film>/sfx/iphone-tangentklick.wav",
+   "notes": "4,5 ms, ansats direkt. Ett per tecken på rutan där tecknet syns; ~-9 dB (svagare än knappklick) under en musikbädd.",
+   "verified_at": "2026-10-13",
+   "preview": {
+    "video": null,
+    "still": "library/previews/sound.iphone-tangentklick.png"
+   },
+   "id": "sound.iphone-tangentklick",
+   "name": "iPhones tangentklick (key_press_click)",
+   "type": "sound",
+   "medium": "audio",
+   "formats": [
+    "any"
+   ],
+   "engine": "python",
+   "description": "En siffra eller bokstav skrivs på iPhones tangentbord – ett klick per tecken. Källa: iOS key_press_click (Apple) via extratone/iOSSystemSounds 04048879.",
+   "tags": [
+    "ljud",
+    "godkänt",
+    "ljudbank",
+    "tangent",
+    "tangentbord",
+    "iphone",
+    "apple",
+    "klick",
+    "skriva",
+    "siffra",
+    "key press"
+   ],
+   "path": "library/sounds/sounds.py",
+   "status": "verified",
+   "bank": {
+    "role": "En siffra eller bokstav skrivs på iPhones tangentbord – ett klick per tecken",
+    "source": "iOS key_press_click (Apple) via extratone/iOSSystemSounds 04048879",
+    "license": "Apples systemljud (iOS UISounds via github.com/extratone/iOSSystemSounds, fast commit) – Jonas beslut 2026-11-12: Apples ljud exakt i våra filmer (som mallen imessage-samtal). Filen checkas inte in i git – hämtas",
+    "used_in": "GK Så köper du golf i appen (instruktionsfilm, work/gk-demo-kop v06), godkänd av Jonas 2026-12-03",
+    "level": "4,5 ms, ansats direkt. Ett per tecken på rutan där tecknet syns; ~-9 dB (svagare än knappklick) under en musikbädd.",
+    "url": "https://raw.githubusercontent.com/extratone/iOSSystemSounds/04048879c4b16f2372009e1a1d75207647ce16da/caf/key_press_click.caf",
+    "md5": "c594c8516ba82b4914732758d7739aad"
+   }
+  },
+  {
+   "kit": "sounds",
+   "kit_title": "Ljudbanken – godkända ljud",
+   "source": {
+    "name": "Content Engine",
+    "url": "",
+    "license": "Per ljud, se bank.license"
+   },
+   "cost": "free",
+   "requires": [
+    "ffmpeg",
+    "python"
+   ],
    "use": "python library/sounds/sounds.py copy sound.kalenderblad work/<film>/sfx/kalenderblad.wav",
    "notes": "~3 dB över musiken.",
    "verified_at": "2026-10-13",
@@ -12684,7 +12791,7 @@
     "role": "Fingret trycker på en knapp i mobilen",
     "source": "Pixabay – click-soft",
     "license": "Pixabay Content License – reklam ok, ingen attribution; sprid inte som lösa ljud",
-    "used_in": "GK Chefen betalar (ingen portal), godkänd av Jonas 2026-10-14",
+    "used_in": "GK Chefen betalar (ingen portal), godkänd av Jonas 2026-10-14; GK Så köper du golf i appen (instruktionsfilm, work/gk-demo-kop v06), godkänd av Jonas 2026-12-03 (svagt, bara på viktiga tryck)",
     "level": "Lägg på varje tryck, ~2 dB över musiken.",
     "file": "library/sounds/files/mobiltryck_pixabay-click-soft.mp3"
    }
@@ -13452,13 +13559,13 @@
     ],
     "tajming": "Referensen: 55 s – krok 4 s, 'Möt nya' 2,5 s, 'Introducerar' 2 s, funktionskort 3–6 s vardera (läsregeln), slutrad 3,5 s, logga 5 s. I 9:16 för sociala medier: korta till 20–30 s, 4–5 funktioner.",
     "bevis": {
-     "källa": "Lokal fil: Downloads/spotify-new-app-reveal.mp4 (nedladdad av Jonas 2026-11-11)",
-     "kreatör": "Spotify (officiell app-reveal/lanseringstrailer)",
+     "källa": "https://storage.googleapis.com/pr-newsroom-wp/1/2023/03/New-Home-Feed_FTR-Sizzle-Video.mp4",
+     "kreatör": "Spotify (officiell sizzle-film, Stream On 2023 – 'New Home Feed')",
      "likes": null,
      "kommentarer": null,
-     "datum": null,
+     "datum": "2023-03-08",
      "lokal_kopia": "work/references/spotify-new-app-reveal/",
-     "notering": "55 s, 16:9, inga hårda klipp – bara mjuka övergångar. Länk, siffror och datum saknas (lokal fil). Inspo för app-lanseringar. Vi lånar greppen, aldrig Spotifys färger, bilder, formuleringar, ljud eller logga."
+     "notering": "55 s, 16:9, inga hårda klipp – bara mjuka övergångar. Publicerad i Spotifys pressrum (https://newsroom.spotify.com/2023-03-08/new-home-page-scroll-clips-previews/); länken återfunnen 2026-12-02 och verifierad mot filen (samma storlek och längd). Siffror saknas (ingen social post). Inspo för app-lanseringar. Vi lånar greppen, aldrig Spotifys färger, bilder, formuleringar, ljud eller logga."
     },
     "eget_exempel": "ej byggt än – visa ett utkast och låt beställaren godkänna",
     "exempel": []
@@ -13565,13 +13672,74 @@
     ],
     "tajming": "1–1,5 s per gång, 2 gånger per film (efter kroken och mitt i). Skiljer sig från teknik.vagg-av-allt som bygger mot loggan som bevis.",
     "bevis": {
-     "källa": "Lokal fil: Downloads/spotify-new-app-reveal.mp4 (nedladdad av Jonas 2026-11-11)",
-     "kreatör": "Spotify (officiell app-reveal/lanseringstrailer)",
+     "källa": "https://storage.googleapis.com/pr-newsroom-wp/1/2023/03/New-Home-Feed_FTR-Sizzle-Video.mp4",
+     "kreatör": "Spotify (officiell sizzle-film, Stream On 2023 – 'New Home Feed')",
      "likes": null,
      "kommentarer": null,
-     "datum": null,
+     "datum": "2023-03-08",
      "lokal_kopia": "work/references/spotify-new-app-reveal/",
-     "notering": "55 s, 16:9, inga hårda klipp – bara mjuka övergångar. Länk, siffror och datum saknas (lokal fil). Inspo för app-lanseringar. Vi lånar greppen, aldrig Spotifys färger, bilder, formuleringar, ljud eller logga."
+     "notering": "55 s, 16:9, inga hårda klipp – bara mjuka övergångar. Publicerad i Spotifys pressrum (https://newsroom.spotify.com/2023-03-08/new-home-page-scroll-clips-previews/); länken återfunnen 2026-12-02 och verifierad mot filen (samma storlek och längd). Siffror saknas (ingen social post). Inspo för app-lanseringar. Vi lånar greppen, aldrig Spotifys färger, bilder, formuleringar, ljud eller logga."
+    },
+    "eget_exempel": "ej byggt än – visa ett utkast och låt beställaren godkänna",
+    "exempel": []
+   }
+  },
+  {
+   "kit": "techniques",
+   "kit_title": "Teknikbanken – bevisade tekniker och metoder",
+   "source": {
+    "name": "Content Engine",
+    "url": "",
+    "license": "Egen beskrivning; referensvideor bara lokalt (work/references)"
+   },
+   "cost": "free",
+   "requires": [],
+   "use": "Läs library/techniques/callout-fran-skarmen.md. Golfkuponger: Hemsidans hero-loop: guldlinje från '3 000 SEK' till 'Välj belopp' på guldplatta.",
+   "notes": "Tekniken är godkänd. Vårt eget exempel: ej byggt än – visa ett utkast och låt beställaren godkänna.",
+   "verified_at": "2026-11-27",
+   "preview": null,
+   "id": "teknik.callout-fran-skarmen",
+   "name": "Callout-linje från skärmen till etikett",
+   "type": "technique",
+   "medium": "video",
+   "formats": [
+    "9:16",
+    "any"
+   ],
+   "engine": "none",
+   "description": "[struktur] En tunn linje ritas från ett element på telefonens riktiga skärm till en kort etikett på färgplatta – en funktion i taget. Varför: Pekar ut exakt vad tittaren ska se i appen utan voiceover – fungerar ljudlöst och på hemsidor.",
+   "tags": [
+    "teknik",
+    "struktur",
+    "video",
+    "callout",
+    "etikett",
+    "linje",
+    "pekare",
+    "ui",
+    "app",
+    "3d-telefon",
+    "så funkar det",
+    "explainer",
+    "ljudlös"
+   ],
+   "path": "library/techniques/callout-fran-skarmen.md",
+   "status": "verified",
+   "teknik": {
+    "roll": "struktur",
+    "medium": [
+     "video"
+    ],
+    "tajming": "Linje 0,3 s, platta 0,35 s, undertext 0,2 s; stå läsregeln för rubrik + undertext tillsammans.",
+    "bevis": {
+     "källa": "https://www.youtube.com/watch?v=WJbm3E0op1E",
+     "kreatör": "Epassi (officiell kanal) – Så här fungerar Epassiappen",
+     "likes": null,
+     "kommentarer": null,
+     "visningar": 17310,
+     "datum": "2022-12-19",
+     "lokal_kopia": "work/references/youtube-WJbm3E0op1E/",
+     "notering": "60 s, 16:9, musik utan röst (110 BPM). Svävande 3D-iPhone med appens riktiga skärmar på mörkgrått; nedbruten med rea-video 2026-11-27. Vi lånar greppen, aldrig Epassis färger, bilder, formuleringar eller musik."
     },
     "eget_exempel": "ej byggt än – visa ett utkast och låt beställaren godkänna",
     "exempel": []
@@ -13704,6 +13872,64 @@
    },
    "cost": "free",
    "requires": [],
+   "use": "Läs library/techniques/etikett-byter-sida.md. Golfkuponger: Steg 1 → steg 2 i hemsidans hero-loop (köpvyn → 'Klart! 3000 kr har lagts till').",
+   "notes": "Tekniken är godkänd. Vårt eget exempel: ej byggt än – visa ett utkast och låt beställaren godkänna.",
+   "verified_at": "2026-11-27",
+   "preview": null,
+   "id": "teknik.etikett-byter-sida",
+   "name": "Telefonen vänder – etiketten byter sida",
+   "type": "technique",
+   "medium": "video",
+   "formats": [
+    "9:16",
+    "any"
+   ],
+   "engine": "none",
+   "description": "[retention] Telefonen gör ett varv runt längdaxeln och landar på andra sidan av bilden; nästa etikett kommer in från motsatt håll. Varför: Varje funktion får en ny komposition utan hårda klipp – ögat flyttar sig och vilar aldrig på samma ställe.",
+   "tags": [
+    "teknik",
+    "retention",
+    "video",
+    "övergång",
+    "varv",
+    "rotation",
+    "3d-telefon",
+    "skärmbyte",
+    "komposition",
+    "transition"
+   ],
+   "path": "library/techniques/etikett-byter-sida.md",
+   "status": "verified",
+   "teknik": {
+    "roll": "retention",
+    "medium": [
+     "video"
+    ],
+    "tajming": "Varv 0,9 s; etikett ut 0,25 s före, in 0,3–0,4 s efter.",
+    "bevis": {
+     "källa": "https://www.youtube.com/watch?v=WJbm3E0op1E",
+     "kreatör": "Epassi (officiell kanal) – Så här fungerar Epassiappen",
+     "likes": null,
+     "kommentarer": null,
+     "visningar": 17310,
+     "datum": "2022-12-19",
+     "lokal_kopia": "work/references/youtube-WJbm3E0op1E/",
+     "notering": "60 s, 16:9, musik utan röst (110 BPM). Svävande 3D-iPhone med appens riktiga skärmar på mörkgrått; nedbruten med rea-video 2026-11-27. Vi lånar greppen, aldrig Epassis färger, bilder, formuleringar eller musik."
+    },
+    "eget_exempel": "ej byggt än – visa ett utkast och låt beställaren godkänna",
+    "exempel": []
+   }
+  },
+  {
+   "kit": "techniques",
+   "kit_title": "Teknikbanken – bevisade tekniker och metoder",
+   "source": {
+    "name": "Content Engine",
+    "url": "",
+    "license": "Egen beskrivning; referensvideor bara lokalt (work/references)"
+   },
+   "cost": "free",
+   "requires": [],
    "use": "Läs library/techniques/folj-linjen.md. Golfkuponger: 'Välj en klubba och följ linjen – där spelar du nästa gång' → tre banor.",
    "notes": "Tekniken är godkänd. Vårt eget exempel: ej byggt än – visa ett utkast och låt beställaren godkänna.",
    "verified_at": "2026-10-14",
@@ -13808,6 +14034,129 @@
      "godkänd": "Jonas 2026-10-14"
     },
     "eget_exempel": "godkänt – work/gk-banor (Jonas 2026-10-14)",
+    "exempel": []
+   }
+  },
+  {
+   "kit": "techniques",
+   "kit_title": "Teknikbanken – bevisade tekniker och metoder",
+   "source": {
+    "name": "Content Engine",
+    "url": "",
+    "license": "Egen beskrivning; referensvideor bara lokalt (work/references)"
+   },
+   "cost": "free",
+   "requires": [],
+   "use": "Läs library/techniques/hand-kretsande-kort.md. Golfkuponger: 'Hela Golfsverige. I handen.' – banfoton med klubbnamn kretsar runt appens klubblista (work/gk-hand-banor).",
+   "notes": "Tekniken är godkänd. Vårt eget exempel: ej byggt än – visa ett utkast och låt beställaren godkänna.",
+   "verified_at": "2026-12-04",
+   "preview": null,
+   "id": "teknik.hand-kretsande-kort",
+   "name": "Hand med mobilen och kretsande kort",
+   "type": "technique",
+   "medium": "video",
+   "formats": [
+    "9:16",
+    "any"
+   ],
+   "engine": "none",
+   "description": "[bevis] En hand håller mobilen med produkten; runt handen och telefonen svävar små kort (loggor, banor) som tonar in, driver och tonar ut – bakom handleden och framför skärmen. Rubriken står still hela filmen. Varför: Mängden blir synlig och igenkännbar ('där är ju min bank/min bana') utan ett enda klipp, och handen gör produkten personlig: allt detta får plats i din hand. Stillastående text hinner läsas hela filmen.",
+   "tags": [
+    "teknik",
+    "bevis",
+    "video",
+    "bevis",
+    "utbud",
+    "hand",
+    "mobil",
+    "loggor",
+    "kort",
+    "banor",
+    "mängd",
+    "siffra",
+    "integrationer"
+   ],
+   "path": "library/techniques/hand-kretsande-kort.md",
+   "status": "verified",
+   "teknik": {
+    "roll": "bevis",
+    "medium": [
+     "video"
+    ],
+    "tajming": "Referensen: 17 s en enda bild, korten tonar in/ut löpande (~1–2 s livslängd), musik 120 BPM.",
+    "bevis": {
+     "källa": "https://www.facebook.com/ads/library/?id=1842372220133953",
+     "kreatör": "Spiris Visma – 'Byt till Spiris – behåll dina verktyg' (Meta-annons, SE)",
+     "likes": null,
+     "kommentarer": null,
+     "visningar": null,
+     "datum": "2026-11",
+     "lokal_kopia": "work/references/signal-hand-banor/",
+     "notering": "Jonas skickade en skärminspelning 2026-12-03; nedbruten med rea-video 2026-12-04. Vi lånar greppet, aldrig Spiris färger, hand, formuleringar eller musik."
+    },
+    "eget_exempel": "ej byggt än – visa ett utkast och låt beställaren godkänna",
+    "exempel": []
+   }
+  },
+  {
+   "kit": "techniques",
+   "kit_title": "Teknikbanken – bevisade tekniker och metoder",
+   "source": {
+    "name": "Content Engine",
+    "url": "",
+    "license": "Egen beskrivning; referensvideor bara lokalt (work/references)"
+   },
+   "cost": "free",
+   "requires": [],
+   "use": "Läs library/techniques/kladnypa-rad.md. Golfkuponger: Steg 3 i hero-loopen: sex banfoton med banans namn runt Ullnas klubbsida.",
+   "notes": "Tekniken är godkänd. Vårt eget exempel: ej byggt än – visa ett utkast och låt beställaren godkänna.",
+   "verified_at": "2026-11-27",
+   "preview": null,
+   "id": "teknik.kladnypa-rad",
+   "name": "Klädnypa-rad med foton runt telefonen",
+   "type": "technique",
+   "medium": "video",
+   "formats": [
+    "9:16",
+    "4:5",
+    "1:1"
+   ],
+   "engine": "none",
+   "description": "[bevis] En streckad lina med fotokort (klädnypor) hänger bakom telefonen och gungar in från sidorna – utbudet blir fysiskt. Varför: Visar bredden i utbudet varmt och konkret i stället för en siffra – och ramar in appens skärm i mitten.",
+   "tags": [
+    "teknik",
+    "bevis",
+    "video",
+    "carousel",
+    "bevis",
+    "utbud",
+    "foton",
+    "polaroid",
+    "klädnypa",
+    "lina",
+    "banor",
+    "mängd"
+   ],
+   "path": "library/techniques/kladnypa-rad.md",
+   "status": "verified",
+   "teknik": {
+    "roll": "bevis",
+    "medium": [
+     "video",
+     "carousel"
+    ],
+    "tajming": "In 0,6 s per kort med 0,06 s förskjutning; pendeln klingar av på ~1 s.",
+    "bevis": {
+     "källa": "https://www.youtube.com/watch?v=WJbm3E0op1E",
+     "kreatör": "Epassi (officiell kanal) – Så här fungerar Epassiappen",
+     "likes": null,
+     "kommentarer": null,
+     "visningar": 17310,
+     "datum": "2022-12-19",
+     "lokal_kopia": "work/references/youtube-WJbm3E0op1E/",
+     "notering": "60 s, 16:9, musik utan röst (110 BPM). Svävande 3D-iPhone med appens riktiga skärmar på mörkgrått; nedbruten med rea-video 2026-11-27. Vi lånar greppen, aldrig Epassis färger, bilder, formuleringar eller musik."
+    },
+    "eget_exempel": "ej byggt än – visa ett utkast och låt beställaren godkänna",
     "exempel": []
    }
   },
@@ -14035,13 +14384,13 @@
     ],
     "tajming": "Ett ord per 2,5–3 s (läsregeln för korta ord), byte exakt på taktslag; staplarna följer ljudet bildruta för bildruta.",
     "bevis": {
-     "källa": "Lokal fil: Downloads/spotify-new-app-reveal.mp4 (nedladdad av Jonas 2026-11-11)",
-     "kreatör": "Spotify (officiell app-reveal/lanseringstrailer)",
+     "källa": "https://storage.googleapis.com/pr-newsroom-wp/1/2023/03/New-Home-Feed_FTR-Sizzle-Video.mp4",
+     "kreatör": "Spotify (officiell sizzle-film, Stream On 2023 – 'New Home Feed')",
      "likes": null,
      "kommentarer": null,
-     "datum": null,
+     "datum": "2023-03-08",
      "lokal_kopia": "work/references/spotify-new-app-reveal/",
-     "notering": "55 s, 16:9, inga hårda klipp – bara mjuka övergångar. Länk, siffror och datum saknas (lokal fil). Inspo för app-lanseringar. Vi lånar greppen, aldrig Spotifys färger, bilder, formuleringar, ljud eller logga."
+     "notering": "55 s, 16:9, inga hårda klipp – bara mjuka övergångar. Publicerad i Spotifys pressrum (https://newsroom.spotify.com/2023-03-08/new-home-page-scroll-clips-previews/); länken återfunnen 2026-12-02 och verifierad mot filen (samma storlek och längd). Siffror saknas (ingen social post). Inspo för app-lanseringar. Vi lånar greppen, aldrig Spotifys färger, bilder, formuleringar, ljud eller logga."
     },
     "eget_exempel": "ej byggt än – visa ett utkast och låt beställaren godkänna",
     "exempel": []
@@ -14331,13 +14680,13 @@
     ],
     "tajming": "Bågarna in 0,8–1,2 s, genomdyket 0,4–0,6 s med ease-in. Referensen använder den 5 gånger på 55 s (var ~10:e s).",
     "bevis": {
-     "källa": "Lokal fil: Downloads/spotify-new-app-reveal.mp4 (nedladdad av Jonas 2026-11-11)",
-     "kreatör": "Spotify (officiell app-reveal/lanseringstrailer)",
+     "källa": "https://storage.googleapis.com/pr-newsroom-wp/1/2023/03/New-Home-Feed_FTR-Sizzle-Video.mp4",
+     "kreatör": "Spotify (officiell sizzle-film, Stream On 2023 – 'New Home Feed')",
      "likes": null,
      "kommentarer": null,
-     "datum": null,
+     "datum": "2023-03-08",
      "lokal_kopia": "work/references/spotify-new-app-reveal/",
-     "notering": "55 s, 16:9, inga hårda klipp – bara mjuka övergångar. Länk, siffror och datum saknas (lokal fil). Inspo för app-lanseringar. Vi lånar greppen, aldrig Spotifys färger, bilder, formuleringar, ljud eller logga."
+     "notering": "55 s, 16:9, inga hårda klipp – bara mjuka övergångar. Publicerad i Spotifys pressrum (https://newsroom.spotify.com/2023-03-08/new-home-page-scroll-clips-previews/); länken återfunnen 2026-12-02 och verifierad mot filen (samma storlek och längd). Siffror saknas (ingen social post). Inspo för app-lanseringar. Vi lånar greppen, aldrig Spotifys färger, bilder, formuleringar, ljud eller logga."
     },
     "eget_exempel": "ej byggt än – visa ett utkast och låt beställaren godkänna",
     "exempel": []
@@ -14797,13 +15146,13 @@
     ],
     "tajming": "In 0,4–0,5 s, ut 0,4–0,6 s; stå minst läsregeln (max(5/6, tecken/12) + 0,9 s).",
     "bevis": {
-     "källa": "Lokal fil: Downloads/spotify-new-app-reveal.mp4 (nedladdad av Jonas 2026-11-11)",
-     "kreatör": "Spotify (officiell app-reveal/lanseringstrailer)",
+     "källa": "https://storage.googleapis.com/pr-newsroom-wp/1/2023/03/New-Home-Feed_FTR-Sizzle-Video.mp4",
+     "kreatör": "Spotify (officiell sizzle-film, Stream On 2023 – 'New Home Feed')",
      "likes": null,
      "kommentarer": null,
-     "datum": null,
+     "datum": "2023-03-08",
      "lokal_kopia": "work/references/spotify-new-app-reveal/",
-     "notering": "55 s, 16:9, inga hårda klipp – bara mjuka övergångar. Länk, siffror och datum saknas (lokal fil). Inspo för app-lanseringar. Vi lånar greppen, aldrig Spotifys färger, bilder, formuleringar, ljud eller logga."
+     "notering": "55 s, 16:9, inga hårda klipp – bara mjuka övergångar. Publicerad i Spotifys pressrum (https://newsroom.spotify.com/2023-03-08/new-home-page-scroll-clips-previews/); länken återfunnen 2026-12-02 och verifierad mot filen (samma storlek och längd). Siffror saknas (ingen social post). Inspo för app-lanseringar. Vi lånar greppen, aldrig Spotifys färger, bilder, formuleringar, ljud eller logga."
     },
     "eget_exempel": "ej byggt än – visa ett utkast och låt beställaren godkänna",
     "exempel": []
@@ -16415,6 +16764,57 @@
     "tryck"
    ],
    "path": "library/templates/golfkuponger-golfboll3d/golfboll.py",
+   "status": "verified"
+  },
+  {
+   "kit": "golfkuponger",
+   "kit_title": "Golfkuponger – portal-slutscen (förmånsportalerna)",
+   "source": {
+    "name": "Golfkuponger (egen produktion)",
+    "url": "",
+    "license": "Eget material; portalloggorna = officiella SVG från respektive företags webbplats (visar var produkten finns)"
+   },
+   "cost": "free",
+   "requires": [],
+   "use": "cd library/templates/golfkuponger-portal-slut && node rendera.mjs  (-> ut/gk-portal-slut-9x16.mp4 + -4x5.mp4); lägg som SLUTBILD eller concat efter filmen (work/gk-psst/leverans.sh)",
+   "notes": "Jonas 2026-12-02: valde färg 2×2 + svingloggans glans med EN stjärna. Effekter på loggorna (svep två gånger, puls/halo, komet, djup, gnistor, ringar, neon) underkända. Loggorna hämtade som SVG 2026-12-02 – Epassi och Benifex har bytt logga sedan äldre material.",
+   "verified_at": "2026-12-02",
+   "preview": {
+    "video": "library/previews/golfkuponger.template.portal-slut.mp4",
+    "still": "library/previews/golfkuponger.template.portal-slut.jpg"
+   },
+   "id": "golfkuponger.template.portal-slut",
+   "name": "Portal-slutscen – Sök Golfkuponger i din förmånsportal (Epassi, Benifex, S&P, Edenred), 4,5 s",
+   "type": "template",
+   "medium": "video",
+   "formats": [
+    "9:16",
+    "4:5"
+   ],
+   "engine": "html-playwright",
+   "description": "Återanvändbar slutscen för filmer som hänvisar till förmånsportalen. GK-loggan och SÖK GOLFKUPONGER / i din förmånsportal kommer in som ett block och lägger sig; de fyra portalloggorna i officiella färger (2×2, samma optiska höjd, inga rutor) tonar in tillsammans; en enda glans som på svingloggan i Spotlight-slutbilden (snabb vit metallreflex och en tunn fyruddig stjärna); bara bakgrundens ljus rör sig. Byggd efter hur Disney+, Zelle, Apple Pay och Stripe visar partnermärken. Tyst ljudspår – läggs efter en film. Ersätter portalvarianten med vita kort i golfare-i-stad-slutscen.",
+   "tags": [
+    "golfkuponger",
+    "slutscen",
+    "slutbild",
+    "end card",
+    "cta",
+    "förmånsportal",
+    "friskvårdsportal",
+    "portal",
+    "epassi",
+    "benifex",
+    "söderberg & partners",
+    "edenred",
+    "logos",
+    "partnerloggor",
+    "glans",
+    "svinglogga",
+    "reels",
+    "meta",
+    "4:5"
+   ],
+   "path": "library/templates/golfkuponger-portal-slut/README.md",
    "status": "verified"
   },
   {

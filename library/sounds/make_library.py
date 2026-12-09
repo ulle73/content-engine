@@ -32,9 +32,15 @@ PD = "Public domain (Wikimedia Commons: Public Domain Mark 1.0; Edison-inspelnin
 # Ljud som används i flera filmer eller bara i en senare film (id -> användning)
 USED_IN = {k: FILM + "; " + FILM2 for k in ("sound.smack-dov-trumma", "sound.klocktick", "sound.papper-glid", "sound.bollsus", "music.under-the-sun")}
 USED_IN.update({k: USED_IN.get(k, FILM) + "; GK Skriet" for k in ("sound.papper-riv", "sound.golftraff", "sound.bollsus", "sound.eld-sprak", "music.running-out-of-time", "music.under-the-sun")})
+FILM8 = "GK Så köper du golf i appen (instruktionsfilm, work/gk-demo-kop v06), godkänd av Jonas 2026-12-03"
+APPLE = ("Apples systemljud (iOS UISounds via github.com/extratone/iOSSystemSounds, fast commit) – Jonas beslut 2026-11-12: "
+         "Apples ljud exakt i våra filmer (som mallen imessage-samtal). Filen checkas inte in i git – hämtas")
+USED_IN.update({"music.close-up": FILM5 + "; " + FILM8, "sound.mobiltryck": FILM2 + "; " + FILM8 + " (svagt, bara på viktiga tryck)",
+                "sound.iphone-tangentklick": FILM8})
 NEW2 = {"music.comical", "sound.bekraftelse", "sound.dorr-knarr", "sound.syrsor", "sound.mejlnotis", "sound.mobiltryck", "sound.tangenter"}
 
 # id, namn, roll (när det passar), sökord, källa, licens, file|url, md5, cut, nivåtips
+USED_IN["sound.banmiljo-eftermiddag"] = "Ljudtest Seed Audio 1.5 (work/ljudtest-seed-audio, 4B) – godkänd av Jonas 2026-12-09, ingen film än"
 S = [
     ("sound.spola-tillbaka", "Spola tillbaka (bandspelare)", "Spola tillbaka / rewind-övergång, VHS, tillbakablick",
      ["spola tillbaka", "rewind", "vhs", "kassett", "band", "övergång", "baklänges"],
@@ -59,6 +65,12 @@ S = [
      ["golf", "putt", "boll i hål", "kopp", "hole in", "green"],
      "Freesound 21878 (inbeeld) – golf_putting.wav", CC0, "library/sounds/files/boll-i-hal_freesound-21878.wav", None, None,
      "Mycket tyst original (-39 dB): placera på ansatsen (~0,4 s in) och nivåsätt ~6 dB över musiken."),
+    ("sound.banmiljo-eftermiddag", "Banmiljö, sommareftermiddag", "Lugn eftermiddag på golfbanan: fåglar, ett avlägset slag, svagt sorl utan ord (10 s, bädd under bild)",
+     ["golf", "bana", "miljö", "ambience", "fåglar", "sommar", "bakgrund", "ai-genererat"],
+     "Seed Audio 1.5 via OpenRouter (library/tools/make_audio.py), prompt i work/ljudtest-seed-audio/ljud.json (4B)",
+     "Eget AI-genererat ljud (ByteDance Seed Audio 1.5 via OpenRouter) – godkänt av Jonas 2026-12-09; läs modellens villkor före första annonsen",
+     "library/sounds/files/banmiljo-eftermiddag_seed-audio.mp3", None, None,
+     "-18,8 LUFS original. Lägg som bädd ~10 dB under musiken; loopa med korsövertoning om scenen är längre än 10 s."),
     ("sound.golftraff", "Golfträff", "Klubba träffar bollen, kort skarp träff (även svagt under andra smällar)",
      ["golf", "slag", "träff", "drive", "klubba", "hit"],
      "Pixabay – golf 14 (freesound_community 94167)", PIXABAY, "library/sounds/files/golftraff_pixabay-94167.mp3", None, None,
@@ -159,6 +171,12 @@ S = [
      ["svep", "whoosh", "zoom in", "snabb", "övergång"], "Mixkit 1490 – Fast whoosh transition", MIXKIT, None,
      "https://assets.mixkit.co/active_storage/sfx/1490/1490-preview.mp3", "63676fdad508b6c600dc89266ba431a0", None,
      "Toppen ~0,5 s efter rörelsens start, ~3 dB över musiken."),
+    ("sound.iphone-tangentklick", "iPhones tangentklick (key_press_click)", "En siffra eller bokstav skrivs på iPhones tangentbord – ett klick per tecken",
+     ["tangent", "tangentbord", "iphone", "apple", "klick", "skriva", "siffra", "key press"],
+     "iOS key_press_click (Apple) via extratone/iOSSystemSounds 04048879", APPLE, None,
+     "https://raw.githubusercontent.com/extratone/iOSSystemSounds/04048879c4b16f2372009e1a1d75207647ce16da/caf/key_press_click.caf",
+     "c594c8516ba82b4914732758d7739aad", None,
+     "4,5 ms, ansats direkt. Ett per tecken på rutan där tecknet syns; ~-9 dB (svagare än knappklick) under en musikbädd."),
     ("music.close-up", "Musik: Close Up (105 BPM, corporate)", "Bädd under berättarröst i förklarings-/produktfilm – lätt, modern, inte glad reklampop",
      ["musik", "corporate", "bädd", "berättarröst", "explainer", "så funkar", "105 bpm"], "Mixkit musik 1167 – Close Up (Michael Ramir C.)", MIXKIT_MUSIC, None,
      "https://assets.mixkit.co/music/1167/1167.mp3", "624504b8c9f8340b6729d62b711c734d", None,

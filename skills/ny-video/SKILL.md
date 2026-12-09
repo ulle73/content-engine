@@ -36,7 +36,8 @@ idé för bredd. Byt gärna en idé för hand (`python library/tools/find.py "<o
 
 Fyll i varje riktning som en **helhet**: formspråk, bärande effekt/övergång (ur banken: `--type transition|effect`),
 textbehandling (`--type text`), ljud (`skills/ljud`), en **stillbild** och helst ett **rörelsetest på ~3 s** av det
-bärande ögonblicket (inte en färdig film). Rendera och visa:
+bärande ögonblicket – med riktigt material och rätt typsnitt, aldrig grå platshållare eller platt ram (då hellre bara
+stillbilden). Rendera och visa:
 
 ```bash
 python scripts/riktningar.py work/<film>        # → out/riktningar.png (stoppar om Blender-frågan/materialet saknas)
@@ -90,35 +91,18 @@ Fråga: *kunde den här filmen ha haft en annan logga i slutet?* Om ja – inte 
 
 ## 3. Storyboard – samma för båda vägarna
 
-Valet blir ett `"storyboard"`-block i `work/<film>/film.json` med `blender` och `material` för hela filmen
-(`skills/video-regler` avsnitt 2). `./make.sh storyboard` → `out/storyboard.png` → Jonas godkänner →
-`storyboard.py --godkann` → `./make.sh bild` (spärrad tills dess).
+Valet blir ett `"storyboard"`-block i `work/<film>/film.json` (`skills/video-regler` avsnitt 1). Arket → Jonas
+godkänner → bygg. Varje version som sparas får automatiskt QA och AI-granskning (`skills/video-regler` avsnitt 3).
 
-## 4. Publikens resultat in i banken (Meta)
+## 4. Publikens resultat (Meta)
 
-Banken ska lära sig av publiken, inte bara av Jonas tycke. Uppdatera minst en gång i månaden och alltid innan en ny
-förslagsrunda om resultaten är äldre än 30 dagar (`work/_idebank/resultat.json`, fältet `hamtad`):
-1. Dashboard-MCP `data_fraga`, **en fråga per säsongsfönster** (säsongerna i `library/ideas/sasonger.json`: vinter
-   jan–feb, vår mar–maj, sommar jun–aug, höst sep–okt, deadline nov–dec; `ads_daily` sparar 120 dagar): table
-   `ads_daily`, filter `platform = Meta`, `date_from/date_to` = säsongens dagar, group_by `[ad, format]`, summor
-   `cost→kr, impressions→vis, clicks→klick, outcome→kv, purchases→kop, offline_purchases→portal, video_3s_views→v3,
-   thruplays→tp`, having `kr >= 20`. Spara som `work/_idebank/export-<säsong>-<år>.json`:
-   `{"fran": "...", "till": "...", "rows": [...]}`.
-2. `python library/ideas/resultat.py importera work/_idebank/export-*.json` – säsongerna sparas i
-   `work/_idebank/historik.json` (samma säsong och år ersätts), så historiken växer även när `ads_daily` rullar vidare.
-3. Läs "Ej kopplade": titta på bilden (dashboardens `creatives`/meta-ads `ads_get_creatives`) och lägg en regel i
-   `library/ideas/annonskoppling.json` – eller en ny idé om konceptet saknas i banken. `resultat.py berakna` räknar om.
-
-**Mätbarhet:** under 10 kundvagnar eller 500 kr = för lite (påverkar inte); 10+ = indikation (±~50 %, halv vikt);
-30+ kundvagnar och 1 500 kr = mätbart (±~30 %, full vikt). Varje idé jämförs med **övriga annonser i samma säsong**
-(index), med 90 %-intervall och slutsatsen "säkert bättre/sämre/ingen säker skillnad". Förslagen
-(`riktningar.py --forslag`) använder **nuvarande säsong** när den är minst en indikation, annars alla säsonger; arket
-visar "Publiken i Meta" per riktning. Siffrorna stannar lokalt i `work/` (repot är publikt).
-Vi skapar, publicerar och ändrar inget i Meta – byrån laddar upp; vi läser bara.
+`riktningar.py --forslag` väger idéerna med Meta-resultat per säsong (`work/_idebank/resultat.json`). Är resultaten
+äldre än 30 dagar: uppdatera enligt `docs/meta-resultat-i-idebanken.md` innan förslagsrundan.
 
 ## 5. Lärande tillbaka till banken
 
 När Jonas valt eller underkänt: lägg ett omdöme på idén i `library/ideas/make_ideas.py` (`omdome`: datum, Jonas,
 👍/👎, kommentar; `anvand` när en film görs) och kör `python library/ideas/make_ideas.py && python
 library/tools/build_catalog.py`. Godkänd film på en oprövad idé → `status="verified"` med filmen som bevis. Ny bra
-idé som inte fanns → ny post. Det är så nästa förslagsrunda blir bättre och inte upprepar sig.
+idé som inte fanns → ny post. Sätt status på versionen i `/versioner/` och i `work/FILMER.md` – det styr vilka mallar
+och effekter som rankas högst nästa gång (`library/tools/omdomen.py`). Omdömen om smak: `library/smak/jonas.md`.

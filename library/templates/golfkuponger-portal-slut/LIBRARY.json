@@ -1,0 +1,30 @@
+{
+  "kit": "golfkuponger",
+  "title": "Golfkuponger – portal-slutscen (förmånsportalerna)",
+  "source": {
+    "name": "Golfkuponger (egen produktion)",
+    "url": "",
+    "license": "Eget material; portalloggorna = officiella SVG från respektive företags webbplats (visar var produkten finns)"
+  },
+  "items": [
+    {
+      "id": "golfkuponger.template.portal-slut",
+      "name": "Portal-slutscen – Sök Golfkuponger i din förmånsportal (Epassi, Benifex, S&P, Edenred), 4,5 s",
+      "type": "template",
+      "medium": "video",
+      "formats": ["9:16", "4:5"],
+      "engine": "html-playwright",
+      "description": "Återanvändbar slutscen för filmer som hänvisar till förmånsportalen. GK-loggan och SÖK GOLFKUPONGER / i din förmånsportal kommer in som ett block och lägger sig; de fyra portalloggorna i officiella färger (2×2, samma optiska höjd, inga rutor) tonar in tillsammans; en enda glans som på svingloggan i Spotlight-slutbilden (snabb vit metallreflex och en tunn fyruddig stjärna); bara bakgrundens ljus rör sig. Byggd efter hur Disney+, Zelle, Apple Pay och Stripe visar partnermärken. Tyst ljudspår – läggs efter en film. Ersätter portalvarianten med vita kort i golfare-i-stad-slutscen.",
+      "tags": ["golfkuponger", "slutscen", "slutbild", "end card", "cta", "förmånsportal", "friskvårdsportal", "portal", "epassi", "benifex", "söderberg & partners", "edenred", "logos", "partnerloggor", "glans", "svinglogga", "reels", "meta", "4:5"],
+      "use": "cd library/templates/golfkuponger-portal-slut && node rendera.mjs  (-> ut/gk-portal-slut-9x16.mp4 + -4x5.mp4); lägg som SLUTBILD eller concat efter filmen (work/gk-psst/leverans.sh)",
+      "notes": "Jonas 2026-12-02: valde färg 2×2 + svingloggans glans med EN stjärna. Effekter på loggorna (svep två gånger, puls/halo, komet, djup, gnistor, ringar, neon) underkända. Loggorna hämtade som SVG 2026-12-02 – Epassi och Benifex har bytt logga sedan äldre material.",
+      "verified_at": "2026-12-02",
+      "preview": {
+        "video": "library/previews/golfkuponger.template.portal-slut.mp4",
+        "still": "library/previews/golfkuponger.template.portal-slut.jpg"
+      },
+      "path": "library/templates/golfkuponger-portal-slut/README.md",
+      "status": "verified"
+    }
+  ]
+}

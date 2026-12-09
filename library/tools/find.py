@@ -5,7 +5,8 @@ Usage:
                                [--medium video] [--kit nextphase] [--verified] [--limit 15] [--json]
 
 Ranks entries in library/catalog.json by how well the words match name, tags, description,
-kit and `use`; verified entries and entries with a preview rank higher.
+kit and `use`; verified entries and entries with a preview rank higher, and so do entries used in films Jonas
+approved (library/.omdomen.json, built by omdomen.py from work/) – entries from rejected films rank lower.
 """
 
 from __future__ import annotations
@@ -17,6 +18,10 @@ import sys
 from pathlib import Path
 
 LIBRARY = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import omdomen  # noqa: E402
+
+OMDOMEN = omdomen.las()
 
 
 def tokens(text: str) -> list[str]:
@@ -54,7 +59,7 @@ def score(item: dict, words: list[str]) -> float:
         total *= 1.2
     if item.get("cost") == "paid":
         total *= 0.8
-    return total
+    return total * omdomen.faktor(OMDOMEN.get(item.get("id", "")))
 
 
 def main() -> int:
@@ -104,6 +109,9 @@ def main() -> int:
         preview = (item.get("preview") or {})
         shown = preview.get("video") or preview.get("still") or "–"
         flags = item["status"] + (" · betald" if item.get("cost") == "paid" else "")
+        o = OMDOMEN.get(item["id"])
+        if o and (o["godkand"] or o["underkand"]):
+            flags += f" · Jonas ✓{len(o['godkand'])} ✗{len(o['underkand'])}"
         print(f"{item['id']}  [{item['type']} · {item['engine']} · {'/'.join(item['formats'])} · {flags}]")
         print(f"    {item['name']}: {item['description']}")
         if item.get("use"):
