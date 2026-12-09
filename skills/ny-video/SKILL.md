@@ -50,6 +50,9 @@ Det här ska användas när motsvarande sak syns i filmen – en egen, sämre va
 - **Telefon eller appen i bild → 3D-telefonen** `golfkuponger.template.telefon3d`
   (`library/templates/golfkuponger-telefon3d`, iPhone 18 Pro i three.js med appens riktiga skärmar). **Aldrig en platt
   telefonram** (Jonas 2026-11-27, efter att startsidesfilmen fick en platt telefon trots att 3D-modellen fanns).
+- **Golfboll med vår logga i bild → 3D-golfbollen** `golfkuponger.template.golfboll3d`
+  (`library/templates/golfkuponger-golfboll3d`, Blender: riktiga dimplar, GK-loggan i guld som fabrikstryck, valfri
+  vinkel med alfa). Godkänd av Jonas 2026-12-03.
 - **En person i tecknat → Tourleif** (`golfkuponger.character.tourleif`), chef → Chefen (`library/templates/golfkuponger-chefen`).
 - **Slutet → Spotlight-slutbilden** (`edit-renderer/outros/golfkuponger/spotlight-<format>.mp4`).
 - **Chatt → iMessage-mallen** (`library/templates/imessage-samtal`), **stad + bana → golfare-i-stad**.

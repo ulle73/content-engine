@@ -104,6 +104,8 @@ Ordning, starkast först: **tal → hjältljudet i huvudmomentet → musik → �
 | **TikTok Commercial Music Library / Meta Sound Collection** | Ja, inom respektive plattform | Företagskonton får inte använda vanliga topplåtar i annonser |
 | **Epidemic Sound / Artlist** | Ja, med företagslicens | Bäst utbud; stems och förlängda versioner |
 | **ACE-Step** (lokal musikgenerering, `library/tools/make_music.py`) | Eget material | Generera 2 tagningar, välj med mätning (puls, dynamik, naturligt slut) och lyssning |
+| **Seed Audio 1.5 via OpenRouter** (`library/tools/make_audio.py`, även ElevenLabs v4) | Eget genererat – läs modellens villkor före första annonsen | Svensk speaker, effekter, miljö, korta jinglar; ca 0,15 USD/min. Ljud anges i hakparentes: `[driverslag, bollen viner iväg]`. Provat 2026-12-09: bra svenska, läser inte upp hakparenteser; enstaka felsägningar ("Dalfkuponger") – provlyssna alltid |
+| **Lyria 3 Pro via OpenRouter** (Google, musik, chat completions med `stream: true` + `modalities: ["text","audio"]`) | Eget genererat – läs villkoren före första annonsen | Instrumental bakgrundsmusik ~60 s för 0,08 USD/låt; beskriv syfte, BPM, instrument, "steady energy, no drops" och slutackord. Seed Audio gör också musik men nekar slumpvis med "copyright restrictions" (ca 3 av 4 försök 2026-12-09; nekade anrop kostar inget) – kör om samma prompt tills den lyckas, ange gärna `voice` + `instructions: "Do not speak. Only the background music."`. Provat 2026-12-09 under instruktionsfilmen (`work/gk-demo-kop/ljud/prov-ai/`) |
 | BBC Sound Effects | **Nej** (icke-kommersiellt) | Använd inte |
 
 Spara alltid källa, licens och id i en `SOURCES.txt` bredvid ljudfilerna. Läs licensen på källans egen sida innan första användningen.

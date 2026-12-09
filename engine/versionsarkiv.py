@@ -31,7 +31,7 @@ FORMAT_RE = re.compile(r"(9x16|4x5|16x9|1x1)")
 VERSION_RE = re.compile(r"^v(\d{2,})$")
 STATUSAR = ("utkast", "godkänd", "underkänd")
 # Byggunderlag som kopieras med varje version (filnamn eller glob, relativt filmmappen).
-STANDARD_KALLA = ["film*.json", "*.html", "*.js", "*.mjs", "*.py", "*.sh", "MANUS.md", "README.md"]
+STANDARD_KALLA = ["film*.json", "*.html", "*.js", "*.mjs", "*.py", "*.sh", "MANUS.md", "README.md", "blender/*.py"]
 MAX_KALLA_BYTES = 2 * 1024 * 1024
 # Hjälpfilmer i resultat/ som inte är versioner av filmen (t.ex. jämförelser sida vid sida med en referens).
 IGNORERA_PREFIX = ("jamforelse", ".")
