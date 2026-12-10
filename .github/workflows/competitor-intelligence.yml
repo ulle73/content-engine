@@ -54,9 +54,8 @@ jobs:
       R2_BUCKET_NAME: ${{ secrets.CONTENT_R2_BUCKET_NAME }}
       R2_ACCESS_KEY_ID: ${{ secrets.CONTENT_R2_ACCESS_KEY_ID }}
       R2_SECRET_ACCESS_KEY: ${{ secrets.CONTENT_R2_SECRET_ACCESS_KEY }}
-      HIGGSFIELD_API_KEY: ${{ secrets.CONTENT_HIGGSFIELD_API_KEY }}
-      HIGGSFIELD_API_SECRET: ${{ secrets.CONTENT_HIGGSFIELD_API_SECRET }}
       HIGGSFIELD_API_KEY_GK: ${{ secrets.CONTENT_HIGGSFIELD_API_KEY_GK }}
+      HIGGSFIELD_API_SECRET_GK: ${{ secrets.CONTENT_HIGGSFIELD_API_SECRET_GK }}
       MEDIA_STORAGE: r2
       APP_URL: http://127.0.0.1:8765
       PHASE: ${{ (github.event.schedule == '17 6 * * *' || inputs.phase == 'start') && 'start' || 'full' }}

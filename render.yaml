@@ -51,14 +51,13 @@ services:
         sync: false
       - key: R2_REGION
         value: auto
+      # Bara Golfkupongers eget Higgsfield-konto (aldrig privata nycklar). Nyckeln kan vara "key:secret".
       - key: HIGGSFIELD_API_KEY_GK
+        sync: false
+      - key: HIGGSFIELD_API_SECRET_GK
         sync: false
       # Free stock video (pexels.com/api) for mood shots without own footage (engine/edit/stock.py).
       - key: PEXELS_API_KEY
-        sync: false
-      - key: HIGGSFIELD_API_KEY
-        sync: false
-      - key: HIGGSFIELD_API_SECRET
         sync: false
       - key: HIGGSFIELD_WEBHOOK_ENABLED
         value: "true"
