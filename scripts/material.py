@@ -424,8 +424,14 @@ def ref_status(d: Path | None) -> str:
     if not (rea / "breakdown.json").exists():
         return "hämtad"
     svar = rea / "review_answers.json"
-    if (rea / "VIDEO.md").exists() and svar.exists() and '"narrative"' in svar.read_text(encoding="utf-8", errors="ignore"):
-        return "granskad"
+    if (rea / "VIDEO.md").exists() and svar.exists():
+        # rea-video skriver en tom mall; granskad = någon har fyllt i den (by eller minst en berättelsepunkt)
+        try:
+            svaren = json.loads(svar.read_text(encoding="utf-8"))
+        except ValueError:
+            svaren = {}
+        if svaren.get("by") or any((s.get("narrative") or {}).get("point") for s in svaren.get("shots", [])):
+            return "granskad"
     return "nedbruten – granskning saknas"
 
 
