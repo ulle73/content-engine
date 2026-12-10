@@ -29,7 +29,7 @@ länkar.txt är Jonas önskan ("tänkt till farsdag", "gör vår version") – d
 ## 1. Planera
 
 ```bash
-python scripts/batch.py planera <namn> --antal 20 --bestallning "<vad Jonas bad om>" [--format 9:16] [--referenser 8]
+python scripts/batch.py planera <namn> --antal 20 [--langd 10] --bestallning "<vad Jonas bad om>" [--format 9:16] [--referenser 8]
 ```
 Väljer N olika utgångspunkter: Jonas egna länkar först, sedan granskade referensfilmer (högst en per varumärke) och
 resten ur idébanken i **olika genrer** (nyligen använda och 👎 längre ner, Meta-resultat väger in). Skapar

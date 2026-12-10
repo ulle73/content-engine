@@ -3,7 +3,7 @@
 
 Flödet stannar vid storyboarden: inget renderas och inget betalt genereras förrän Jonas valt vilka filmer som ska byggas.
 
-  python scripts/batch.py planera <namn> --antal 20 [--bestallning "farsdag, presentkort"] [--format 9:16] [--referenser 8]
+  python scripts/batch.py planera <namn> --antal 20 [--langd 10] [--bestallning "farsdag, presentkort"] [--format 9:16] [--referenser 8]
       # läser REKLAMMATERIAL (scripts/material.py) och väljer N olika utgångspunkter: hämtade referensfilmer ur
       # 06 Inspiration/länkar.txt (Jonas egna länkar överst först) + idéer ur idébanken i olika genrer.
       # Skapar work/_batch/<namn>/batch.json och en mapp per film, work/<namn>-NN/film.json, med ett tomt
@@ -82,7 +82,8 @@ def referenskandidater() -> tuple[list[dict], list[str]]:
     return unika, saknas
 
 
-def planera(namn: str, antal: int, bestallning: str, fmt: str, n_ref: int | None, bolag: str) -> int:
+def planera(namn: str, antal: int, bestallning: str, fmt: str, n_ref: int | None, bolag: str,
+            langd: float | None = None) -> int:
     import riktningar as rk  # läser idébanken + Meta-resultat
 
     bdir = BATCH / slug(namn)
@@ -117,8 +118,11 @@ def planera(namn: str, antal: int, bestallning: str, fmt: str, n_ref: int | None
             continue
         mapp.mkdir(parents=True)
         film = {"titel": f["titel"], "batch": slug(namn), "nr": nr, "format": fmt, "bestallning": bestallning,
+                "langd_s": langd,
                 "kalla": {k: f[k] for k in ("vag", "kalla", "lank", "kommentar", "genre", "premiss") if f.get(k)},
-                "storyboard": {"titel": f"{f['titel']} · {fmt}", "sammanfattning": "", "format": fmt, "regler": [],
+                "storyboard": {"titel": f"{f['titel']} · {langd:g} s · {fmt}" if langd else f"{f['titel']} · {fmt}",
+                               "sammanfattning": "", "format": fmt,
+                               "regler": [f"exakt {langd:g} s – sista scenen slutar på {langd:g}"] if langd else [],
                                "tekniker": [], "blender": {}, "material": [], "scener": []}}
         if f["vag"] == "referens":
             film["storyboard"]["referens"] = f"{f['kalla']}/rea/VIDEO.md"
@@ -133,7 +137,7 @@ def planera(namn: str, antal: int, bestallning: str, fmt: str, n_ref: int | None
                 for m in f.get("material_ide", [])]
         (mapp / "film.json").write_text(json.dumps(film, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     data = {"namn": slug(namn), "skapad": dt.datetime.now().isoformat(timespec="seconds"), "bestallning": bestallning,
-            "format": fmt, "antal": len(varvat), "material": material["uppdaterad"], "filmer": varvat,
+            "format": fmt, "langd_s": langd, "antal": len(varvat), "material": material["uppdaterad"], "filmer": varvat,
             "referenser_ej_hamtade": saknas}
     spara(bdir / "batch.json", data)
     print(f"Batch {slug(namn)}: {len(varvat)} filmer ({sum(f['vag'] == 'referens' for f in varvat)} från referensfilmer, "
@@ -200,7 +204,7 @@ h1{{font-size:40px;margin:0 0 6px}} .sub{{opacity:.7;margin-bottom:28px}}
 img{{width:100%;border-radius:8px;border:1px solid #0001}} .tom{{height:160px;border:2px dashed #0002;border-radius:8px;
 display:flex;align-items:center;justify-content:center;opacity:.5}}
 </style><h1>{html.escape(data['namn'])} – {len(data['filmer'])} filmer</h1>
-<div class="sub">{html.escape(data.get('bestallning') or '')} · {html.escape(data['format'])} · Välj vilka som ska byggas
+<div class="sub">{html.escape(data.get('bestallning') or '')} · {html.escape(data['format'])}{f" · {data['langd_s']:g} s" if data.get('langd_s') else ''} · Välj vilka som ska byggas
 (t.ex. "1, 4, 7"). Inget är renderat än.</div><div class="grid">{''.join(kort)}</div>"""
     page = out / "oversikt.html"
     page.write_text(sida, encoding="utf-8")
@@ -241,6 +245,7 @@ def main(argv=None) -> int:
     p.add_argument("--antal", type=int, default=20)
     p.add_argument("--bestallning", default="")
     p.add_argument("--format", default="9:16", choices=["9:16", "4:5", "1:1", "16:9"])
+    p.add_argument("--langd", type=float, help="filmernas längd i sekunder, t.ex. 10")
     p.add_argument("--referenser", type=int, help="hur många som utgår från referensfilmer (standard hälften)")
     p.add_argument("--bolag", default="golfkuponger")
     for namn in ("status", "ark"):
@@ -251,7 +256,7 @@ def main(argv=None) -> int:
     g.add_argument("--av", required=True, help="vem som godkände (Jonas)")
     a = ap.parse_args(argv)
     if a.cmd == "planera":
-        return planera(a.namn, a.antal, a.bestallning, a.format, a.referenser, a.bolag)
+        return planera(a.namn, a.antal, a.bestallning, a.format, a.referenser, a.bolag, a.langd)
     if a.cmd == "status":
         return status(a.namn)
     if a.cmd == "ark":
