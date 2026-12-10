@@ -15,7 +15,8 @@ sedan dessa fyra i **ett** meddelande, var och en med ett förslag. Svarar Jonas
 
 1. **Var visas den?** (hemsida → 16:9, ofta utan ljud; Reels → 9:16; båda?)
 2. **Längd?** (förslag utifrån innehållet och läsregeln)
-3. **Vilket material finns?** (appens skärmar, banfoton, VIDEOS/, Tourleif/Chefen, egna inspelningar)
+3. **Vilket material finns?** Kör först `python scripts/material.py index` och läs `work/_material/MATERIAL.md` (allt i
+   REKLAMMATERIAL: loggor, banor, personer, klipp, bilder) – fråga bara om det som saknas där.
 4. **Ska jag leta riktiga, kända företagsfilmer som inspiration?** Ja → väg A. Nej → väg B.
 
 Fakta (köpflöde, siffror) tas ur faktabanken – fråga aldrig om sådant som står där.
@@ -57,7 +58,8 @@ Det här ska användas när motsvarande sak syns i filmen – en egen, sämre va
 - **En person i tecknat → Tourleif** (`golfkuponger.character.tourleif`), chef → Chefen (`library/templates/golfkuponger-chefen`).
 - **Slutet → Spotlight-slutbilden** (`edit-renderer/outros/golfkuponger/spotlight-<format>.mp4`).
 - **Chatt → iMessage-mallen** (`library/templates/imessage-samtal`), **stad + bana → golfare-i-stad**.
-- Appens riktiga skärmar och skärminspelningar: `work/_material/app-2026-11/`; banfoton: `KLUBBAR/` (se CLAUDE.md).
+- Allt material: REKLAMMATERIAL (`work/_material/MATERIAL.md`) – appinspelningar, banfoton per klubb, stockklipp, loggor och
+  personer. Ber Jonas om flera filmer på en gång: `skills/batch-video`.
 Skriv i riktningen och storyboarden vilket byggblock som används (bank-id). Arken varnar när en telefon nämns utan 3D.
 
 ## Blender-frågan – ställ den alltid

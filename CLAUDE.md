@@ -7,10 +7,17 @@ färdiga, snygga mallar och effekter och utgår från dem. Stilen är fri – br
 utgångsläge. Fakta i reklam kommer från faktabanken (`skills/golfkuponger-friskvard`).
 Arbetsfiler och renderingar läggs i `work/` (gitignorerat).
 
-**Bilder och klipp för Golfkuponger:** allt i `C:\Users\rydqv\Downloads\golfkuponger\` får användas i reklam
-(Jonas 2026-11-07) – `KLUBBAR/` (banfoton per klubb: `godkända-för-reklam` + `scrape`, ~360 klubbar), `golfbanor/`,
-`cards/` och stockklippen i `VIDEOS/`. Undantag: `KLUBBAR/raderade/` används aldrig, och `MOBILAPP/` är konfigfiler,
-inget bildmaterial. Fråga inte om rättigheterna. Kopiera det som en film behöver in i filmens egen mapp under `work/`.
+**Material för Golfkuponger (Jonas 2026-12-10): REKLAMMATERIAL** (`C:\Users\rydqv\REKLAMMATERIAL`, fäst i Utforskaren).
+Jonas lägger allt där: `00 Släng in här` (sorteras med `python scripts/material.py sortera --flytta`), `01 Loggor`,
+`02 Golfbanor`, `03 Personer`, `04 Klipp`, `05 Bilder`, `06 Inspiration` (`länkar.txt` = referensfilmer, kommentaren efter
+`#` är Jonas önskan). Mappar som slutar på "(arkiv)" är genvägar till de gamla arkiven i `Downloads\golfkuponger\`
+(KLUBBAR, golfbanor, VIDEOS) och appinspelningarna. Allt där får användas i reklam – fråga inte om rättigheterna.
+`KLUBBAR/raderade/` används aldrig. Läs `work/_material/MATERIAL.md` (`python scripts/material.py index`) innan en film
+planeras och kopiera det en film behöver in i filmens egen mapp under `work/`.
+
+**Många filmer på en gång ("gör 20 videor"): `/batch-video`** (`skills/batch-video/SKILL.md`) – planerar N olika filmer
+ur referenserna och idébanken, en storyboard per film, ett översiktsark där Jonas väljer. Inget renderas eller genereras
+förrän Jonas sagt vilka som ska byggas.
 
 **Ny video (Jonas 2026-11-26): börja i `/ny-video`** (`skills/ny-video/SKILL.md`) – fasta frågor, referensfilm
 eller tre riktningar ur idébanken (`library/ideas`, olika genrer), alltid Blender-frågan och en lista över material som

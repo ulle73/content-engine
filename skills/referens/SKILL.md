@@ -79,6 +79,9 @@ ljudgreppen och vilka tekniker vi tar.
    referensens storyboard in som `"storyboard"` i `film.json`. Ta bort `"referensutkast"` och skriv om **varje scen**:
    samma uppgift i berättelsen, vårt innehåll – riktiga banfoton, Tourleif/Chefen, appen, fakta ur faktabanken,
    Golfkupongers Spotlight-slutbild sist, 9:16. Fyll `rorelse`, `blir`, `ljud` och `text` (läsregeln kontrolleras).
+   Saknar vårt material en bild som referensen behöver: gör den med **Higgsfield** från ett riktigt foto ur
+   REKLAMMATERIAL (Jonas 2026-12-10 – Higgsfield är till för att kopiera inspos). Modell och prompt i scenen; pris
+   först med `scripts/higgsfield_klipp.py pris`, betald start bara efter Jonas ja.
 3. Fyll i `"blender"` (hade det blivit mer premium med Blender?) och `"material"` (vad som saknas för att bli
    perfekt) enligt `skills/ny-video`, och kör anti-slop-frågan.
 4. Fortsätt i `skills/studio` + `skills/video-regler` avsnitt 2: storyboard-arket är beslutsrundan; `./make.sh bild`
