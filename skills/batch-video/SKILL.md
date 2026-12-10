@@ -76,6 +76,5 @@ Spara Jonas omdömen (även om de bortvalda) i idébanken och `library/smak/jona
 
 Jonas 2026-12-10: batchen ska **inte** börja generera videor av sig själv. Bygg först när Jonas uttryckligen ber om
 det, och då bara de godkända. Varje film byggs som vanligt (`skills/film`, `./make.sh`, QA, AI-granskning, låst
-version). Betald AI-generering: visa totalkostnaden och få Jonas ja först, och bara på **Golfkupongers eget
-Higgsfield-konto** – aldrig Jonas privata (Jonas 2026-12-10: osäkert om nyckeln på Render är GK:s eller hans privata;
-kör ingen betald generering förrän det är bekräftat vilket konto `HIGGSFIELD_API_KEY_GK` hör till).
+version). Betald AI-generering: visa totalkostnaden och få Jonas ja först. Lokalt måste Higgsfield-nycklarna heta
+`HIGGSFIELD_API_KEY_GK` / `HIGGSFIELD_API_SECRET_GK` i `.env` (Render har dem redan).
