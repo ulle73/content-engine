@@ -78,3 +78,12 @@ Jonas 2026-12-10: batchen ska **inte** börja generera videor av sig själv. Byg
 det, och då bara de godkända. Varje film byggs som vanligt (`skills/film`, `./make.sh`, QA, AI-granskning, låst
 version). Betald AI-generering: visa totalkostnaden och få Jonas ja först. Lokalt måste Higgsfield-nycklarna heta
 `HIGGSFIELD_API_KEY_GK` / `HIGGSFIELD_API_SECRET_GK` i `.env` (Render har dem redan).
+
+**AI-klipp till en film** (`scripts/higgsfield_klipp.py`, direkt in i `work/<film>/ai/`):
+1. `python scripts/higgsfield_klipp.py pris work/<film> --modell kling3 --start "<riktigt foto>" --prompt "…" --sek 5`
+   för varje AI-klipp i filmerna – GRATIS, ger pris per klipp (`modeller` listar alla).
+2. Visa Jonas en lista: film, klipp, modell, pris – och summan. Vänta på hans ja.
+3. Efter ja: `generera work/<film> <id> --godkant-av Jonas` per klipp. Nytt prisestimat först; dyrare än godkänt eller
+   över `HIGGSFIELD_MAX_USD` (2 USD/klipp) → stopp. Ett enda startanrop, aldrig automatiskt nytt försök. Klippet hamnar
+   som `work/<film>/ai/<id>.mp4` och byggs in som vanligt material. Avbrutet väntande: `hamta work/<film> <id>`.
+Loggor, appskärmar, priser och kvitton genereras aldrig – de läggs på som riktiga filer i bygget.
