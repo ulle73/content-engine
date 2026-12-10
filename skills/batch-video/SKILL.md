@@ -47,8 +47,13 @@ skillen och `work/_material/MATERIAL.md` som underlag):
   (01 Loggor – läggs alltid på som riktiga filer, AI ritar aldrig loggor, appskärmar eller kvitton), personer
   (03 Personer, samma person genom hela filmen), klipp, golfprylar. Våra byggblock (3D-telefonen, 3D-golfbollen,
   Tourleif/Chefen, Spotlight-slutbilden) enligt `skills/ny-video`.
-- **AI-video (Higgsfield):** skriv i scenen vilken modell och varför (Kling 3.0 för rörelse ur ett riktigt startfoto,
-  Seedance 2.5 för kamerafärd …) och att startbilden är ett riktigt foto ur mappen. Inget genereras nu.
+- **AI-video (Higgsfield) – för filmer som kopierar en inspo/referens** (Jonas 2026-12-10: "inte alltid, men när du
+  ska göra en video utifrån våra inspos, för att kopiera"). Där skapar Higgsfield de bilder vårt material saknar för att
+  följa referensen scen för scen: skriv i scenen vilken modell och varför (Kling 3.0 för rörelse ur ett riktigt
+  startfoto, Seedance 2.5 för kamerafärd …) och att startbilden är ett riktigt foto ur mappen. Idéfilmer byggs på
+  riktigt material utan AI-video, om inte Jonas ber om det. Inget genereras nu.
+- **Slutet:** godkända portalslutet `library/templates/golfkuponger-portal-slut/ut/gk-portal-slut-9x16.mp4` (4,5 s,
+  oklippt) eller Spotlight – aldrig gamla stillbilder ur andra filmer (vita kort under loggorna är underkända).
 - `blender`, `material` (vad som saknas i rött), tekniker ur teknikbanken (`skills/teknik`), anti-slop-frågan:
   *kunde den här filmen ha haft en annan logga i slutet?*
 - Faktapåståenden ur faktabanken (`skills/golfkuponger-friskvard`).
