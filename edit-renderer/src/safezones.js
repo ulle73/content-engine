@@ -18,6 +18,11 @@ export const PLATFORM_ZONES = {
   '16:9': { top: 0.08, bottom: 0.12, left: 0.05, right: 0.05, platform: 'YouTube/LinkedIn' },
 };
 
+// Ovanför knappraden får text gå närmare sidorna: Metas gilla/kommentera/dela-rad börjar 1152 px ner (60 %) och Meta
+// anger 6 % sidmarginal. Vi tar 10 % (108 px) – mitten 80 % syns även när 20:9-telefoner beskär sidorna (Jonas 2026-12-11:
+// "måste kunna ha mycket större text"). Under 60 % gäller sidzonerna ovan (151 px). Läses av qa.mjs och qa_video.py.
+export const OVRE_BAND = { '9:16': { tillY: 0.60, sida: 0.10 } };
+
 export const FORMATS = {
   '9:16': { W: 1080, H: 1920, safe: { top: 290, bottom: 690, left: 156, right: 156 } },
   '4:5': { W: 1080, H: 1350, safe: { top: 110, bottom: 150, left: 90, right: 90 } },

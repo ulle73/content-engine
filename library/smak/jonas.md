@@ -23,6 +23,10 @@ underkänner något. Skriv dem inte i skills.
   HÅLLARE". En referens (GEICO) som inte gick att göra med vårt material.
 - **AI-gräs och konstgjord natur.** Gräset ska vara riktiga foton (2026-11-16, brinnande-serien underkänd 2026-12-03).
 - **Syntetiska ljud** och effektljud som tar över.
+- **AI-kopior av referensfilmer** (2026-12-10): "dessa var verkligen riktigt dåliga!!" om `gk-ref-krona` (Rolex 'Reach
+  for the crown' → fem Higgsfield-klipp ur våra banfoton + en serif-rad per bild) och `gk-ref-svett` (Old Spice-spinning
+  → AI-kontorsman på cykel, ny AI-man i närbilden, hårt klipp till AI-golf). Båda kopierade referensens yta (bildtyp,
+  textrad, klipp) men inte det som gör den bra; 720p-klipp uppskalade, AI-personer som byter ansikte, ingen berättelse. På frågan vad som var sämst, AI-bilden eller idén/storyn: "bägge sög".
 
 ## Godkänt – och varför
 
@@ -32,6 +36,12 @@ underkänner något. Skriv dem inte i skills.
 - **Blinkgrafiken**: platt grönt ↔ guld, texten fyller bilden – "skit i våra regler med marginaler" när texten blev för liten.
 - **Portal-slut**: partnerloggor i färg, bara en glans.
 - **Riktigt metallguld** med gradient, inte platt gult: "gör riktig guldfärg, snygg gradient … super premium".
+
+- **Berättarröst = en berättelse, inte uppläsning** (2026-12-09): "säger det som står på guldiga badgen hela tiden, det blir inte äkta". Rösten instruerar naturligt ("När det är dags att spela söker du upp klubben …"), texten i bild får vara kortare. Varje replik ska landa exakt på det som händer i bilden – han valde rösten först och videon anpassad efter den. Lugn, svensk kvinnoröst (Alice), inget klämkäckt slut ("Lycka till – och välkommen till Golfkuponger"-andan).
+- **Manlig humorröst: ElevenLabs brian** (2026-12-10, Golfprognosen): Seed Hugo med uttalsanvisning lät "förjävlig" i slutrepliken; brian valdes för hela filmen. Varumärket fick vara kvar i rösten – "Lägg bidraget på golf – med Golf-kuponger." (bindestreck i texten, ingen fonetisk stavning) valdes före kortare slut utan varumärke. Han hör enskilda felljud direkt ("Gör" med hårt g underkänt 2026-12-11) – byt hellre ord än stava fonetiskt.
+- **Större text, smal TV-nyhetsfont** (2026-12-11, Golfprognosen): Inter 62 px var för litet. Av fyra varianter valde han A – Barlow Condensed 800, rubriker ~100 px, vit med skugga – före SVT-vita rutor, Anton i versaler och Inter Black. Smal (condensed) font ger störst text när ord som "Friskvårdsbidraget" ska rymmas. Plats-ikonen ska alltid stå vid banans namn, även i parodierna.
+
+- **Stillbild 9:16: portalloggorna längst ner** (2026-12-10, adventsbilden `work/gk-advent-peg`): "logos ska ligga undertill på den 9:16" – en rad under motivet, även om det är i Reels nedre zon. Text överst. Inga "Finns i:"/"logga in"-etiketter ("töntigt … det fattar man"). Rubrik och nytta i samma vita, köpraden i platt GK-guld (#E2B65C) – valde det framför allt vitt. Röken får gå lite över loggorna i 4:5.
 
 ## Det han säger om och om igen
 
