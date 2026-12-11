@@ -48,4 +48,5 @@ underkänner något. Skriv dem inte i skills.
 - Enkelt och proffsigt slår effektfullt.
 - Riktigt material (foton, appen, våra figurer) slår genererat.
 - Han vill se hela filmen rätt första gången, inte rätta samma sak två gånger.
-- TV-väderparodi: gillar SVT-detaljerna – vindpilar med "m/s", röd front, H för högtryck och glödande solar med mjuka strålar (inte platta ikonsolar). Text i rutor/banderoller ska stå exakt mitt i höjdled (2026-12-11).
+- TV-väderparodi: gillar SVT-detaljerna – vindpilar med "m/s", H för högtryck och glödande solar med mjuka strålar (inte platta ikonsolar). Text i rutor/banderoller ska stå exakt mitt i höjdled (2026-12-11).
+- TV-väder: inget får glida över kartan (en svepande front underkändes) – byten sker som TV:s kartbyten, ikonerna tonar över på plats (2026-12-11).
