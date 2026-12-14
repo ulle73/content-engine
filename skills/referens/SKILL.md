@@ -82,6 +82,9 @@ ljudgreppen och vilka tekniker vi tar.
    Saknar vårt material en bild som referensen behöver: gör den med **Higgsfield** från ett riktigt foto ur
    REKLAMMATERIAL (Jonas 2026-12-10 – Higgsfield är till för att kopiera inspos). Modell och prompt i scenen; pris
    först med `scripts/higgsfield_klipp.py pris`, betald start bara efter Jonas ja.
+   Stillbilder: `scripts/higgsfield_bild.py` (samma pris → generera-flöde). Varje bild får ett recept
+   (`<bild>.json`: prompt, modell, referenser, inställningar, jobb-id, pris) och en rad i `work/_higgsfield/bilder.jsonl`;
+   `visa <bild>` läser receptet och `igen <bild>` gör om den. Anropa aldrig Higgsfield direkt utan recept.
 3. Fyll i `"blender"` (hade det blivit mer premium med Blender?) och `"material"` (vad som saknas för att bli
    perfekt) enligt `skills/ny-video`, och kör anti-slop-frågan.
 4. Fortsätt i `skills/studio` + `skills/video-regler` avsnitt 2: storyboard-arket är beslutsrundan; `./make.sh bild`
