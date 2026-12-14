@@ -10,7 +10,8 @@ Arbetsfiler och renderingar läggs i `work/` (gitignorerat).
 **Material för Golfkuponger (Jonas 2026-12-10): REKLAMMATERIAL** (`C:\Users\rydqv\REKLAMMATERIAL`, fäst i Utforskaren).
 Jonas lägger allt där: `00 Släng in här` (sorteras med `python scripts/material.py sortera --flytta`), `01 Loggor`,
 `02 Golfbanor`, `03 Personer`, `04 Klipp`, `05 Bilder`, `06 Inspiration` (`länkar.txt` = referensfilmer, kommentaren efter
-`#` är Jonas önskan). Mappar som slutar på "(arkiv)" är genvägar till de gamla arkiven i `Downloads\golfkuponger\`
+`#` är Jonas önskan), `07 Ljud` (godkända ljud ur ljudbanken – `python scripts/material.py ljud`; leta där innan
+ett ljud sägs saknas, Jonas 2026-12-11). Mappar som slutar på "(arkiv)" är genvägar till de gamla arkiven i `Downloads\golfkuponger\`
 (KLUBBAR, golfbanor, VIDEOS) och appinspelningarna. Allt där får användas i reklam – fråga inte om rättigheterna.
 `KLUBBAR/raderade/` används aldrig. Läs `work/_material/MATERIAL.md` (`python scripts/material.py index`) innan en film
 planeras och kopiera det en film behöver in i filmens egen mapp under `work/`.

@@ -45,7 +45,8 @@ skillen och `work/_material/MATERIAL.md` som underlag):
 - **Idé:** premissen i `film.json` → `kalla` blir en hel riktning (formspråk, bärande effekt, text, ljud).
 - **Riktigt material ur REKLAMMATERIAL** i varje scen, med sökväg i `i_bild`: banfoton (rätt klubb), loggor
   (01 Loggor – läggs alltid på som riktiga filer, AI ritar aldrig loggor, appskärmar eller kvitton), personer
-  (03 Personer, samma person genom hela filmen), klipp, golfprylar. Våra byggblock (3D-telefonen, 3D-golfbollen,
+  (03 Personer, samma person genom hela filmen), klipp, golfprylar, ljud (07 Ljud – godkända ljud; säg aldrig att
+  ett ljud saknas innan du letat där och i `library/sounds`). Våra byggblock (3D-telefonen, 3D-golfbollen,
   Tourleif/Chefen, Spotlight-slutbilden) enligt `skills/ny-video`.
 - **AI-video (Higgsfield) – för filmer som kopierar en inspo/referens** (Jonas 2026-12-10: "inte alltid, men när du
   ska göra en video utifrån våra inspos, för att kopiera"). Där skapar Higgsfield de bilder vårt material saknar för att

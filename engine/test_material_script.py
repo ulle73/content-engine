@@ -36,6 +36,7 @@ class MaterialScriptTests(SimpleTestCase):
             "klipp1.mov": "04 Klipp",
             "titleist boll.png": "05 Bilder/Golfprylar",
             "inspo.txt": "06 Inspiration/dokument",
+            "putt-klonk.wav": "07 Ljud/Effekter",
             "IMG_2041.jpg": None,
         }
         for namn, mal in fall.items():
@@ -61,3 +62,15 @@ class MaterialScriptTests(SimpleTestCase):
         self.assertEqual([(x["egen"], x["kommentar"]) for x in lankar], [(True, "tänkt till farsdag"), (False, "Reel")])
         self.assertEqual(self.m.lank_id(lankar[0]["lank"]), "o4rRBR5gD-A")
         self.assertEqual(self.m.lank_id(lankar[1]["lank"]), "DeKwHHlPu0i")
+
+    def test_lang_ljudfil_sorteras_som_musik_och_ljud_syns_i_index(self):
+        ink = self.mat / "00 Släng in här"
+        (ink / "slinga.mp3").write_bytes(b"0" * 2_100_000)
+        (ink / "klonk.wav").write_bytes(b"0" * 100)
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.m.sortera(flytta=True)
+            data = self.m.index(tyst=True)
+        self.assertTrue((self.mat / "07 Ljud/Musik/slinga.mp3").exists())
+        self.assertTrue((self.mat / "07 Ljud/Effekter/klonk.wav").exists())
+        self.assertEqual({f["kategori"] for f in data["filer"] if f["typ"] == "ljud"}, {"ljud"})
+        self.assertIn("## Ljud (2)", (self.mat / "_ut" / "MATERIAL.md").read_text(encoding="utf-8"))

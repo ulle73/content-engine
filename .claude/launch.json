@@ -1,11 +1,69 @@
 {
-  "version": "0.0.1",
-  "configurations": [
-    {
-      "name": "annonsoversikt",
-      "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8765", "--directory", "work/meta-annonser-oversikt"],
-      "port": 8765
-    }
-  ]
+    "version": "0.0.1",
+    "configurations": [
+        {
+            "name": "annonsoversikt",
+            "runtimeExecutable": "python",
+            "runtimeArgs": [
+                "-m",
+                "http.server",
+                "8765",
+                "--directory",
+                "work/meta-annonser-oversikt"
+            ],
+            "port": 8765
+        },
+        {
+            "name": "slutmallar",
+            "runtimeExecutable": "python",
+            "runtimeArgs": [
+                "-m",
+                "http.server",
+                "8766",
+                "--directory",
+                "library/templates/golfkuponger-slutmallar"
+            ],
+            "port": 8766
+        },
+        {
+            "name": "telefon3d",
+            "runtimeExecutable": "python",
+            "runtimeArgs": [
+                "-m",
+                "http.server",
+                "8767",
+                "--directory",
+                "library/templates/golfkuponger-telefon3d"
+            ],
+            "port": 8767
+        },
+        {
+            "name": "engine-forhandsvisning",
+            "runtimeExecutable": ".venv/Scripts/python.exe",
+            "runtimeArgs": [
+                "C:/Users/rydqv/AppData/Local/Temp/claude/403d170d8c23ce82/c68f16b7-27d6-4674-bba5-5f2dfedea913/scratchpad/preview_server.py"
+            ],
+            "port": 8777
+        },
+        {
+            "name": "mallmotor",
+            "runtimeExecutable": ".venv/Scripts/python.exe",
+            "runtimeArgs": [
+                "C:/Users/rydqv/AppData/Local/Temp/claude/403d170d8c23ce82/c5732737-0379-418d-bba3-4e4f8dba6934/scratchpad/preview_server.py"
+            ],
+            "port": 8778
+        },
+        {
+            "name": "trollputten",
+            "runtimeExecutable": "python",
+            "runtimeArgs": [
+                "-m",
+                "http.server",
+                "8769",
+                "--directory",
+                "work/gk-trollputt/spel"
+            ],
+            "port": 8769
+        }
+    ]
 }

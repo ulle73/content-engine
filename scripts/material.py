@@ -10,11 +10,13 @@ Jonas lägger allt material i en mapp (standard C:\\Users\\<du>\\REKLAMMATERIAL,
   04 Klipp          egna klipp + genvägar till stockklipp och appinspelningar
   05 Bilder         produkter, presentkort, golfprylar, miljöer
   06 Inspiration    länkar.txt (en länk per rad, kommentar efter #) och videofiler
+  07 Ljud           godkända ljud: Effekter / Musik / Musik – bara organiskt (topplåtar, aldrig annons)
 
   python scripts/material.py index              # läser hela mappen → work/_material/material.json + MATERIAL.md
   python scripts/material.py sortera            # visar var varje fil i inkorgen hamnar (flyttar inget)
   python scripts/material.py sortera --flytta   # flyttar dem; osäkra filer ligger kvar och listas
   python scripts/material.py flytta <fil> <mapp>   # flytta en fil själv, t.ex. "03 Personer/Anna"
+  python scripts/material.py ljud               # lägger ljudbankens godkända ljud i 07 Ljud (+ LJUD.txt)
   python scripts/material.py referenser         # status för varje länk/videofil i 06 Inspiration (hämtar inget)
   python scripts/material.py referenser --hamta [--rea]
       # hämtar nya länkar med library/techniques/hamta.py (gratis, yt-dlp) och kör med --rea även rea-videos
@@ -42,8 +44,10 @@ REFS = ROOT / "work" / "references"
 INKORG = "00 Släng in här"
 MAPPAR = {  # mappnamn → kategori
     "01 Loggor": "logga", "02 Golfbanor": "bana", "03 Personer": "person",
-    "04 Klipp": "klipp", "05 Bilder": "bild", "06 Inspiration": "inspiration",
+    "04 Klipp": "klipp", "05 Bilder": "bild", "06 Inspiration": "inspiration", "07 Ljud": "ljud",
 }
+LJUDMAPP = "07 Ljud"
+TOPPLAT = "Musik – bara organiskt (aldrig annons)"
 BILD = {".jpg", ".jpeg", ".png", ".webp", ".avif", ".heic", ".tif", ".tiff", ".bmp", ".gif"}
 VEKTOR = {".svg", ".ai", ".eps", ".pdf"}
 VIDEO = {".mp4", ".mov", ".m4v", ".webm", ".mkv", ".avi"}
@@ -153,6 +157,8 @@ def index(tyst: bool = False) -> dict:
                 post["klubb"] = klubb
         if typ == "bild" and not post["arkiv"]:
             post |= bildmatt(p)
+        elif typ == "ljud":
+            post["langd_s"] = videomatt(p).get("langd_s")
         elif typ == "video":
             post |= videomatt(p)
         if post.get("bredd"):
@@ -177,8 +183,8 @@ def sammanfattning(data: dict, kort: bool = False) -> str:
            "Genvägar som slutar på \"(arkiv)\" pekar på befintliga arkiv. Loggor, appskärmar och kvitton ritas aldrig av AI –",
            "de riktiga filerna härifrån läggs ovanpå.", ""]
     namn = {"logga": "Loggor", "bana": "Golfbanor", "person": "Personer", "klipp": "Klipp", "bild": "Bilder",
-            "inspiration": "Inspiration", "osorterat": "Osorterat i inkorgen", "okand": "Utanför mapparna"}
-    for kat in ["osorterat", "logga", "bana", "person", "klipp", "bild", "inspiration", "okand"]:
+            "inspiration": "Inspiration", "ljud": "Ljud", "osorterat": "Osorterat i inkorgen", "okand": "Utanför mapparna"}
+    for kat in ["osorterat", "logga", "bana", "person", "klipp", "bild", "ljud", "inspiration", "okand"]:
         lista = per.get(kat, [])
         if not lista:
             continue
@@ -201,6 +207,16 @@ def sammanfattning(data: dict, kort: bool = False) -> str:
             for f in lista:
                 personer.setdefault(f.get("person") or "(ej namngiven – lägg i en mapp per person)", []).append(f)
             rad += [f"- {p}: {len(v)} filer" for p, v in sorted(personer.items())]
+        elif kat == "ljud":
+            grupper = {}
+            for f in lista:
+                if f["typ"] == "ljud":
+                    grupper.setdefault(f["under"] or "lösa", []).append(f)
+            for g, v in grupper.items():
+                rad.append(f"- {g}: {len(v)} ljud" + (" – bara organiska inlägg, aldrig annons" if g == TOPPLAT else ""))
+                if not kort:
+                    rad += [f"  - `{f['sokvag']}` {f.get('langd_s', '?')} s" for f in v]
+            rad.append(f"- Vad varje ljud är till och hur det nivåsätts: `{LJUDMAPP}/LJUD.txt`")
         elif kat == "klipp":
             grupper = {}
             for f in lista:
@@ -242,7 +258,9 @@ def gissa(p: Path, klubbar: list[str]) -> tuple[str | None, str]:
     if any(k in namn for k in ("inspo", "inspiration", "referens", "reference")):
         return "06 Inspiration", "namnet säger inspiration"
     if typ == "ljud":
-        return "04 Klipp/Ljud", "ljudfil"
+        storlek = p.stat().st_size if p.exists() else 0
+        return f"{LJUDMAPP}/Effekter" if storlek < 2_000_000 else f"{LJUDMAPP}/Musik", \
+            "ljudfil – kort = effekt, lång = musik"
     if any(k in namn.replace(" ", "") for k in PORTALER):
         return "01 Loggor/Portaler", "portalnamn i filnamnet"
     if "golfkuponger" in namn.replace(" ", "") and (typ == "vektor" or "logo" in namn or "logga" in namn):
@@ -509,11 +527,55 @@ def kor_rea(d: Path) -> None:
             return
 
 
+# ---------- ljud ----------
+
+def ljud() -> int:
+    """Lägger ljudbankens godkända ljud (library/sounds, alla verified) i 07 Ljud, i den form de används
+    (klippta där banken har en klippning), och skriver LJUD.txt med roll, nivå och licens.
+    Topplåtar hamnar i en egen mapp: bara organiska inlägg, aldrig annons. Befintliga filer skrivs inte över."""
+    sys.path.insert(0, str(ROOT / "library" / "sounds"))
+    import sounds  # noqa: E402
+    mal = MAT / LJUDMAPP
+    rader, nya, fel = [], 0, []
+    for sid, it in sorted(sounds.items().items()):
+        if it.get("status") != "verified":
+            continue
+        b = it["bank"]
+        if "topplåt" in b.get("license", "").lower():
+            under = TOPPLAT
+        else:
+            under = "Musik" if sid.startswith("music.") else "Effekter"
+        try:
+            src = sounds.get(sid, cut=bool(b.get("cut")))
+        except Exception as e:  # nätverk/ffmpeg – fortsätt med resten
+            fel.append(f"{sid}: {e}")
+            continue
+        namn = re.sub(r'[<>:"/\\|?*]', "", it["name"]).strip()
+        dest = mal / under / f"{namn} ({sid}){src.suffix}"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        if not dest.exists():
+            shutil.copyfile(src, dest)
+            nya += 1
+        rader.append(f"{under}/{dest.name}\n  id: {sid}\n  roll: {b.get('role', '')}\n  nivå: {b.get('level', '')}\n"
+                     f"  licens: {b.get('license', '')}\n  använd i: {b.get('used_in', '')}\n")
+    hu = ("LJUD – godkända ljud för Golfkupongers filmer (synkas från ljudbanken: python scripts/material.py ljud)\n"
+          "Effekter och Musik får användas i annonser. \"" + TOPPLAT + "\": bara organiska inlägg, aldrig annons.\n"
+          "Nya ljud du godkänt: lägg dem i Effekter eller Musik, så tar Claude in dem i ljudbanken.\n\n")
+    (mal / "LJUD.txt").write_text(hu + "\n".join(rader), encoding="utf-8")
+    print(f"{len(rader)} godkända ljud i {mal} ({nya} nya)")
+    for f in fel:
+        print("  kunde inte hämtas:", f)
+    UT.mkdir(parents=True, exist_ok=True)
+    index(tyst=True)
+    return 1 if fel else 0
+
+
 def main(argv=None) -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("index")
+    sub.add_parser("ljud")
     s = sub.add_parser("sortera")
     s.add_argument("--flytta", action="store_true")
     f = sub.add_parser("flytta")
@@ -528,6 +590,8 @@ def main(argv=None) -> int:
         return 0
     if a.cmd == "sortera":
         return sortera(a.flytta)
+    if a.cmd == "ljud":
+        return ljud()
     if a.cmd == "flytta":
         p = a.fil if a.fil.is_absolute() else (MAT / INKORG / a.fil if (MAT / INKORG / a.fil).exists() else a.fil)
         if not p.exists():
