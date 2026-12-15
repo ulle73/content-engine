@@ -26,11 +26,18 @@ YST = {"källa": "https://www.instagram.com/p/Dd6b1iSEWbC/", "kreatör": "Your S
        "likes": 2020, "kommentarer": 1405, "datum": "2026-09-30", "lokal_kopia": "work/references/instagram-Dd6b1iSEWbC/",
        "notering": "Karusell (8 slides, 2 med video) om visuella karusell-trender oktober 2026. Kommentarerna (1405 på 2020 "
                    "likes) kommer från 'kommentera DROPS'. Vi lånar greppen, aldrig bilder/formuleringar."}
-SPOTIFY = {"källa": "Lokal fil: Downloads/spotify-new-app-reveal.mp4 (nedladdad av Jonas 2026-11-11)",
-           "kreatör": "Spotify (officiell app-reveal/lanseringstrailer)", "likes": None, "kommentarer": None, "datum": None,
-           "lokal_kopia": "work/references/spotify-new-app-reveal/",
-           "notering": "55 s, 16:9, inga hårda klipp – bara mjuka övergångar. Länk, siffror och datum saknas (lokal fil). "
+SPOTIFY = {"källa": "https://storage.googleapis.com/pr-newsroom-wp/1/2023/03/New-Home-Feed_FTR-Sizzle-Video.mp4",
+           "kreatör": "Spotify (officiell sizzle-film, Stream On 2023 – 'New Home Feed')", "likes": None, "kommentarer": None,
+           "datum": "2023-03-08", "lokal_kopia": "work/references/spotify-new-app-reveal/",
+           "notering": "55 s, 16:9, inga hårda klipp – bara mjuka övergångar. Publicerad i Spotifys pressrum "
+                       "(https://newsroom.spotify.com/2023-03-08/new-home-page-scroll-clips-previews/); länken återfunnen "
+                       "2026-12-02 och verifierad mot filen (samma storlek och längd). Siffror saknas (ingen social post). "
                        "Inspo för app-lanseringar. Vi lånar greppen, aldrig Spotifys färger, bilder, formuleringar, ljud eller logga."}
+EPASSI = {"källa": "https://www.youtube.com/watch?v=WJbm3E0op1E", "kreatör": "Epassi (officiell kanal) – Så här fungerar Epassiappen",
+          "likes": None, "kommentarer": None, "visningar": 17310, "datum": "2022-12-19",
+          "lokal_kopia": "work/references/youtube-WJbm3E0op1E/",
+          "notering": "60 s, 16:9, musik utan röst (110 BPM). Svävande 3D-iPhone med appens riktiga skärmar på mörkgrått; "
+                      "nedbruten med rea-video 2026-11-27. Vi lånar greppen, aldrig Epassis färger, bilder, formuleringar eller musik."}
 EGEN = lambda film, datum="2026-10-14": {"källa": film, "kreatör": "Golfkuponger (egen film)", "godkänd": f"Jonas {datum}"}
 TILLAGD = "2026-10-14"
 
@@ -311,6 +318,56 @@ TEKNIKER = [
          golfkuponger="'Introducerar…' → glesnar bort → 'Nya Golfkuponger-appen'. Fungerar i alla lugna, premiumkänsliga filmer.",
          taggar=["text", "typografi", "oskärpa", "blur", "letter-spacing", "tracking", "premium", "kinetisk typografi"],
          bevis=SPOTIFY, tillagd="2026-11-11"),
+    dict(id="teknik.callout-fran-skarmen", namn="Callout-linje från skärmen till etikett", roll="struktur", medium=["video"],
+         kort="En tunn linje ritas från ett element på telefonens riktiga skärm till en kort etikett på färgplatta – en funktion i taget.",
+         hur="Prick på skärmelementet → linjen ritas (stroke-dashoffset) → lodrät stapel vid plattan → plattan fylls från vänster "
+             "(clip-path) → undertext tonar in. Linjens startpunkt räknas från 3D-telefonen varje bildruta (T3.projicera) så att den "
+             "följer driften. Korsar linjen skärmens innehåll: gå runt telefonen i räta vinklar.",
+         varför="Pekar ut exakt vad tittaren ska se i appen utan voiceover – fungerar ljudlöst och på hemsidor.",
+         tajming="Linje 0,3 s, platta 0,35 s, undertext 0,2 s; stå läsregeln för rubrik + undertext tillsammans.",
+         tecknat="work/gk-hemsida-loop/anim.html (linje(), visaEtikett()).", filmat="Läggs på i efterhand över filmad/3D-telefon.",
+         golfkuponger="Hemsidans hero-loop: guldlinje från '3 000 SEK' till 'Välj belopp' på guldplatta.",
+         taggar=["callout", "etikett", "linje", "pekare", "ui", "app", "3d-telefon", "så funkar det", "explainer", "ljudlös"],
+         bevis=EPASSI, tillagd="2026-11-27"),
+    dict(id="teknik.etikett-byter-sida", namn="Telefonen vänder – etiketten byter sida", roll="retention", medium=["video"],
+         kort="Telefonen gör ett varv runt längdaxeln och landar på andra sidan av bilden; nästa etikett kommer in från motsatt håll.",
+         hur="Varv 0,9 s (ease-in-out, skala +5 % mitt i) medan telefonen flyttas i sidled; skärmen byts när baksidan är vänd mot "
+             "kameran. Förra etiketten tonar ut innan telefonen passerar den; nästa glider in 60 px från sin sida.",
+         varför="Varje funktion får en ny komposition utan hårda klipp – ögat flyttar sig och vilar aldrig på samma ställe.",
+         tajming="Varv 0,9 s; etikett ut 0,25 s före, in 0,3–0,4 s efter.", tecknat="golfkuponger.template.telefon3d + work/gk-hemsida-loop/anim.html (telefon()).",
+         filmat="–", golfkuponger="Steg 1 → steg 2 i hemsidans hero-loop (köpvyn → 'Klart! 3000 kr har lagts till').",
+         taggar=["övergång", "varv", "rotation", "3d-telefon", "skärmbyte", "komposition", "transition"],
+         bevis=EPASSI, tillagd="2026-11-27"),
+    dict(id="teknik.kladnypa-rad", namn="Klädnypa-rad med foton runt telefonen", roll="bevis", medium=["video", "carousel"],
+         kort="En streckad lina med fotokort (klädnypor) hänger bakom telefonen och gungar in från sidorna – utbudet blir fysiskt.",
+         hur="Lina som kvadratisk kurva bakom telefonen, 4–6 polaroidkort med liten rotation, dämpad pendel (sin × exp) när de "
+             "kommer in; varje kort har namnet under bilden.",
+         varför="Visar bredden i utbudet varmt och konkret i stället för en siffra – och ramar in appens skärm i mitten.",
+         tajming="In 0,6 s per kort med 0,06 s förskjutning; pendeln klingar av på ~1 s.",
+         tecknat="work/gk-hemsida-loop/anim.html (.pol).", filmat="Riktiga foton krävs.",
+         golfkuponger="Steg 3 i hero-loopen: sex banfoton med banans namn runt Ullnas klubbsida.",
+         taggar=["bevis", "utbud", "foton", "polaroid", "klädnypa", "lina", "banor", "mängd"],
+         bevis=EPASSI, tillagd="2026-11-27"),
+    dict(id="teknik.hand-kretsande-kort", namn="Hand med mobilen och kretsande kort", roll="bevis", medium=["video"],
+         kort="En hand håller mobilen med produkten; runt handen och telefonen svävar små kort (loggor, banor) som tonar in, "
+              "driver och tonar ut – bakom handleden och framför skärmen. Rubriken står still hela filmen.",
+         hur="Frilagd hand + telefon i mitten, statisk rubrik + underrad med siffran (440+ / 300+). 6–10 kort åt gången i "
+             "två lager (bakom handen och framför), de bakre lätt oskarpa; nya kort dyker upp hela tiden så att ögat letar "
+             "efter sitt eget. Ingen klippning – all rörelse ligger i korten. Avslutas med logga.",
+         varför="Mängden blir synlig och igenkännbar ('där är ju min bank/min bana') utan ett enda klipp, och handen gör "
+                "produkten personlig: allt detta får plats i din hand. Stillastående text hinner läsas hela filmen.",
+         tajming="Referensen: 17 s en enda bild, korten tonar in/ut löpande (~1–2 s livslängd), musik 120 BPM.",
+         tecknat="Korten i three.js/HTML med perspektiv (work/gk-hand-banor).",
+         filmat="Handen filmas på stativ mot enfärgad vägg och friläggs lokalt (hyperframes remove-background).",
+         golfkuponger="'Hela Golfsverige. I handen.' – banfoton med klubbnamn kretsar runt appens klubblista (work/gk-hand-banor).",
+         taggar=["bevis", "utbud", "hand", "mobil", "loggor", "kort", "banor", "mängd", "siffra", "integrationer"],
+         bevis={"källa": "https://www.facebook.com/ads/library/?id=1842372220133953",
+                "kreatör": "Spiris Visma – 'Byt till Spiris – behåll dina verktyg' (Meta-annons, SE)",
+                "likes": None, "kommentarer": None, "visningar": None, "datum": "2026-11",
+                "lokal_kopia": "work/references/signal-hand-banor/",
+                "notering": "Jonas skickade en skärminspelning 2026-12-03; nedbruten med rea-video 2026-12-04. "
+                            "Vi lånar greppet, aldrig Spiris färger, hand, formuleringar eller musik."},
+         tillagd="2026-12-04"),
 ]
 
 

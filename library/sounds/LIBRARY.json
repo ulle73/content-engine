@@ -253,6 +253,52 @@
       }
     },
     {
+      "id": "sound.banmiljo-eftermiddag",
+      "name": "Banmiljö, sommareftermiddag",
+      "type": "sound",
+      "medium": "audio",
+      "formats": [
+        "any"
+      ],
+      "engine": "python",
+      "description": "Lugn eftermiddag på golfbanan: fåglar, ett avlägset slag, svagt sorl utan ord (10 s, bädd under bild). Källa: Seed Audio 1.5 via OpenRouter (library/tools/make_audio.py), prompt i work/ljudtest-seed-audio/ljud.json (4B).",
+      "tags": [
+        "ljud",
+        "godkänt",
+        "ljudbank",
+        "golf",
+        "bana",
+        "miljö",
+        "ambience",
+        "fåglar",
+        "sommar",
+        "bakgrund",
+        "ai-genererat"
+      ],
+      "path": "library/sounds/files/banmiljo-eftermiddag_seed-audio.mp3",
+      "use": "python library/sounds/sounds.py copy sound.banmiljo-eftermiddag work/<film>/sfx/banmiljo-eftermiddag.wav",
+      "requires": [
+        "ffmpeg",
+        "python"
+      ],
+      "cost": "free",
+      "status": "verified",
+      "verified_at": "2026-10-13",
+      "preview": {
+        "video": null,
+        "still": "library/previews/sound.banmiljo-eftermiddag.png"
+      },
+      "notes": "-18,8 LUFS original. Lägg som bädd ~10 dB under musiken; loopa med korsövertoning om scenen är längre än 10 s.",
+      "bank": {
+        "role": "Lugn eftermiddag på golfbanan: fåglar, ett avlägset slag, svagt sorl utan ord (10 s, bädd under bild)",
+        "source": "Seed Audio 1.5 via OpenRouter (library/tools/make_audio.py), prompt i work/ljudtest-seed-audio/ljud.json (4B)",
+        "license": "Eget AI-genererat ljud (ByteDance Seed Audio 1.5 via OpenRouter) – godkänt av Jonas 2026-12-09; läs modellens villkor före första annonsen",
+        "used_in": "Ljudtest Seed Audio 1.5 (work/ljudtest-seed-audio, 4B) – godkänd av Jonas 2026-12-09, ingen film än",
+        "level": "-18,8 LUFS original. Lägg som bädd ~10 dB under musiken; loopa med korsövertoning om scenen är längre än 10 s.",
+        "file": "library/sounds/files/banmiljo-eftermiddag_seed-audio.mp3"
+      }
+    },
+    {
       "id": "sound.golftraff",
       "name": "Golfträff",
       "type": "sound",
@@ -1107,7 +1153,7 @@
         "role": "Fingret trycker på en knapp i mobilen",
         "source": "Pixabay – click-soft",
         "license": "Pixabay Content License – reklam ok, ingen attribution; sprid inte som lösa ljud",
-        "used_in": "GK Chefen betalar (ingen portal), godkänd av Jonas 2026-10-14",
+        "used_in": "GK Chefen betalar (ingen portal), godkänd av Jonas 2026-10-14; GK Så köper du golf i appen (instruktionsfilm, work/gk-demo-kop v06), godkänd av Jonas 2026-12-03 (svagt, bara på viktiga tryck)",
         "level": "Lägg på varje tryck, ~2 dB över musiken.",
         "file": "library/sounds/files/mobiltryck_pixabay-click-soft.mp3"
       }
@@ -1495,6 +1541,53 @@
       }
     },
     {
+      "id": "sound.iphone-tangentklick",
+      "name": "iPhones tangentklick (key_press_click)",
+      "type": "sound",
+      "medium": "audio",
+      "formats": [
+        "any"
+      ],
+      "engine": "python",
+      "description": "En siffra eller bokstav skrivs på iPhones tangentbord – ett klick per tecken. Källa: iOS key_press_click (Apple) via extratone/iOSSystemSounds 04048879.",
+      "tags": [
+        "ljud",
+        "godkänt",
+        "ljudbank",
+        "tangent",
+        "tangentbord",
+        "iphone",
+        "apple",
+        "klick",
+        "skriva",
+        "siffra",
+        "key press"
+      ],
+      "path": "library/sounds/sounds.py",
+      "use": "python library/sounds/sounds.py copy sound.iphone-tangentklick work/<film>/sfx/iphone-tangentklick.wav",
+      "requires": [
+        "ffmpeg",
+        "python"
+      ],
+      "cost": "free",
+      "status": "verified",
+      "verified_at": "2026-10-13",
+      "preview": {
+        "video": null,
+        "still": "library/previews/sound.iphone-tangentklick.png"
+      },
+      "notes": "4,5 ms, ansats direkt. Ett per tecken på rutan där tecknet syns; ~-9 dB (svagare än knappklick) under en musikbädd.",
+      "bank": {
+        "role": "En siffra eller bokstav skrivs på iPhones tangentbord – ett klick per tecken",
+        "source": "iOS key_press_click (Apple) via extratone/iOSSystemSounds 04048879",
+        "license": "Apples systemljud (iOS UISounds via github.com/extratone/iOSSystemSounds, fast commit) – Jonas beslut 2026-11-12: Apples ljud exakt i våra filmer (som mallen imessage-samtal). Filen checkas inte in i git – hämtas",
+        "used_in": "GK Så köper du golf i appen (instruktionsfilm, work/gk-demo-kop v06), godkänd av Jonas 2026-12-03",
+        "level": "4,5 ms, ansats direkt. Ett per tecken på rutan där tecknet syns; ~-9 dB (svagare än knappklick) under en musikbädd.",
+        "url": "https://raw.githubusercontent.com/extratone/iOSSystemSounds/04048879c4b16f2372009e1a1d75207647ce16da/caf/key_press_click.caf",
+        "md5": "c594c8516ba82b4914732758d7739aad"
+      }
+    },
+    {
       "id": "music.close-up",
       "name": "Musik: Close Up (105 BPM, corporate)",
       "type": "sound",
@@ -1534,7 +1627,7 @@
         "role": "Bädd under berättarröst i förklarings-/produktfilm – lätt, modern, inte glad reklampop",
         "source": "Mixkit musik 1167 – Close Up (Michael Ramir C.)",
         "license": "Mixkit Stock Music Free License (reklam ok; får inte ligga i mallar/verktyg – hämtas)",
-        "used_in": "GK Så funkar Golfkuponger (musikbädd under berättarröst, utzoomning, konfetti i appen), godkänd av Jonas 2026-10-23",
+        "used_in": "GK Så funkar Golfkuponger (musikbädd under berättarröst, utzoomning, konfetti i appen), godkänd av Jonas 2026-10-23; GK Så köper du golf i appen (instruktionsfilm, work/gk-demo-kop v06), godkänd av Jonas 2026-12-03",
         "level": "Naturligt slut 91,50 s i spåret (taktstart, bandet slutar): lägg det på sista klippet. ~-21 LUFS ensam, duckad 8 dB under rösten.",
         "url": "https://assets.mixkit.co/music/1167/1167.mp3",
         "md5": "624504b8c9f8340b6729d62b711c734d"

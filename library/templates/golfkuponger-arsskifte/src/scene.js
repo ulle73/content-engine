@@ -68,7 +68,7 @@ function dateOf(k) { const d = new Date(2026, 9, 1 + k); return { day: d.getDate
 function topPage(t) { let n = 0; while (n < 90 && TEAR[n] <= t) n++; return n; }
 
 // ---------- Layout ----------
-// Safe zones (Reels): allt viktigt inom x 65–929, y 270–1250.
+// Safe zones (Reels): allt viktigt inom x 151–929, y 270–1250.
 const PW = 480, PH = 440, CAL_S = 1.15, HINGE = { x: 420, y: 765 }, DESK_Y = 1175;
 
 // Statiska texturer (beräknas en gång).

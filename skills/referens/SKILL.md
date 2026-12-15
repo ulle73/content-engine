@@ -26,6 +26,12 @@ När Jonas ber om kända/etablerade företagsfilmer eller inspiration:
 ```
 Kräver sajten inloggning: be Jonas ladda ner filen och lägg den som `work/references/<slug>/video.mp4`.
 
+**Länken måste alltid sparas** (Jonas 2026-12-02). Skickar Jonas en fil i stället för en länk: fråga efter länken,
+eller leta upp originalet själv innan referensen sparas. Det gick för Spotify-filmen: `ffprobe` gav
+`creation_time`, texten i filmen gav eventet, och pressrummets mp4 hade samma byte-storlek. Skriv `"länk"` i
+`meta.json` och `källa` i teknikbanken. "Länk saknas" får bara stå kvar om originalet verkligen inte går att hitta,
+och då ska det sägas till Jonas.
+
 ## 3. Bryt ner med rea-video
 
 rea-video (github.com/JuneYaooo/rea-video, Apache-2.0) är installerat lokalt i `work/_verktyg/rea-video/.venv`.

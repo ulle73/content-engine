@@ -5,6 +5,7 @@
 .vx .tl{display:flex;flex-direction:column;gap:12px}
 .vx .ver{display:grid;grid-template-columns:28px 120px 1fr;gap:14px;background:#fff;border:1px solid #e3e8e5;border-radius:12px;padding:12px}
 .vx .ver img.poster{width:120px;border-radius:8px;display:block;background:#0b1a14}
+.vx .ver details.ai,.vx .ver details.qa{margin-top:6px}.vx .ver details summary{cursor:pointer}
 .vx .ver img.kontakt{width:100%;max-width:720px;border-radius:6px;margin-top:6px;display:block}
 .vx .ver .titel{font-size:15px;font-weight:700}
 .vx .komm{margin:6px 0 0;padding-left:16px}.vx .komm li{margin:2px 0}.vx .komm li.klar{color:#9aa7a1;text-decoration:line-through}
@@ -27,6 +28,14 @@
           <span class="badge {{ v.granskning.status }}">{{ v.granskning.status|capfirst }}</span></div>
         <div class="muted">{{ v.datum|slice:":16"|cut:"T" }} {% if v.av %}· {{ v.av }}{% endif %} · {% for f in v.filer %}{{ f.format }} {{ f.langd|floatformat:1 }} s{% if not forloop.last %}, {% endif %}{% endfor %}</div>
         {% if v.andring %}<div>{{ v.andring }}</div>{% endif %}
+        {% if v.ai.status == "done" %}<details class="ai"><summary><b>AI-granskning {{ v.ai.score }}/10</b> · Jonas troligen: {{ v.ai.jonas_gissning }} – {{ v.ai.summary }}</summary>
+          <p class="muted">{{ v.ai.jonas_varfor }}</p>
+          {% if v.ai.upprepade_fel %}<p><b>Upprepat:</b> {{ v.ai.upprepade_fel|join:"; " }}</p>{% endif %}
+          {% if v.ai.rattningar %}<ul>{% for r in v.ai.rattningar %}<li>{% if r.tid %}<b>{{ r.tid }} s</b> {% endif %}{{ r.fix }}</li>{% endfor %}</ul>{% endif %}
+        </details>{% endif %}
+        {% for q in v.qa %}<details class="qa"><summary>QA {{ q.format }}: {% if q.fel %}<b>{{ q.fel }} fel</b>{% else %}inga fel{% endif %}{% if q.varningar %}, {{ q.varningar }} varningar{% endif %}</summary>
+          <ul>{% for r in q.resultat %}{% if r.0 == "fel" or r.0 == "varning" %}<li>{% if r.0 == "fel" %}❌{% else %}⚠️{% endif %} {{ r.1 }}{% if r.2 %} – <span class="muted">{{ r.2 }}</span>{% endif %}</li>{% endif %}{% endfor %}</ul>
+        </details>{% endfor %}
         <img class="kontakt" loading="lazy" src="{% url 'versioner_fil' film v.namn 'kontakt.jpg' %}" alt="">
         {% if v.granskning.kommentarer %}<ul class="komm">{% for k in v.granskning.kommentarer %}<li class="{% if k.klar %}klar{% endif %}">{% if k.tid != None %}<b>{{ k.tid|floatformat:1 }} s</b> {% endif %}{{ k.text }} <span class="muted">– {{ k.av }}</span></li>{% endfor %}</ul>{% endif %}
         <div class="rad" style="margin-top:8px">

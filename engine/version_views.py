@@ -88,6 +88,8 @@ def _klientdata(film, vs):
         "namn": v["namn"], "nr": v["nr"], "titel": v["titel"], "andring": v.get("andring", ""), "datum": v["datum"],
         "av": v.get("av", ""), "status": v["granskning"].get("status", "utkast"),
         "kommentarer": v["granskning"].get("kommentarer", []),
+        "ai": {k: (v.get("ai") or {}).get(k) for k in ("score", "summary", "jonas_gissning")}
+        if (v.get("ai") or {}).get("status") == "done" else None,
         "filer": [{"namn": f["namn"], "format": f["format"], "langd": f.get("langd", 0)} for f in v["filer"]],
     } for v in vs]
 

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8">
+<!-- Portal-slutscen v2 (Jonas 2026-12-02: alla logo-effekter A–G "fula" – "kolla hur andra stora gör").
+     Byggd efter hur Disney+/Hulu/Max-bundlen, Zelle, Apple Pay och Stripe gör (research 2026-12-02, se README):
+     ingen effekt på partnerloggorna. Allt premium ligger i likvärdiga loggor (samma optiska höjd, gärna en färg),
+     att budskapet kommer in som ETT block och lägger sig lugnt (skala 1,05 -> 1 på 1,4 s), att loggorna tonar in
+     tillsammans 0,4 s efter, och att bara bakgrunden rör sig (långsamt ljus). Sedan står allt still.
+     ?g=1|4  glansen från svingloggan: reflex över loggorna + en stjärna (1) eller en per logga (4)
+     ?l=mono|farg  (vita loggor / officiella färger)   ?lay=grid|rad  (2×2 / en rad)   ?h=1920|1350
+     window.frame(t) ritar bildrutan vid t sekunder (rendera.mjs med SIDA=slutscen2.html). -->
+<style>
+@font-face{font-family:Anton;src:url(assets/fonts/anton.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(assets/fonts/inter-600.woff2)}
+html,body{margin:0;width:1080px;overflow:hidden;background:#081a12}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0b2219;color:#fff;font-family:Inter,sans-serif}
+#ljus,#ljus2{position:absolute;inset:-20%;pointer-events:none}
+.c{position:absolute;left:0;right:0;text-align:center}
+#block{position:absolute;inset:0}
+#logga img{display:block;margin:0 auto;height:300px}
+h1{font-family:Anton,sans-serif;font-weight:400;margin:0;line-height:1.02;letter-spacing:.5px;text-transform:uppercase;color:#F8F4EC;font-size:96px}
+.g{color:transparent;background:linear-gradient(100deg,#C8922A 0%,#E9C46A 35%,#F6DE9A 50%,#E9C46A 65%,#C8922A 100%);-webkit-background-clip:text;background-clip:text}
+p.sub{margin:10px 0 0;font-weight:600;font-size:46px;color:#F8F4EC}
+#loggor{position:absolute;left:0;right:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center}
+#loggor .lg{display:flex;align-items:center;justify-content:center}
+#loggor img{display:block}
+/* glansen från svingloggan (Spotlight): snabb, nästan vit metallreflex + en skarp stjärna med tunna strålar */
+.w{position:relative;display:inline-block;line-height:0}
+.w img.sh{position:absolute;left:0;top:0;width:100%;height:100%;filter:brightness(4.5) saturate(.15);mix-blend-mode:screen;opacity:0}
+.stj{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;opacity:0;pointer-events:none;
+  filter:drop-shadow(0 0 4px rgba(255,248,225,.95)) drop-shadow(0 0 12px rgba(242,210,122,.55))}
+</style></head>
+<body><div id="stage">
+  <div id="ljus"></div><div id="ljus2"></div>
+  <div id="block">
+    <div class="c" id="logga" style="top:300px"><img src="assets/logo-final.png" alt=""></div>
+    <div class="c" id="rubrik" style="top:640px"><h1>Sök <span class="g">Golfkuponger</span></h1><p class="sub">i din förmånsportal</p></div>
+  </div>
+  <div id="loggor" style="top:880px"></div>
+</div>
+<script>
+'use strict';
+const Q = new URLSearchParams(location.search);
+const L = Q.get('l') || 'farg', LAY = Q.get('lay') || 'grid', H = +(Q.get('h') || 1920);
+const DY = H === 1920 ? 0 : Math.round(H / 2 - 760);
+const LANGD = 4.5;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), prog = (t, a, b) => clamp((t - a) / (b - a));
+const eOut = (u) => 1 - Math.pow(1 - u, 3), eOut5 = (u) => 1 - Math.pow(1 - u, 5);
+const stage = document.getElementById('stage'); stage.style.height = H + 'px';
+for (const id of ['logga', 'rubrik', 'loggor']) { const e = document.getElementById(id); e.style.top = (parseFloat(e.style.top) + DY) + 'px'; }
+document.getElementById('block').style.transformOrigin = `540px ${560 + DY}px`;
+
+// loggorna: samma OPTISKA höjd (bredare ordmärken lägre, Edenreds cirkel högre) – Mastercard/Google Pay-principen
+const LOGOS = [['epassi', 64], ['benifex', 76], ['soderberg-partners', 80], ['edenred', 86]];
+const mapp = L === 'farg' ? 'logos-v2' : 'logos-mono';
+const box = document.getElementById('loggor');
+const skala = LAY === 'rad' ? 0.74 : 1;
+box.style.width = LAY === 'rad' ? '1000px' : '760px'; box.style.margin = '0 auto';
+box.style.rowGap = '58px'; box.style.columnGap = LAY === 'rad' ? '44px' : '0px';
+for (const [n, h] of LOGOS) {
+  const d = document.createElement('div'); d.className = 'lg';
+  if (LAY === 'grid') { d.style.width = '380px'; d.style.height = '120px'; }
+  d.innerHTML = `<span class="w"><img src="assets/${mapp}/${n}.png" style="height:${(h * skala).toFixed(0)}px" alt=""><img class="sh" src="assets/${mapp}/${n}.png" alt=""></span>`;
+  box.appendChild(d);
+}
+if (LAY === 'rad') box.style.top = (920 + DY) + 'px';
+
+// bakgrunden: det enda som rör sig – ett mjukt ljus som driver långsamt
+const ljus = document.getElementById('ljus'), ljus2 = document.getElementById('ljus2');
+function bakgrund(t) {
+  const u = t / LANGD;
+  ljus.style.background = `radial-gradient(ellipse 62% 42% at ${(46 + 8 * u).toFixed(2)}% ${(36 + 5 * u).toFixed(2)}%, rgba(46,104,74,.55) 0%, rgba(22,60,42,.25) 45%, rgba(8,26,18,0) 75%)`;
+  ljus2.style.background = `linear-gradient(${(112 + 6 * u).toFixed(2)}deg, rgba(233,196,106,0) 38%, rgba(233,196,106,.045) 47%, rgba(233,196,106,0) 56%)`;
+  ljus2.style.transform = `translateX(${(-40 + 80 * u).toFixed(1)}px)`;
+}
+
+// glans (?g=1: en stjärna sist, som svingloggan; ?g=4: en liten stjärna per logga när reflexen lämnar den)
+const GL = Q.get('g') || '1';
+const W = [...box.querySelectorAll('.w')];
+const STJ_SVG = '<svg viewBox="-60 -60 120 120" width="120" height="120"><g fill="#fffaf0">'
+  + '<path d="M0,-58 L3,-3 L58,0 L3,3 L0,58 L-3,3 L-58,0 L-3,-3Z"/>'
+  + '<path d="M0,-22 L1.6,-1.6 L22,0 L1.6,1.6 L0,22 L-1.6,1.6 L-22,0 L-1.6,-1.6Z" transform="rotate(45)" opacity=".8"/>'
+  + '<circle r="4"/></g></svg>';
+const STJ = W.map(() => { const s = document.createElement('div'); s.className = 'stj'; s.innerHTML = STJ_SVG; stage.appendChild(s); return s; });
+const SVEP = [1.5, 2.05];                         // reflexen går över alla fyra på 0,55 s (snabbt, som på svingloggan)
+function glans(t) {
+  const gr = box.getBoundingClientRect(), u = prog(t, SVEP[0], SVEP[1]), aktiv = u > 0 && u < 1;
+  const e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+  const bandX = gr.left - 220 + e * (gr.width + 440);
+  W.forEach((w, i) => {
+    const r = w.getBoundingClientRect(), sh = w.querySelector('.sh');
+    const lokal = (bandX - r.left) / r.width * 100;
+    if (!aktiv || lokal < -40 || lokal > 140) sh.style.opacity = 0;
+    else {
+      const m = `linear-gradient(115deg, transparent ${(lokal - 30).toFixed(1)}%, rgba(0,0,0,.35) ${(lokal - 12).toFixed(1)}%, #000 ${lokal.toFixed(1)}%, rgba(0,0,0,.35) ${(lokal + 12).toFixed(1)}%, transparent ${(lokal + 30).toFixed(1)}%)`;
+      sh.style.webkitMaskImage = m; sh.style.maskImage = m; sh.style.opacity = 0.95;
+    }
+    // stjärnan: g=4 -> varje logga när reflexen lämnar den; g=1 -> bara Benifex (högst upp till höger, sist i svepet)
+    const med = GL === '4' || i === 1;
+    const lamnar = SVEP[0] + (SVEP[1] - SVEP[0]) * clamp(((r.right - gr.left + 220) / (gr.width + 440)));
+    const t0 = GL === '4' ? lamnar - 0.05 : SVEP[1] - 0.08, v = prog(t, t0, t0 + 0.5), b = Math.sin(Math.PI * v);
+    const s = STJ[i];
+    if (!med || v <= 0 || v >= 1) { s.style.opacity = 0; return; }
+    // stjärnan på x:ets övre högra spets i Benifex (uppmätt i logos-v2/benifex.png: 98,7 % / 40 %), som på svingloggans bågspets
+    const SPETS = i === 1 ? [0.976, 0.43] : [0.98, -0.02];
+    s.style.left = (r.left + SPETS[0] * r.width) + 'px'; s.style.top = (r.top + SPETS[1] * r.height) + 'px';
+    s.style.opacity = b.toFixed(3); s.style.transform = `scale(${(0.1 + 0.9 * b).toFixed(3)}) rotate(${(35 * v).toFixed(1)}deg)`;
+  });
+}
+
+const el = (id) => document.getElementById(id);
+window.frame = (t) => {
+  bakgrund(t);
+  const inn = eOut(prog(t, 0, 0.3)), satt = eOut5(prog(t, 0, 1.4));
+  el('block').style.opacity = inn.toFixed(3);
+  el('block').style.transform = `scale(${(1.05 - 0.05 * satt).toFixed(4)})`;
+  el('loggor').style.opacity = eOut(prog(t, 0.55, 1.0)).toFixed(3);
+  glans(t);
+};
+window.LANGD = LANGD;
+window.klar = Promise.all([document.fonts.ready, ...[...document.images].map((im) => im.decode().catch(() => {}))]);
+</script>
+</body></html>
