@@ -34,7 +34,8 @@ class AnnonserTests(SimpleTestCase):
         bank.mkdir()
         for f in ("mall.html", "BRIEF.md"):
             shutil.copy(ROOT / "library" / "annonser" / f, bank / f)
-        for namn, varde in (("BANK", bank), ("WORK", self.tmp / "work"), ("SMAK", self.tmp / "smak" / "jonas.md")):
+        for namn, varde in (("BANK", bank), ("WORK", self.tmp / "work"), ("SMAK", self.tmp / "smak" / "jonas.md"),
+                            ("MAT", self.tmp / "mat")):
             p = mock.patch.object(self.a, namn, varde)
             p.start()
             self.addCleanup(p.stop)
@@ -170,6 +171,30 @@ class AnnonserTests(SimpleTestCase):
         self.assertEqual(anrop("POST", "/test-1/val", val, **{"Content-Type": "application/json"})[0], 200)
         self.assertEqual(self.a.visade(self.a.las("test-1"))[2]["status"], "nej")
         self.assertIn("NEJ 3: Bolag 3", self.a.SMAK.read_text("utf8"))
+
+    def test_bilderna_hamnar_i_ja_och_kasserade(self):
+        self.omgang()
+        bas = self.tmp / "mat" / "06 Inspiration" / "Annonser"
+        self.a.valj("test-1", {1: "ja"})                       # utan materialmapp: valet sparas ändå
+        self.assertFalse(bas.exists())
+        (self.tmp / "mat").mkdir()
+        egen = bas / "Ja" / "min egen bild.jpg"
+        egen.parent.mkdir(parents=True)
+        egen.write_bytes(b"x")
+        self.a.valj("test-1", {1: "ja", 2: "nej"})
+        bilder = lambda m: sorted(f.name for f in (bas / m).glob("*.jpg"))
+        self.assertEqual(bilder("Ja"), ["min egen bild.jpg", "test-1 001 Bolag 1.jpg"])
+        self.assertEqual(bilder("Kasserade"), ["test-1 002 Bolag 2.jpg"])
+        self.assertIn("Vår version", (bas / "Ja" / "LISTA.txt").read_text("utf-8-sig"))
+        self.a.valj("test-1", {1: "nej", 2: ""})
+        self.assertEqual(bilder("Ja"), ["min egen bild.jpg"])
+        self.assertEqual(bilder("Kasserade"), ["test-1 001 Bolag 1.jpg"])
+
+    def test_nummer_med_intervall(self):
+        self.assertEqual(self.a._nummer("1,4-6, 9"), [1, 4, 5, 6, 9])
+        for fel in ("1-", "a", "6-4"):
+            with self.assertRaises(self.a.Fel):
+                self.a._nummer(fel)
 
     def test_smakprofil_foljer_andrade_och_aterkallade_val(self):
         self.a.SMAK.parent.mkdir(parents=True)
