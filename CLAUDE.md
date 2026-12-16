@@ -39,6 +39,12 @@ förrän Jonas sagt vilka som ska byggas.
 eller tre riktningar ur idébanken (`library/ideas`, olika genrer), alltid Blender-frågan och en lista över material som
 saknas, anti-slop-kontroll, sedan storyboard.
 
+**Videoformat (Jonas 2026-12-16):** spara varje färdig video i både 9:16 (1080 × 1920 px) och 4:5 (1080 × 1350 px).
+Anpassa komposition, text och säkra zoner separat för varje format enligt `skills/video-regler`.
+
+**Schibsted-annonser:** använd rätt produktspecifikation och säkerhetsyta, se `docs/schibsted-format.md`. Takeover och
+Display CPC är olika produkter; utgå inte från Metas zoner eller enbart bildens proportioner.
+
 **Storyboard först (Jonas 2026-11-26):** varje ny film får ett storyboard-ark – hela filmen på en bild
 (`scripts/storyboard.py`, `./make.sh storyboard`) – som Jonas godkänner innan något renderas; `./make.sh bild` är spärrad
 tills dess (`skills/video-regler` avsnitt 2). Ber Jonas om kända/etablerade företagsfilmer eller skickar en film han gillar:

@@ -31,7 +31,7 @@ Hela filmen på en bild innan något renderas (Jonas 2026-11-26).
   och så stort som de säkra zonerna tillåter. Ord i färgad ruta: ingen skugga, och rutan täcker Å/Ä/Ö
   (`top:${/[ÅÄÖ]/i.test(w) ? '-0.17em' : '0'}`). Bestämmer Jonas annat för en film: skriv det som `"beslut"` och stäng
   av kontrollen med `"qa_av"` i film.json.
-- **Format:** filmer i 9:16 om inget annat sägs; **bilder** alltid i både 9:16 och 4:5 (omkomponerad, inte beskuren).
+- **Format:** både filmer och bilder ska alltid levereras i 9:16 (1080 × 1920 px) och 4:5 (1080 × 1350 px). Anpassa komposition, text och säkra zoner separat för varje format; enbart beskärning räcker inte. Spara båda färdiga versionerna.
 - **Ljud:** `skills/ljud`.
 
 ## 3. Kontrollerna – körs automatiskt

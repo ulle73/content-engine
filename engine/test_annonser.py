@@ -34,7 +34,7 @@ class AnnonserTests(SimpleTestCase):
         bank.mkdir()
         for f in ("mall.html", "BRIEF.md"):
             shutil.copy(ROOT / "library" / "annonser" / f, bank / f)
-        for namn, varde in (("BANK", bank), ("WORK", self.tmp / "work")):
+        for namn, varde in (("BANK", bank), ("WORK", self.tmp / "work"), ("SMAK", self.tmp / "smak" / "jonas.md")):
             p = mock.patch.object(self.a, namn, varde)
             p.start()
             self.addCleanup(p.stop)
@@ -148,6 +148,24 @@ class AnnonserTests(SimpleTestCase):
         self.assertEqual(anrop("POST", "/test-1/val", val, **{"Content-Type": "application/json", "Host": "ond.se"})[0], 403)
         self.assertEqual(anrop("POST", "/test-1/val", val, **{"Content-Type": "application/json"})[0], 200)
         self.assertEqual(self.a.visade(self.a.las("test-1"))[2]["status"], "nej")
+        self.assertIn("NEJ 3: Bolag 3", self.a.SMAK.read_text("utf8"))
+
+    def test_smakprofil_foljer_andrade_och_aterkallade_val(self):
+        self.a.SMAK.parent.mkdir(parents=True)
+        self.a.SMAK.write_text("# Egna anteckningar\nBehåll mig.\n", encoding="utf8")
+        self.omgang()
+        self.a.valj("test-1", {1: "ja", 2: "nej"})
+        profil = self.a.SMAK.read_text("utf8")
+        self.assertIn("Behåll mig.", profil)
+        self.assertIn("JA 1: Bolag 1", profil)
+        self.assertIn("NEJ 2: Bolag 2", profil)
+        self.assertNotIn("Bolag 3", profil)
+        self.a.valj("test-1", {1: "nej", 2: ""})
+        profil = self.a.SMAK.read_text("utf8")
+        self.assertIn("NEJ 1: Bolag 1", profil)
+        self.assertNotIn("JA 1: Bolag 1", profil)
+        self.assertNotIn("Bolag 2", profil)
+        self.assertEqual(profil.count("<!-- ANNONSVAL START -->"), 1)
 
 
 class RegistretTests(SimpleTestCase):

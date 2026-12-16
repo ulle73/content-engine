@@ -16,6 +16,8 @@ export const PLATFORM_ZONES = {
   '1:1': { top: 0.05, bottom: 0.06, left: 0.05, right: 0.05, platform: 'flödet' },
   // YouTube/LinkedIn players: title on top, progress bar + captions at the bottom.
   '16:9': { top: 0.08, bottom: 0.12, left: 0.05, right: 0.05, platform: 'YouTube/LinkedIn' },
+  // Schibsted Takeover mobil, separat produkt och aldrig vald enbart utifrån bildförhållande.
+  'schibsted-takeover': { top: 42 / 1000, bottom: 205 / 1000, left: 52 / 640, right: 52 / 640, platform: 'Schibsted Takeover' },
 };
 
 // Ovanför knappraden får text gå närmare sidorna: Metas gilla/kommentera/dela-rad börjar 1152 px ner (60 %) och Meta
@@ -28,6 +30,13 @@ export const FORMATS = {
   '4:5': { W: 1080, H: 1350, safe: { top: 110, bottom: 150, left: 90, right: 90 } },
   '1:1': { W: 1080, H: 1080, safe: { top: 80, bottom: 90, left: 80, right: 80 } },
   '16:9': { W: 1920, H: 1080, safe: { top: 100, bottom: 140, left: 140, right: 140 } },
+  'schibsted-takeover': { W: 640, H: 1000, safe: { top: 42, bottom: 205, left: 52, right: 52 } },
+};
+
+// CPC-underlaget anger filformat och storlekar, men ingen safe area; hitta inte på en.
+export const SCHIBSTED_CPC = {
+  sizes: [{ W: 320, H: 320 }, { W: 640, H: 320 }, { W: 250, H: 600 }],
+  fileTypes: ['png', 'jpg', 'gif'], maxInitialLoadKB: 500, safeArea: null,
 };
 
 /** Unsafe rectangles in px: [{zone, x0, y0, x1, y1}]. */
