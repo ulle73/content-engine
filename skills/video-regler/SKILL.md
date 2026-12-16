@@ -41,6 +41,7 @@ Hela filmen på en bild innan något renderas (Jonas 2026-11-26).
 | Storyboard | läsregeln per text, säkra zoner, tidslinjen | `scripts/storyboard.py` |
 | Bygge (make.sh-filmer) | samma i DOM:en + ljudnivå | `work/_verktyg/qa.mjs` → `out/QA.md` |
 | **Varje sparad version, alla renderare** | spelbarhet, -14 LUFS, säkra zoner ur `safezones.js`, kontrast, nästan-centrerad text, krockar, läsregeln mätt på bildrutorna, ryck och stillastående partier | `scripts/qa_video.py` → `versioner/vNN/qa/` |
+| **Varje sparad version** | genvägen i `REKLAMMATERIAL/08 Färdigt` uppdateras | `scripts/fardigt.py` |
 | **Varje sparad version** | AI-granskaren ser hela filmen med ljud och jämför mot storyboarden, Jonas kommentarer på tidigare versioner och hans omdömen (`library/smak/jonas.md`): betyg, "Jonas troligen", upprepade fel, tre rättningar | `engine/filmgranskare.py` → `versioner/vNN/ai-granskning.json` |
 
 Spara varje version med `python scripts/versioner.py spara <film> <mp4> -m "vad som ändrats" --av Claude`

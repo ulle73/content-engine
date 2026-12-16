@@ -1,0 +1,361 @@
+{
+ "schema": "annonser/v1",
+ "omgang": "uppmarksamhet-2",
+ "datum": "2026-12-14",
+ "av": "Claude",
+ "rubrik": "Uppmärksamhet, omgång 2",
+ "annonser": [
+  {
+   "nyckel": "a/15-volkswagen-think-small.jpg",
+   "foretag": "Volkswagen",
+   "ar": "2009 (efter originalet från 1959)",
+   "kalla": "https://www.adsoftheworld.com/campaigns/think-small",
+   "avtryck": "817281928cb29272b9708c9a86da8cca90b482b488c880f0868c5690c330e210",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "a/16-volkswagen-lime.jpg",
+   "foretag": "Volkswagen",
+   "ar": "2019",
+   "kalla": "https://www.adsoftheworld.com/campaigns/lime",
+   "avtryck": "8002a422a022a002aa028d32be0ee602e470ecb8fc88bfc88326d730d6a0d628",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "a/17-absolut-perfection-gloria.jpg",
+   "foretag": "Absolut",
+   "ar": "1980",
+   "kalla": "https://www.adsoftheworld.com/media/print/absolut_perfection",
+   "avtryck": "6cc2f171f0f0ecc8d8f2e1fc8d5e1e870f0f0c4f0ccf1d4f8d4f84de06df04df",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "a/18-fedex-karta-paket-over-kontinent.jpg",
+   "foretag": "FedEx",
+   "ar": "2010",
+   "kalla": "https://www.adsoftheworld.com/campaigns/usa-brazil",
+   "avtryck": "e432b542b609b601fe41cc41ce016521b6221a111e613660b6503b31ba229a62",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "a/19-folgers-brunn-som-kaffekopp.jpg",
+   "foretag": "Folgers",
+   "ar": "2006",
+   "kalla": "https://www.adsoftheworld.com/campaigns/manhole-24a89b70-2c73-4191-a7a3-abd49058611f",
+   "avtryck": "210ec9371c7254706193e1af208106c790cf00cf09ef6c3351ce2ce50cc4031f",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "a/20-mcdonalds-solur-billboard.jpg",
+   "foretag": "McDonald's",
+   "ar": "2006",
+   "kalla": "https://www.creativebloq.com/news/mcdonalds-billboard-tells-the-time",
+   "avtryck": "205b281b27b32633325333a334733a533c33392339233723360bc72a136e136e",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "a/21-mcdonalds-pommes-overgangsstalle.jpg",
+   "foretag": "McDonald's",
+   "ar": "2010",
+   "kalla": "https://www.adsoftheworld.com/campaigns/macfries-pedestrian-crossing",
+   "avtryck": "e604f10ee12a93c2b18695a295a091e4a3e4b164b1e4b2a4dba0db849ec29ee3",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "a/22-mcdonalds-no-logo-bitet-billboard.jpg",
+   "foretag": "McDonald's",
+   "ar": "2020",
+   "kalla": "https://www.adsoftheworld.com/campaigns/no-logo",
+   "avtryck": "24fe3596468f23ba81b2807a616a4362456641d685a72327b325b3a6a1a643a6",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "a/23-burger-king-moldy-whopper.jpg",
+   "foretag": "Burger King",
+   "ar": "2020",
+   "kalla": "https://www.adsoftheworld.com/campaigns/the-moldy-whopper",
+   "avtryck": "347a39f39328470326928f9e0736372f0f1f9fc39a9d5e7e9a191ac94cce048c",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "a/24-burger-king-grill-lines.jpg",
+   "foretag": "Burger King",
+   "ar": "2022",
+   "kalla": "https://www.adsoftheworld.com/campaigns/grill-lines",
+   "avtryck": "618fd42fcc2f962f162f16cf16ef9e0c9c0edc935696428e8c13cc13e13f8fc3",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "a/25-heinz-it-has-to-be-keystone.jpg",
+   "foretag": "Heinz",
+   "ar": "2021",
+   "kalla": "https://www.adsoftheworld.com/campaigns/made-with-heinz",
+   "avtryck": "00fe00fe007f017f01b702b7007794370037007f006f006f020f1f1f07ff0fff",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "a/26-chupa-chups-sugar-free-myror.jpg",
+   "foretag": "Chupa Chups",
+   "ar": "ca 2009 (år ej bekräftat)",
+   "kalla": "https://readmedium.com/chupa-chups-lollipop-its-sugar-free-4392caf1f777",
+   "avtryck": "582b143b402d41ad30634033602d421900f305af4b07038d039f038d02dd129f",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "a/27-audi-golfbollar-som-ringar.jpg",
+   "foretag": "Audi",
+   "ar": "2008",
+   "kalla": "https://www.adsoftheworld.com/campaigns/golf-a45279e1-505a-45b0-b90b-3c9f5877b145",
+   "avtryck": "0003000300040010a520015822da62da07381d4002000000000000024c054c05",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "a/28-mercedes-golfboll-i-aggkopp.jpg",
+   "foretag": "Mercedes-Benz",
+   "ar": "2013",
+   "kalla": "https://www.adsoftheworld.com/media/print/mercedes_golfball",
+   "avtryck": "be4078f02738ec7c72762736693a631a7a5a247a2d3a3339343eb46e2f212c46",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "a/29-economist-glodlampa-tands.jpg",
+   "foretag": "The Economist",
+   "ar": "2005",
+   "kalla": "https://www.adsoftheworld.com/campaigns/lightbulb-2a37b0be-d31f-410c-a9c9-2317b2675bd2",
+   "avtryck": "0a0944cb64db649320820006013500f5020940cb68db64932a0222460235037d",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "a/30-stabilo-highlight-the-remarkable.jpg",
+   "foretag": "Stabilo Boss",
+   "ar": "2018",
+   "kalla": "https://www.adsoftheworld.com/campaigns/highlight-the-remarkable-lise",
+   "avtryck": "b240b220b411b5503221b41aa4dee7b6e936cc78ecb6e8e698c6cd0ac424c4ca",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "a/31-coca-cola-sugror-mellan-affischer.jpg",
+   "foretag": "Coca-Cola",
+   "ar": "2010",
+   "kalla": "https://www.adsoftheworld.com/media/outdoor/cocacola_straw_billboard",
+   "avtryck": "c718c61c33313319e685968db689b68bb70bb68bb6932437031b331f12de8562",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "a/32-heineken-social-networking-since-1873.jpg",
+   "foretag": "Heineken",
+   "ar": "2011",
+   "kalla": "https://www.adsoftheworld.com/media/print/heineken_social_networking_since_1873",
+   "avtryck": "041104110411041105110b210b310b310b310b21051104910411003106911691",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "a/33-lego-rubiks-kub.jpg",
+   "foretag": "Lego",
+   "ar": "2008",
+   "kalla": "https://www.adsoftheworld.com/campaigns/rubik-s-cube-4820d60a-7046-47ec-995b-52bfa0b7def8",
+   "avtryck": "000b000b000b060401a307502d482f482d4807880b900b200140028000000000",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "a/34-wwf-tassavtryck-av-mynt.jpg",
+   "foretag": "WWF",
+   "ar": "2006",
+   "kalla": "https://www.adsoftheworld.com/media/print/wwf_pawprint",
+   "avtryck": "d71fd71724f8ba78bc578ca502f408d9243ba6479c133008067601a4009a003c",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "a/35-snickers-hungry-mistakes.jpg",
+   "foretag": "Snickers",
+   "ar": "2015",
+   "kalla": "https://www.adsoftheworld.com/campaigns/hungry-mistakes",
+   "avtryck": "f290f290f290f290f290d296d296d211d250d21092909290f292d2933392e8d2",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "a/36-ikea-roran-bakom-affischen.jpg",
+   "foretag": "IKEA Sverige",
+   "ar": "2026",
+   "kalla": "https://www.adsoftheworld.com/campaigns/hiding-the-mess-behind-its-billboards",
+   "avtryck": "e0e060e4e1f0e5a8e5ac6d9ce70cc62c4c34ec60e470f4a0f92cf938e0b0e4a8",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "a/37-jeep-vand-pa-bilden-deer.jpg",
+   "foretag": "Jeep",
+   "ar": "2013",
+   "kalla": "https://www.adsoftheworld.com/campaigns/doe",
+   "avtryck": "807a807e833e823e861eb0f298e6868e97168b2e833e84fe811e833e80fe805e",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "b/50-mastercard-expiration-date-kort-som-gar-ut.jpg",
+   "foretag": "Mastercard (med Conservation International)",
+   "ar": "2021",
+   "kalla": "https://www.adsoftheworld.com/campaigns/expiration-date",
+   "avtryck": "45d38c91a09887c887690c680e6a0b2c1c9c16d80e4c07cc038c8f2cad248d66",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "b/51-weroad-10-dagar-ledigt-for-4-semesterdagar.jpg",
+   "foretag": "WeRoad",
+   "ar": "2023",
+   "kalla": "https://www.marketing-beat.co.uk/2023/04/13/weroad-new-campaign/",
+   "avtryck": "9f059b37cf16c514c0c0e8c8cd006f09ef08ef886c096ec96ac9bd29802eb044",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "b/52-british-airways-out-of-office-autosvar.jpg",
+   "foretag": "British Airways Holidays",
+   "ar": "2023",
+   "kalla": "https://www.moreaboutadvertising.com/?p=1839585",
+   "avtryck": "8a461c073e973e173627352f332f720f521f461fa43f943d30ff30ff08ff04ff",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "b/53-harvey-nichols-sorry-i-spent-it-on-myself.jpg",
+   "foretag": "Harvey Nichols",
+   "ar": "2013",
+   "kalla": "https://www.creativebloq.com/branding/harvey-nichols-campaign-shuns-christmas-presents-11135396",
+   "avtryck": "32e536e548e568cd680d06834e8d4a6c4aed4f8d471de843e0184bd91bcb6bcb",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "b/54-ikea-emotional-pricing-pris-per-gladje.jpg",
+   "foretag": "IKEA",
+   "ar": "2026",
+   "kalla": "https://www.adsoftheworld.com/campaigns/emotional-pricing",
+   "avtryck": "0f83e605b7a5b0313330b73435345773947195b1d1b1d032db23c9e7782703b0",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "b/55-tesco-receipts-kvitto-med-dolt-budskap.jpg",
+   "foretag": "Tesco",
+   "ar": "2025",
+   "kalla": "https://www.adsoftheworld.com/campaigns/receipts",
+   "avtryck": "e5f8c1dfc1fbc3fbc54fc5cfc3cbc94bc94bc54bc403cfe3c7ffc70fc70b0657",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "b/56-sj-minipris-goteborg-95-kr.jpg",
+   "foretag": "SJ",
+   "ar": "2010",
+   "kalla": "https://www.adsoftheworld.com/campaigns/miniprice-gothenburg",
+   "avtryck": "c6976386384f792259d30f17123792e746c7cb83a36723178c1d80dfd1cfd187",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "b/57-domain-hej-forort-lokal-rubrik.jpg",
+   "foretag": "Domain (Australien)",
+   "ar": "2020",
+   "kalla": "https://mumbrella.com.au/domain-creates-hyper-local-campaign-for-over-60-suburbs-618849",
+   "avtryck": "091d892d0896851cc51a491a4d1b4e3f866c066cc4768f3309ba69e056d4b2dd",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "b/58-interrail-effect-karta-genom-europa.jpg",
+   "foretag": "Interrail",
+   "ar": "2026",
+   "kalla": "https://www.adsoftheworld.com/campaigns/the-interrail-effect",
+   "avtryck": "8c9e94968cc9a6e3a2b221a5334c959d8129017201d402d28a43d6a399f3911c",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "b/59-norwegian-storstader-299-kr-tidningskalender.jpg",
+   "foretag": "Norwegian",
+   "ar": "2013",
+   "kalla": "https://www.adsoftheworld.com/campaigns/cities-605ed02f-3b15-4df5-b1fe-570143920016",
+   "avtryck": "83d2fc38ec30fc30fc18f8d0dcc8e548f430d8d8c3c8c5c8ecc8d0c8d4c8e736",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "b/60-sats-happy-new-habit-dag-for-dag-i-januari.jpg",
+   "foretag": "SATS",
+   "ar": "2022",
+   "kalla": "https://www.adsoftheworld.com/campaigns/happy-new-habit",
+   "avtryck": "a1988582999cb994b99cb1989198818381909192b99cb994b998b19891988582",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "b/61-ikea-early-christmas-sale-gran-som-grodde.jpg",
+   "foretag": "IKEA",
+   "ar": "2014",
+   "kalla": "https://www.adsoftheworld.com/campaigns/early-christmas-sale",
+   "avtryck": "06900e800d0802b00400000000000080022005c81b0026085e89de01371c18cc",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "b/62-british-airways-goodbye-winter-sale-ispalm.jpg",
+   "foretag": "British Airways",
+   "ar": "2012",
+   "kalla": "https://www.adsoftheworld.com/campaigns/january-sale-chrysler-building",
+   "avtryck": "13200332b11c391899728ec09db0b5502c705cf87408ad20e9006900e801e411",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "b/63-norwegian-from-cold-to-hot-vinterkanga-blir-sandal.jpg",
+   "foretag": "Norwegian",
+   "ar": "2013",
+   "kalla": "https://www.adsoftheworld.com/campaigns/from-cold-to-hot",
+   "avtryck": "0076023f00ff033f0b7f0b5f033f032f019f027f007f026f014b008700478107",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "b/64-norwegian-temperature-board-live-kyla-och-pris.jpg",
+   "foretag": "Norwegian Air Shuttle",
+   "ar": "2009",
+   "kalla": "https://www.adsoftheworld.com/campaigns/temperature-board",
+   "avtryck": "4fb76f3f7276a8e39633ae73667362737926d6a716c90dea6dca626e2035a071",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "b/65-aegean-sunshine-discount-vaderrabatt.jpg",
+   "foretag": "Aegean Airlines",
+   "ar": "2019",
+   "kalla": "https://www.adsoftheworld.com/campaigns/sunshine-discount",
+   "avtryck": "20400051207d50ff18ff38df387f216f097f04ff033f016f42ed463c90de413d",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "b/66-british-airways-puddles-always-sunny-somewhere.jpg",
+   "foretag": "British Airways",
+   "ar": "2026",
+   "kalla": "https://www.creativeboom.com/news/british-airways-turns-britains-puddles-into-an-invitation-to-the-sun/",
+   "avtryck": "98669fe486c4e8242822b620ac113c40cdc09e4413488b024300033c130f0b03",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "b/67-norwegian-brad-is-single-aktualitet.jpg",
+   "foretag": "Norwegian",
+   "ar": "2016",
+   "kalla": "https://campaignsoftheworld.com/print/brad-pitt-and-angelina-jolie-divorce-norwegian-airlines/",
+   "avtryck": "87ff80bf0aad405b5a4b1b4b3a4b284b36493bc82fc82f486fca67c963d93feb",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "b/68-gymbox-made-for-london-life-kontorsliv-vs-gym.jpg",
+   "foretag": "Gymbox",
+   "ar": "2024",
+   "kalla": "https://www.marketing-beat.co.uk/?p=48383",
+   "avtryck": "902d881b215fb36e9694c70c496d96a6b692b8e748e918d23c6180554c15c9b0",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "b/69-weroad-christmas-check-list-igenkanning.jpg",
+   "foretag": "WeRoad",
+   "ar": "2024",
+   "kalla": "https://www.adsoftheworld.com/campaigns/need-a-holiday-after-the-holidays",
+   "avtryck": "0000758013a069802dc024c034c033c92b1026af2b4f2f492ac32d4304200009",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "b/70-sj-a-smarter-way-to-travel-las-i-stallet.jpg",
+   "foretag": "SJ",
+   "ar": "2011",
+   "kalla": "https://www.adsoftheworld.com/campaigns/a-smarter-way-to-travel-reading",
+   "avtryck": "18403c403c802ca046ad06ed9e469e4c9e6da66892139a159a40224182408140",
+   "status": "sedd"
+  }
+ ]
+}

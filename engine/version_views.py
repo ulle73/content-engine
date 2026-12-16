@@ -4,8 +4,10 @@ Arkivet är filbaserat (engine/versionsarkiv.py) och finns bara på den dator d�
 (Render) saknas work/ och vyerna svarar 404. Ingen databas används, så inget skrivs till produktionsdatabasen.
 """
 import json
+import logging
 import mimetypes
 import re
+import sys
 from pathlib import Path
 
 from django.contrib.auth.decorators import login_required
@@ -16,6 +18,7 @@ from django.views.decorators.http import require_GET, require_POST
 from . import versionsarkiv as va
 
 FILNAMN_RE = re.compile(r"^(film-[\w-]+\.mp4|poster\.jpg|kontakt\.jpg)$")
+log = logging.getLogger(__name__)
 MAX_CHUNK = 8 * 1024 * 1024
 
 
@@ -30,6 +33,16 @@ def _film(film: str):
         return va.filmmapp(film)
     except va.ArkivFel:
         raise Http404("Filmen finns inte.") from None
+
+
+def _uppdatera_fardigt():
+    """Godkänt ska in i REKLAMMATERIAL/08 Färdigt direkt och underkänt ut. Ett fel där stoppar aldrig omdömet."""
+    try:
+        sys.path.insert(0, str(va.REPO / "scripts"))
+        import fardigt
+        fardigt.synka(tyst=True)
+    except Exception:  # noqa: BLE001
+        log.exception("08 Färdigt kunde inte uppdateras")
 
 
 def _version(film: str, nr: str):
@@ -154,6 +167,7 @@ def status(request, film, nr):
         va.satt_status(film, nr, _json(request).get("status", ""))
     except va.ArkivFel as e:
         return JsonResponse({"fel": str(e)}, status=400)
+    _uppdatera_fardigt()
     return JsonResponse({"ok": True})
 
 

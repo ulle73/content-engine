@@ -1,0 +1,1482 @@
+{
+ "schema": "annonser/v1",
+ "omgang": "uppmarksamhet-3",
+ "datum": "2026-12-14",
+ "av": "Claude",
+ "rubrik": "Uppmärksamhet, omgång 3",
+ "annonser": [
+  {
+   "nyckel": "cannes/101-ecofill-dont-let-magenta-run-out.jpg",
+   "foretag": "Ecofill",
+   "avtryck": "067b0955295b11463b4e9966139232d33bcb3b12b2153a673a43f8c973693999",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "cannes/102-ecofill-dont-let-yellow-run-out.jpg",
+   "foretag": "Ecofill",
+   "avtryck": "78cf187f99bfc79700cf296f68c662d632d4569616b6969611bf62096591b359",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "cannes/103-nz-book-council-bible-datecard.jpg",
+   "foretag": "Nz",
+   "avtryck": "400009001f4056c4db10d9425800dd0098809c80d9025902b8203140007cc160",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "cannes/104-nz-book-council-romeo-juliet-datecard.jpg",
+   "foretag": "Nz",
+   "avtryck": "39331a1a1d652d033b013a073e1b3c9b3b9b315b345b399b319b3733187110e1",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "cannes/105-airwick-flower-dog.jpg",
+   "foretag": "Airwick",
+   "avtryck": "000000c00920113005382698269826c8252817081f081f800b829304134487c4",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "cannes/106-tictac-orange-apple-mango.jpg",
+   "foretag": "Tictac",
+   "avtryck": "0000000001000200098007902e081d402c402f08030008400200000000000000",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "cannes/107-marmite-lovers-dont-spread-the-hate-butter.jpg",
+   "foretag": "Marmite",
+   "avtryck": "2e3f865f17be478c59ce69ee65cb679b63f367936e623cc2730ece33b873f0ca",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "cannes/108-tagesspiegel-newspaper-stack-migrant-crisis.jpg",
+   "foretag": "Tagesspiegel",
+   "avtryck": "27f725e324830e134a7358535c431842194612c61ac70fe601660db600360036",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "cannes/109-vw-trucks-right-size-gate.jpg",
+   "foretag": "Vw",
+   "avtryck": "03ff03ff06fc06cc01ff01ff09ff91fd91fd19fb39bf39eb174f07cf76cd046d",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "cannes/110-kiwi-these-boots-carried-the-weight-of-a-nation.jpg",
+   "foretag": "Kiwi",
+   "avtryck": "00083260ba72e4b05bb0e624d254d854d870d850d814ec74ec3ccd0061897208",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "cannes/111-honda-accord-gps-confusing-directions.jpg",
+   "foretag": "Honda",
+   "avtryck": "99f90e7f4e7e3e3f3a377627e6c7f2a6bb65916732661a6721e242722215be2b",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "cannes/112-kfc-hot-and-spicy-dragon.jpg",
+   "foretag": "Kfc",
+   "avtryck": "007901cd069f0e9f02df06dd04fd00ec0cd398e5d3686356aecfb6a98ad9cdbb",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "cannes/114-airbnb-animals-penguin.jpg",
+   "foretag": "Airbnb",
+   "avtryck": "580078087c10580058003e403c682c603a401a403c023c823806381678167800",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "dad/200-guinness-extra-cold-glasspinne.jpg",
+   "foretag": "Guinness (Extra Cold)",
+   "ar": "2000",
+   "kalla": "https://www.dandad.org/work/d-ad-awards-archive/lolly",
+   "avtryck": "9713af099c0bdd05da45da05da25da25d80498a5b1779f07bb079b07fe01ee09",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "dad/201-guinness-extra-cold-isberg.jpg",
+   "foretag": "Guinness (Extra Cold)",
+   "ar": "2000",
+   "kalla": "https://www.dandad.org/work/d-ad-awards-archive/iceberg-2",
+   "avtryck": "8084016200d8858ccb80d762d78c8190826c938893c883e0a3a08184ae28ea68",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "dad/202-john-west-fiske-ringar-i-vatten.jpg",
+   "foretag": "John West",
+   "ar": "2001",
+   "kalla": "https://www.dandad.org/work/d-ad-awards-archive/fishing",
+   "avtryck": "800a0001bffaa0f89f02f0f0c07c88eeb966ad0e8d6ec0fca0f881100001a04e",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "dad/203-levis-klassiska-herrsnittet-nu-for-kvinnor.jpg",
+   "foretag": "Levi's",
+   "ar": "2003",
+   "kalla": "https://www.dandad.org/work/d-ad-awards-archive/hugging",
+   "avtryck": "9ffe9ffea7be9b9ed93e999e9d9e8e1eb61eacce9ce299b2b2b2a4f2ee10dfac",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "dad/204-harvey-nichols-edinburgh-kilt.jpg",
+   "foretag": "Harvey Nichols",
+   "ar": "2003",
+   "kalla": "https://www.dandad.org/work/d-ad-awards-archive/pants",
+   "avtryck": "996a9de29ae0dfe8d6e991699b7a99a2cd86c392dac8dccc9a649ccaa79afb52",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "dad/205-volkswagen-golf-r32-supermanlogga.jpg",
+   "foretag": "Volkswagen Golf R32",
+   "ar": "2004",
+   "kalla": "https://www.dandad.org/work/d-ad-awards-archive/superman",
+   "avtryck": "00fe00fe033f08ce14d232b24b28294a249a10f70f0f00ff00be009f00760036",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "dad/206-harvey-nichols-rean-har-borjat-bikini.jpg",
+   "foretag": "Harvey Nichols",
+   "ar": "2004",
+   "kalla": "https://www.dandad.org/work/d-ad-awards-archive/bikini-2",
+   "avtryck": "8000800080008000003283c08034a2f481c084b484ab0313802b001b0021802c",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "dad/207-nikon-vidaste-linsen-i-sin-klass-skolfoto.jpg",
+   "foretag": "Nikon",
+   "ar": "2005",
+   "kalla": "https://www.dandad.org/work/d-ad-awards-archive/school-photo",
+   "avtryck": "8196a93624b940bd5b8533456b254b232b336b1b433b47334710570842c60576",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "dad/208-martin-frost-avoid-today-tv.jpg",
+   "foretag": "Martin & Frost",
+   "ar": "2004",
+   "kalla": "https://www.dandad.org/work/d-ad-awards-archive/tv-boxes",
+   "avtryck": "ca48dbca0411d480c48cae59f531c6b0e690d623000483f004c10b4607340390",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "dad/209-millets-familjetaltpaket-lang-lista.jpg",
+   "foretag": "Millets",
+   "ar": "2006",
+   "kalla": "https://www.dandad.org/work/d-ad-awards-archive/long-list",
+   "avtryck": "a002a002b0029b0298ca98c298c29882988298c298c298c2b8caa032a882a802",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "dad/210-peeterman-4-procent-affisch.jpg",
+   "foretag": "Peeterman (Artois Brewery)",
+   "ar": "2007",
+   "kalla": "https://www.dandad.org/work/d-ad-awards-archive/block",
+   "avtryck": "1e00cc00c900c00081001120002001800c345cc634c874b1dc6c989c92a52150",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "dad/211-financial-times-global-downturn-tomma-affischplatser.jpg",
+   "foretag": "Financial Times",
+   "ar": "2009",
+   "kalla": "https://www.dandad.org/work/d-ad-awards-archive/global-downturn",
+   "avtryck": "648c520e2672636b69297d653165259ea5ceebd4eb64d13690e8a4dab32c2cad",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "dad/212-jeep-husky-och-kamel-bilsiluett.jpg",
+   "foretag": "Jeep",
+   "ar": "2009",
+   "kalla": "https://www.dandad.org/work/d-ad-awards-archive/husky-camel",
+   "avtryck": "00020002011102ac225216327c2968d0f4e4ccacc4ad44a96ea8911244000000",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "dad/213-sunday-times-rich-list-cowell.jpg",
+   "foretag": "The Sunday Times Rich List",
+   "ar": "2011",
+   "kalla": "https://www.dandad.org/work/d-ad-awards-archive/cowell",
+   "avtryck": "a050600e602cb20ca58e9a401a441a441a4a523112311a343a32323012301230",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "dad/214-ikea-shoe-cabinet-need-space.jpg",
+   "foretag": "IKEA",
+   "ar": "2011",
+   "kalla": "https://www.dandad.org/work/d-ad-awards-archive/ikea-shoe-cabinet",
+   "avtryck": "005f004f0137004b01c703a703c3035307a51f073a153906c677369c36233e23",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "dad/215-harvey-nichols-daylight-robbery.jpg",
+   "foretag": "Harvey Nichols",
+   "ar": "2012",
+   "kalla": "https://www.dandad.org/work/d-ad-awards-archive/daylight-robbery",
+   "avtryck": "96db93db96da96d992db9adb94d1a535b071b2d5969794db86db9692929392d3",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "dad/216-volkswagen-voyage-beep-beep-parkering.jpg",
+   "foretag": "Volkswagen",
+   "ar": "2012",
+   "kalla": "https://www.dandad.org/work/d-ad-awards-archive/beep-beep",
+   "avtryck": "00ff00ff017f06ff067f0e7f0eff06bf86df86cb84cb816b703fa04fa80ba112",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "dad/217-bounty-papper-plockar-upp-spill.jpg",
+   "foretag": "Bounty",
+   "ar": "2012",
+   "kalla": "https://www.dandad.org/work/d-ad-awards-archive/bounty-picks-it-up",
+   "avtryck": "c1df40da60fb51651b846fc067f36dd35be31f2433a4c5cd164f3c7f3b373f33",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "dad/218-expedia-flygplatskoder-wish-you-were-here.jpg",
+   "foretag": "Expedia",
+   "ar": "2013",
+   "kalla": "https://www.dandad.org/work/d-ad-awards-archive/wsh-ewe-wre-ere",
+   "avtryck": "620411389d2c0d3872cd92c79cf74e970e990b40f5cb05c31f67c49ce1003008",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "dad/219-tnt-push-to-add-drama-knapp.jpg",
+   "foretag": "TNT",
+   "ar": "2013",
+   "kalla": "https://www.dandad.org/work/d-ad-awards-archive/push-to-add-drama",
+   "avtryck": "b18d812d914db21e9e36b267f2ad439927372e7c48f009b891b11fb73d9c8331",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "dad/220-volkswagen-park-assist-dixi.jpg",
+   "foretag": "Volkswagen",
+   "ar": "2013",
+   "kalla": "https://www.dandad.org/work/d-ad-awards-archive/park-assist-technology",
+   "avtryck": "a20282108619840aaa86a1878e7b9a289b5a81fa87fa8b5e8b9a8b92e0028002",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "dad/221-ikea-alla-hjartans-dag-gratis-spjalsang.jpg",
+   "foretag": "IKEA",
+   "ar": "2014",
+   "kalla": "https://www.dandad.org/work/d-ad-awards-archive/ikea-valentines-day",
+   "avtryck": "00410315b041974aa99e8322cf249828eb24982118817b190001991a811aca83",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "dad/222-miyabi-knivar-vattenmelon-skarpa.jpg",
+   "foretag": "Miyabi (Zwilling)",
+   "ar": "2015",
+   "kalla": "https://www.dandad.org/work/d-ad-awards-archive/the-beauty-of-sharpness",
+   "avtryck": "002e0e0e3f00b7203f126f20bb08bf025f202f00170009200320032003000000",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "dad/223-edeka-vielfalt-tomma-hyllor.jpg",
+   "foretag": "EDEKA",
+   "ar": "2018",
+   "kalla": "https://www.dandad.org/work/d-ad-awards-archive/vielfalt",
+   "avtryck": "7323732733fb32479cd73c32644d464d3e07361f1ff36e74660df00afff06df0",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "dad/224-stamma-i-do-know-the-brides-name.jpg",
+   "foretag": "STAMMA",
+   "ar": "2023",
+   "kalla": "https://www.dandad.org/work/d-ad-awards-archive/its-how-we-talk",
+   "avtryck": "65dc665cda7415e3037b166b071303731f493f986064ca10e1a4376ae168e8a9",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "dad/225-brewdog-anti-sponsor-world-fcup.jpg",
+   "foretag": "BrewDog",
+   "ar": "2023",
+   "kalla": "https://www.dandad.org/work/d-ad-awards-archive/anti-sponsor",
+   "avtryck": "0840ad800580f784ca4cc85cfac87e80fe8068680e60fe60fa60626062607d90",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "dad/226-oatly-paris-vaggmalning-anamorf.jpg",
+   "foretag": "Oatly",
+   "ar": "2024",
+   "kalla": "https://www.dandad.org/work/d-ad-awards-archive/oatly-in-paris",
+   "avtryck": "16aa16ab06a939a927b367b16722673367371f33ba377997999ed937a737d337",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "dad/227-coors-light-hits-the-spot.jpg",
+   "foretag": "Coors Light",
+   "ar": "2024",
+   "kalla": "https://www.dandad.org/work/d-ad-awards-archive/coors-lights-out",
+   "avtryck": "13684d0c41ac1272239841d8591cd31d274b152716cf1787178733c337ca9794",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "dad/228-cadbury-dairy-milk-made-to-share.jpg",
+   "foretag": "Cadbury Dairy Milk",
+   "ar": "2025",
+   "kalla": "https://www.dandad.org/work/d-ad-awards-archive/made-to-share",
+   "avtryck": "017f013f00cd033d8fbcb1a4d7a4d813c03f01ff00ff017f0c9f037f037f0ccf",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "metafor/800-kfc-hotspicy-kyckling-ersatter-eld-raket.jpg",
+   "foretag": "KFC Hot & Spicy",
+   "ar": "2018",
+   "kalla": "https://www.designboom.com/design/kfc-ad-ogilvy-mather-hong-kong-04-23-2018/",
+   "avtryck": "0c0f001f013f017f00ff00df04ef019d0b4d0b0f0bc92dd2ed2412fc04f90af1",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "metafor/801-toyota-tennisracket-som-logga.jpg",
+   "foretag": "Toyota (partner till tennisförbund)",
+   "kalla": "https://www.creativebloq.com/inspiration/print-ads-1233780",
+   "avtryck": "0073026f3c3f20b7009f411f070fdaa992a512870e9f314b20eb2cbf0cef06ff",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "metafor/802-pantone-grop-i-vagen-som-farg.jpg",
+   "foretag": "Pantone",
+   "kalla": "https://www.creativebloq.com/inspiration/print-ads-1233780",
+   "avtryck": "025f23bd169d51f33333690789706c78042c0f0e01c33b922e1f4ca9117519b2",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "metafor/803-wmf-morot-skuren-av-knivar.jpg",
+   "foretag": "WMF",
+   "kalla": "https://digitalsynopsis.com/advertising/creative-ads/",
+   "avtryck": "01ff03ff017f07ffb953e141f931db31433543b920b3096f0097057306bb46db",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "metafor/804-nescafe-zzz-monster.jpg",
+   "foretag": "Nescafé",
+   "kalla": "https://www.creativebloq.com/inspiration/print-ads-1233780",
+   "avtryck": "400000270007002700070007000700070007000700070007110b00a609264018",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "metafor/805-kfc-fingeravtryck-som-kycklingklubba.jpg",
+   "foretag": "KFC",
+   "kalla": "https://cdn.prod.website-files.com/69b15b68fb5a0ea0e6ef48b6/69b15b68fb5a0ea0e6ef7dd5_6721eb7f26a3abad815098fc_670f9fd1db969b82e51ddad9_651bc96c3a63a9a0b05c67d2_OZi85lNtSBSHlhieXQhd.jpeg",
+   "avtryck": "06a20949094132024d014e80269013480b7009fa009d046c021e019800640000",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "metafor/806-kfc-hemknapp-med-fettfinger.jpg",
+   "foretag": "KFC",
+   "kalla": "https://justcreative.com/clever-advertising-ads/",
+   "avtryck": "09f009e60986891e986ba11bc7978d9e369e9ffc9bf027c39f86de167876b1f6",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "metafor/808-mcdonalds-pommes-som-vampyrtander.jpg",
+   "foretag": "McDonald's",
+   "kalla": "https://digitalsynopsis.com/advertising/creative-ads/",
+   "avtryck": "00000000003002b800fc01fc03fc071e8d4e2d4a2d4a2c0a102040260606160a",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "metafor/809-mcdonalds-wifi-med-gyllene-bagar.jpg",
+   "foretag": "McDonald's",
+   "kalla": "https://www.boredpanda.com/creative-print-ads/",
+   "avtryck": "007f007f003f007f00cf00ff013f08ef04df013f00ff007f007f007b00b90039",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "metafor/810-burger-king-storleksetikett-xxl.jpg",
+   "foretag": "Burger King",
+   "kalla": "https://digitalsynopsis.com/advertising/creative-ads/",
+   "avtryck": "d5bcd4a6d486ccfccca6c284c3e05967b82f067d065c06ec024c842c248c2009",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "metafor/811-coca-cola-long-can-giraff.jpg",
+   "foretag": "Coca-Cola",
+   "kalla": "https://digitalsynopsis.com/advertising/creative-ads/",
+   "avtryck": "0000012000d00268006809d009d009d004c009e0094002d004d0012008e00700",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "metafor/812-pepsi-halloween-coca-cola-i-pepsi-kostym.jpg",
+   "foretag": "Pepsi",
+   "kalla": "https://digitalsynopsis.com/advertising/creative-ads/",
+   "avtryck": "3b6fa37987781f440f8f05361bcf534fd36f735e3b5c0f80ce93de637a193059",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "metafor/813-nivea-night-mane-pa-burken.jpg",
+   "foretag": "Nivea Night",
+   "kalla": "https://www.boredpanda.com/creative-print-ads/",
+   "avtryck": "001800150013010406c209c40b601370091009a016c0030000c9005400080001",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "metafor/814-nivea-stress-panna-med-bil.jpg",
+   "foretag": "Nivea (stress-protect deo)",
+   "kalla": "https://www.boredpanda.com/creative-print-ads/",
+   "avtryck": "06df069727bf23df23bf022f07770f4b5c6b456926b3231f173f0f3d6c3970f1",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "metafor/815-barilla-spaghetti-nyarsfyrverkeri.jpg",
+   "foretag": "Barilla",
+   "kalla": "https://justcreative.com/clever-advertising-ads/",
+   "avtryck": "0ecf20bd459f8ec61b0f1b133d030d2606a6453b19a702df06df08ef09ef016f",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "metafor/816-mastercard-rugbyboll-pa-tee.jpg",
+   "foretag": "Mastercard (golf/PGA)",
+   "kalla": "https://justcreative.com/clever-advertising-ads/",
+   "avtryck": "ff0dff9f7bff37ef96f468db11e713b7069b03b7229f1685492d289326d33459",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "metafor/817-bmw-m3-supermanhandske-pa-ratten.jpg",
+   "foretag": "BMW M3",
+   "kalla": "https://digitalsynopsis.com/advertising/creative-ads/",
+   "avtryck": "86908540c323503354f59e751e679c66fc6878e270e0f0e0a1e083e20ae22886",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "metafor/818-guinness-telefoner-som-glas.jpg",
+   "foretag": "Guinness",
+   "kalla": "https://justcreative.com/clever-advertising-ads/",
+   "avtryck": "0d4c0f8f0f8710f700b74c961c96969fc69fe6b79697169f0b6d449c48ec416c",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "metafor/820-honda-lastbilar-som-labyrint.jpg",
+   "foretag": "Honda",
+   "kalla": "https://digitalsynopsis.com/advertising/creative-ads/",
+   "avtryck": "94cd43692cb414d149f47c9aa619ce63cd8d46c163c6939f98910c723263332f",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "metafor/821-volkswagen-park-assist-igelkott-guldfisk.jpg",
+   "foretag": "Volkswagen Park Assist",
+   "kalla": "https://digitalsynopsis.com/advertising/creative-ads/",
+   "avtryck": "17ff01ff007b01d305d905c9258d25e82dc76b435b63da07db0f619f39fd19ff",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "metafor/822-band-aid-hulk-med-plaster.jpg",
+   "foretag": "Band-Aid",
+   "kalla": "https://justcreative.com/clever-advertising-ads/",
+   "avtryck": "767f32ff1a9f8a3fc93f653f2e9f6e9f2c9f1a5f325f0e5f0f3f067f01f90139",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "metafor/823-apple-ipod-shuffle-lopsladd-central-park.jpg",
+   "foretag": "Apple iPod shuffle",
+   "kalla": "https://justcreative.com/clever-advertising-ads/",
+   "avtryck": "3fc11fe10fe103320ddc37f63d7339ef8d55026301834733733b997d8b5e126e",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "metafor/824-weightwatchers-smal-dorr.jpg",
+   "foretag": "WeightWatchers",
+   "kalla": "https://digitalsynopsis.com/advertising/creative-ads/",
+   "avtryck": "29874185cec943e153a147a1431147b143a143a143a143a143c1ce58c288c189",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "metafor/825-golds-gym-fat-fit-bokstaver.jpg",
+   "foretag": "Gold's Gym",
+   "kalla": "https://justcreative.com/clever-advertising-ads/",
+   "avtryck": "1a48b372a334a334a6b4b362a334a334a634b362a272a234a7341b0803200300",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "metafor/826-jeep-giraff-pa-helspaken.jpg",
+   "foretag": "Jeep",
+   "kalla": "https://justcreative.com/clever-advertising-ads/",
+   "avtryck": "00bf013f033f057f069f12b70aaf0ccb16970aaf032f033f00df033f033f00ff",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "metafor/827-chick-fil-a-kor-eat-mor-chikin.jpg",
+   "foretag": "Chick-fil-A",
+   "ar": "1995",
+   "kalla": "https://cdn.prod.website-files.com/69b15b68fb5a0ea0e6ef48b6/69b15b68fb5a0ea0e6ef7de6_6721eb8026a3abad81509934_670f9e873b9c02da2acc22a2_AD_4nXcBZguC1hc88zTb6iG-tFiK3s12NfQNwTu65-4wc462QgvVMoeHM52VzLlUYb3QOqSvknCtNoV7LN3XCE8dK9fzyOXmVugzUonjMJJbeSh5ly62aUhvIwXFBs0QyiThK_e3_ZUGrAZ_Ve-UdPfVlTwX-s54.png",
+   "avtryck": "1420401067302732e730f529958dd529e639e729d729673a6728772833180000",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "metafor/828-durex-fotspar-i-sanden.jpg",
+   "foretag": "Durex Extra Large",
+   "kalla": "https://digitalsynopsis.com/advertising/creative-ads/",
+   "avtryck": "1c7f420009070ce30c6f0647032f052f0447028f03af0337025f0d4f0c4f0425",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "metafor/829-lego-gul-klots-guldfisk.jpg",
+   "foretag": "Lego",
+   "kalla": "https://designshack.net/articles/business-articles/creative-print-ads",
+   "avtryck": "00bf003f005f000f000305010cc11320132008c103010143014f005900560076",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "metafor/830-nivea-stress-panna-med-hus.jpg",
+   "foretag": "Nivea (stress-protect deo)",
+   "kalla": "https://www.boredpanda.com/creative-print-ads/",
+   "avtryck": "987c307d2077077f0eaf1d0f1a473c873d971d433cd332b73b47263962b9f4f1",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "norden/500-comviq-emoji-mobiloperator.jpg",
+   "foretag": "Comviq",
+   "ar": "2014",
+   "kalla": "https://guldagget.se/bidrag/emoji/",
+   "avtryck": "c2cc9932bd4695268596864e9b4691969136906e906f90769216a90aa96ba94b",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "norden/501-mcdonalds-mcsenior-kaffe-over-65.jpg",
+   "foretag": "McDonald's",
+   "ar": "2014",
+   "kalla": "https://guldagget.se/bidrag/mcsenior/",
+   "avtryck": "42b922ea2266019d013b00ab44fb00bb023f40f960fb20fb016b008000070001",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "norden/502-norwegian-street-posters-storstader.jpg",
+   "foretag": "Norwegian",
+   "ar": "2014",
+   "kalla": "https://guldagget.se/bidrag/street-posters/",
+   "avtryck": "25ab2da138e1b0e5b1e5296468670a212a6129a10e21186939e96b286a28aba8",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "norden/503-tele2-forlat-skoltavla.jpg",
+   "foretag": "Tele2",
+   "ar": "2014",
+   "kalla": "https://guldagget.se/bidrag/forlat/",
+   "avtryck": "e9aa3655b457a10f2518dbdb8b48c94cce26c950c86cc8ec49ac085a0c8ec98c",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "norden/504-pressbyran-nyarsloftet-aldrig-reklam-for-onyttigt.jpg",
+   "foretag": "Pressbyrån",
+   "ar": "2015",
+   "kalla": "https://guldagget.se/bidrag/nyarsloftet/",
+   "avtryck": "803e80fe80fe8cceb942b562b522b242b252b106b25282c2804e860e820ea00e",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "norden/505-mcdonalds-mcmedeltiden-pergament.jpg",
+   "foretag": "McDonald's",
+   "ar": "2015",
+   "kalla": "https://guldagget.se/bidrag/mcmedeltiden/",
+   "avtryck": "a4ec092c666ce62968b9549906928161be617291616979797b91354b6cab0a5f",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "norden/506-ica-nyttig-halloween-barockt-stilleben.jpg",
+   "foretag": "ICA",
+   "ar": "2016",
+   "kalla": "https://guldagget.se/bidrag/nyttig-halloween/",
+   "avtryck": "00089356849a013a0b2b072b0f2b293b1733926b13ad3b292eaf631d5b314d29",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "norden/507-oatly-googla-mjolk-tidning.jpg",
+   "foretag": "Oatly",
+   "ar": "2017",
+   "kalla": "https://guldagget.se/bidrag/googla-mjolk/",
+   "avtryck": "156d6a926b9b6ab368b3feb3713379cf61137103691bf61bf67be1bbf01ef030",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "norden/508-delicato-hela-sverige-bakar-inte.jpg",
+   "foretag": "Delicato",
+   "ar": "2017",
+   "kalla": "https://guldagget.se/bidrag/hela-sverige-bakar-inte/",
+   "avtryck": "000000000020061009681070133412b008e00860068000400140068009600968",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "norden/509-svenssons-lammhult-fonstershopping.jpg",
+   "foretag": "Svenssons i Lammhult",
+   "ar": "2017",
+   "kalla": "https://guldagget.se/bidrag/fonstershopping/",
+   "avtryck": "2732a3330ff21ee7133322ef26cf2aef26cf2ccf2cf7153d0d7d0cc20c290c07",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "norden/510-iq-initiativet-hur-dricker-du-veckodagar.jpg",
+   "foretag": "IQ Initiativet",
+   "ar": "2017",
+   "kalla": "https://guldagget.se/bidrag/hur-dricker-du/",
+   "avtryck": "9a43985b017c227c216e017b027b01b700dfa96fe06b296b296707132179201e",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "norden/512-klarna-smoooth-afghanhund.jpg",
+   "foretag": "Klarna",
+   "ar": "2018",
+   "kalla": "https://guldagget.se/bidrag/smoooth/",
+   "avtryck": "0bb30bb32bb32b3b293b2cb32cc32da92ab92ba92b2916e8c6c0ce71047f81ff",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "norden/513-norrlands-guld-botten-upp-husfasad.jpg",
+   "foretag": "Norrlands Guld/Spendrups",
+   "ar": "2018",
+   "kalla": "https://guldagget.se/bidrag/botten-upp/",
+   "avtryck": "e31de8b9aa61e91a6cc44a834c904cd44cd86cf26c506cfcec7c6c7969749cef",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "norden/514-apotek-hjartat-har-du-moms-eller.jpg",
+   "foretag": "Apotek Hjärtat",
+   "ar": "2019",
+   "kalla": "https://guldagget.se/bidrag/har-du-moms-eller-2/",
+   "avtryck": "400065a8ecf8c648da40dd60eca0f4e0f038f1c8f1b0f7b0ced0dd98ff18c000",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "norden/515-pantamera-god-fortsattning-julkort.jpg",
+   "foretag": "Returpack",
+   "ar": "2019",
+   "kalla": "https://guldagget.se/bidrag/pantamera-god-fortsattning/",
+   "avtryck": "000084e898e8bbe2a386eb969c8298caaf8e969ead9e89b68da08e96b9140000",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "norden/516-sector-alarm-out-of-home-bortresta-hus.jpg",
+   "foretag": "Sector Alarm",
+   "ar": "2019",
+   "kalla": "https://guldagget.se/bidrag/out-of-home/",
+   "avtryck": "0c0206060e0606cf060f049e04de0cce433c251c255c213c271a271b271c6695",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "norden/517-mcdonalds-billboard-hotels-alltid-oppet.jpg",
+   "foretag": "McDonald's",
+   "ar": "2020",
+   "kalla": "https://guldagget.se/bidrag/billboard-hotels/",
+   "avtryck": "31c8b1d851fdc4b8d0e3e670e678c6d8ca78ca70c590c0f2ca4e0e2d409700b6",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "norden/518-norrlands-guld-olavtalet-juridiskt-bindande.jpg",
+   "foretag": "Norrlands Guld",
+   "ar": "2020",
+   "kalla": "https://guldagget.se/bidrag/olavtalet-6/",
+   "avtryck": "00df00ff00ff031fd0b4f4f4d6ecc6acdad2d9d2daf2fafc033f887e28810487",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "norden/519-mcdo-the-m-barber-shop-frisyr.jpg",
+   "foretag": "McDonald's",
+   "ar": "2021",
+   "kalla": "https://guldagget.se/bidrag/mcdo-mcdo-the-m-barber-shop/",
+   "avtryck": "007f04bf0367073f069f04970417061f063f063f073f0c3f183f1a171c931a13",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "norden/520-mcdonalds-forsta-bestallningen-efter-sista.jpg",
+   "foretag": "McDonald's",
+   "ar": "2022",
+   "kalla": "https://guldagget.se/bidrag/forsta-bestallningen-efter-sista-bestallningen-2/",
+   "avtryck": "94386a6619e318e319676cc71d4b18e350cf39c719c719e71c6718e6d9365196",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "norden/521-oatly-varannan-havre-affisch.jpg",
+   "foretag": "Oatly",
+   "ar": "2022",
+   "kalla": "https://guldagget.se/bidrag/varannan-havre/",
+   "avtryck": "1b0f3a071717160f167c567c46c956d9767166615645551da9a82989079d06cf",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "norden/522-mcdonalds-filet-o-fish-mavar-i-solluckan.jpg",
+   "foretag": "McDonald's",
+   "ar": "2024",
+   "kalla": "https://guldagget.se/bidrag/filet-o-fish/",
+   "avtryck": "41cce2d8cef8dff8a7f9efe9fc00f1f868f8f678bb79eca8f2e9f488e498d372",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "norden/523-pressbyran-bulle-de-kanel-parfymparodi.jpg",
+   "foretag": "Pressbyrån/Reitan Convenience",
+   "ar": "2024",
+   "kalla": "https://guldagget.se/bidrag/bulle-de-kanel/",
+   "avtryck": "62f1cae1c3f8c3f8c7fdc5f5e2afe6cbe61b6b3a4d7a6de449c04ce160e1e8c0",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "norden/524-7eleven-korv-med-korv-25-kr.jpg",
+   "foretag": "7Eleven/Reitan Convenience",
+   "ar": "2024",
+   "kalla": "https://guldagget.se/bidrag/korv-med-korv/",
+   "avtryck": "00bf00ff037fd2f6d8ece4ec948ece86969cecbcf8b1dae12c79047b008700f7",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "norden/525-if-roda-korset-hjalper-mycket-hjalper-mest.jpg",
+   "foretag": "If och Röda Korset",
+   "ar": "2025",
+   "kalla": "https://guldagget.se/bidrag/hjalper-mest/",
+   "avtryck": "19e738e326b31b273b2b254b3b233b233b2331232323232364c020f0125b2383",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "norden/526-oatly-klimatkampanjen-klimat-pa-forpackning.jpg",
+   "foretag": "Oatly",
+   "ar": "2025",
+   "kalla": "https://guldagget.se/bidrag/klimatkampanjen-2/",
+   "avtryck": "050f048666ec233b00de012f0d3d0d37cd340d2c17251575017f017f017f0336",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "norden/527-mcdonalds-livet-ar-kort-forkortningar.jpg",
+   "foretag": "McDonald's",
+   "ar": "2012",
+   "kalla": "https://guldagget.se/bidrag/livet-ar-kort/",
+   "avtryck": "016a04db0967215b269b217b496d4e9d20db10a512b7055b096d04d604e90969",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "norden/528-felix-ketchup-vi-som-ater-ketchup-till-allt-hummer.jpg",
+   "foretag": "Felix Ketchup",
+   "ar": "2011",
+   "kalla": "https://guldagget.se/bidrag/vi-som-ater-ketchup-till-allt-utom-pannkakor/",
+   "avtryck": "800a83068e02cc06b802bc02be0298229a02a59287ee9ba2828a894aa232a232",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "norden/529-triss-efter-nyar-nyrik-livsstil.jpg",
+   "foretag": "Triss",
+   "ar": "2013",
+   "kalla": "https://guldagget.se/bidrag/miljonar-direkt-pa-skrapet-2/",
+   "avtryck": "40ff423f046f63916b1165b9749830d20dcd0d0b02370cb71f071f4f0e0f017f",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "norden/530-skoda-nya-fabia-kombi-silhuettbokstaver.jpg",
+   "foretag": "Skoda Sverige",
+   "ar": "2009",
+   "kalla": "https://guldagget.se/bidrag/fran-singel-till-familj-2/",
+   "avtryck": "667200b36e536a3261296b2964996b516911554d495969516da1692102c17e81",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "norden/531-riksgalden-till-alla-er-dolia-forlorare-lucia.jpg",
+   "foretag": "Riksgälden",
+   "ar": "2011",
+   "kalla": "https://guldagget.se/bidrag/till-alla-er-daliga-forlorare/",
+   "avtryck": "d2cad2cae8f2f6d8d2c698bacac4e2c6acb6acb4baa4f2ccb0c8d688aeccb8cc",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "pengar/600-allianz-hissen-ar-ett-kassaskap.jpg",
+   "foretag": "Allianz",
+   "ar": "2009",
+   "kalla": "https://www.adsoftheworld.com/campaigns/elevator-ce9addc6-ee58-4b6e-84e1-8ed0a159555a",
+   "avtryck": "ed18e41ea496a596a590b192979297d687d29392b39aa31a931ea71ab390f391",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "pengar/601-allianz-kuddar-pa-taket.jpg",
+   "foretag": "Allianz",
+   "ar": "2008",
+   "kalla": "https://www.adsoftheworld.com/campaigns/pillows",
+   "avtryck": "672cfe5cbbe035ae27b609ff1f7d64e63ccb159bcba721ec54d872fc1de542f1",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "pengar/602-aviva-asfalttext-smash.jpg",
+   "foretag": "Aviva",
+   "ar": "2011",
+   "kalla": "https://www.adsoftheworld.com/campaigns/smash",
+   "avtryck": "025901b100df0d7f4f6f0fff1eff80e78fed3f65e6780a9c2936c6ab202f000b",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "pengar/603-amex-urban-golf-greener-pa-taken.jpg",
+   "foretag": "American Express",
+   "ar": "2009",
+   "kalla": "https://www.adsoftheworld.com/campaigns/urban-golf",
+   "avtryck": "a36792b5db934dbb4f764e774f4c4ccf49c729e9b4a896de82de0bcc49bc8db6",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "pengar/604-lidl-money-on-vouchers.jpg",
+   "foretag": "Lidl",
+   "ar": "2015",
+   "kalla": "https://www.adsoftheworld.com/campaigns/money-on",
+   "avtryck": "986696b8f39ca464a73cb39e9738b99a94b4f18c8bdab234b1c6b624b24cc9da",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "pengar/605-barclays-golfs-tougher.jpg",
+   "foretag": "Barclays (Singapore Open)",
+   "ar": "2012",
+   "kalla": "https://www.adsoftheworld.com/campaigns/soccer-f0e43592-5f08-40e9-9f9e-da2d1eaec5ec",
+   "avtryck": "323f232f2387acbb0813881f993fa11db9278ce106d3462732041a430e236633",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "pengar/607-visa-sverige-schweiz-vaska.jpg",
+   "foretag": "Visa",
+   "ar": "2016",
+   "kalla": "https://www.adsoftheworld.com/campaigns/sweden-switzerland",
+   "avtryck": "4c004c004c004c004d00cd000e0016800e004d844d804d004c004c074c004c00",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "pengar/608-visa-jamaica-skottland-vaska.jpg",
+   "foretag": "Visa",
+   "ar": "2016",
+   "kalla": "https://www.adsoftheworld.com/campaigns/sweden-switzerland",
+   "avtryck": "7411ba225d452e8b9316431d207a017a017a207a431d871e2e8b5965b2a26411",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "pengar/609-visa-travel-light-penna.jpg",
+   "foretag": "Visa",
+   "ar": "2015",
+   "kalla": "https://www.adsoftheworld.com/campaigns/travel-light",
+   "avtryck": "003f03bf019f01ef03df01670fc73a8f781726e31867029f00ff007f007f007e",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "pengar/610-visa-spargris-turist-1.jpg",
+   "foretag": "Visa",
+   "ar": "2015",
+   "kalla": "https://www.adsoftheworld.com/campaigns/piggy-bank",
+   "avtryck": "007f007f04bf0c1f0c8f1a2f18473c4f36273e1778137a297a05f847648f240f",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "pengar/611-visa-spargris-turist-2.jpg",
+   "foretag": "Visa",
+   "ar": "2015",
+   "kalla": "https://www.adsoftheworld.com/campaigns/piggy-bank",
+   "avtryck": "007c00ff061f1f2f1f2f1e4f1e571c6f186b789b5a977907f695f007589f2427",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "pengar/612-monster-foosball-balettdansare.jpg",
+   "foretag": "Monster.com",
+   "ar": "2008",
+   "kalla": "https://www.adsoftheworld.com/campaigns/guns-e560f837-ce0b-450d-8364-83c2dbb1e1a1",
+   "avtryck": "1bc89e4cfa63ca206a1cdb2a94da84baacba2866a9b6cb24e926c9246964e50c",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "pengar/613-monster-speldosa-soldat.jpg",
+   "foretag": "Monster.com",
+   "ar": "2008",
+   "kalla": "https://www.adsoftheworld.com/campaigns/guns-e560f837-ce0b-450d-8364-83c2dbb1e1a1",
+   "avtryck": "83fe81fe83fe866e866ea66e863e873e873e877c84de84ce8ce68ece87c68f9c",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "pengar/614-monster-jobs-advice-fur.jpg",
+   "foretag": "Monster",
+   "ar": "2016",
+   "kalla": "https://www.adsoftheworld.com/campaigns/smell",
+   "avtryck": "01fd07076718e93ccf4ccf0cce8ccf0ccf8ccdcccecc4ec9c704e6dc20fb0867",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "pengar/615-zurich-vad-om-leverantoren-vinner-lotto.jpg",
+   "foretag": "Zurich",
+   "ar": "2016",
+   "kalla": "https://www.adsoftheworld.com/campaigns/lotto",
+   "avtryck": "f199f092f592c5b2e320a760122478a47366716662e653e2f3d2b1b299935893",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "pengar/617-expedia-sun-sea-sand-sex.jpg",
+   "foretag": "Expedia",
+   "ar": "2013",
+   "kalla": "https://www.adsoftheworld.com/campaigns/wsh-ewe-wre-ere",
+   "avtryck": "11c04c724c650a93969bcc9f343035363621db4739c60b25011802b10038001a",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "pengar/618-lidl-hitta-skillnaden.jpg",
+   "foretag": "Lidl",
+   "ar": "2015",
+   "kalla": "https://www.adsoftheworld.com/campaigns/spot-the-difference",
+   "avtryck": "9000f418ccecca64d520d8a0e980f98ccc6ccb64d522d9e0f980d2a4c45e001e",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "pengar/619-wise-unwise-tunnelbana.jpg",
+   "foretag": "Wise",
+   "ar": "2026",
+   "kalla": "https://www.adsoftheworld.com/campaigns/unwise-vs-wise-127b43dd-2e32-4fc5-b820-5134c90c2233",
+   "avtryck": "6d402f409d83e6046663245327530f57082f2b0b23cb011fc11cc31c9224030d",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "pengar/620-barclays-dorian-grey-banker.jpg",
+   "foretag": "Barclays",
+   "ar": "2011",
+   "kalla": "https://www.adsoftheworld.com/campaigns/dorian-grey",
+   "avtryck": "007c007f01570cd54e6e073945e300cf033e03df00ff013f007f003f00be04da",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "pengar/622-glassdoor-djurkontor-recensera-foretaget.jpg",
+   "foretag": "Glassdoor",
+   "ar": "2024",
+   "kalla": "https://www.adsoftheworld.com/campaigns/review-the-company-before-joining",
+   "avtryck": "000e00bc8032008b149304372cf40c926db26c996a19661461b534891d29e01a",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "pengar/623-seb-kontanter-i-sardinburk.jpg",
+   "foretag": "SEB",
+   "ar": "2014",
+   "kalla": "https://www.adsoftheworld.com/campaigns/cash-withdrawal",
+   "avtryck": "003f007f007f005f003f007f00ef03ef037701f3033303f3051b043e27790229",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "pengar/624-seb-kontanter-i-plastforpackning.jpg",
+   "foretag": "SEB",
+   "ar": "2014",
+   "kalla": "https://www.adsoftheworld.com/campaigns/cash-withdrawal",
+   "avtryck": "03ff01ff00ff013f027f0036006700ef12cf0337006e00de007ec0ba27692369",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "pengar/625-post-it-dont-forget-your-friends.jpg",
+   "foretag": "Post-it",
+   "ar": "2010",
+   "kalla": "https://www.adsoftheworld.com/campaigns/don-t-forget-your-friends-pink",
+   "avtryck": "c18dc03dc7f647f6eef637f627f6a7e43e1628f649f6487e49ff000e7402b9fc",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "pengar/626-post-it-trying-to-forget.jpg",
+   "foretag": "Post-it (3M)",
+   "ar": "2008",
+   "kalla": "https://www.adsoftheworld.com/campaigns/trying-to-forget",
+   "avtryck": "32987918f26bd0f3f072a87228e988e780cf88ce08dcc4b124972490a425b02b",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "pengar/627-bic-mandag-rormokare-lapp.jpg",
+   "foretag": "BIC",
+   "ar": "2008",
+   "kalla": "https://www.adsoftheworld.com/campaigns/plumber-6ced9491-176f-4534-b6a0-e063707ac9ca",
+   "avtryck": "3ffafefafd7dccffdcffd77fc67fdc7fd56fdd6fc36fcb6fc96fcd6fc969cfe1",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "pengar/628-mastercard-believe-in-experiences-gastronomi-tallrikar.jpg",
+   "foretag": "Mastercard",
+   "ar": "2020",
+   "kalla": "https://digitalsynopsis.com/advertising/mastercard-believe-in-experiences/",
+   "avtryck": "0fc34ecb333f093c1c3e94333c9db4ac8c0fcc2f4a2de85e233a63364cc44468",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "pengar/629-mastercard-believe-in-experiences-horlurar.jpg",
+   "foretag": "Mastercard",
+   "ar": "2020",
+   "kalla": "https://digitalsynopsis.com/advertising/mastercard-believe-in-experiences/",
+   "avtryck": "1c643c642ce45e64bc72bcb2bcb2bcb2bc32b422b4221a005c442cc9133e0c4e",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "resor/400-easyjet-spegelvand-banner-bordeaux.jpg",
+   "foretag": "Easyjet",
+   "avtryck": "23e0666441632671066906e9c2f9a54b934bc27906e926692661436b476c27e0",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "resor/401-lufthansa-parthenon-presentinslagen.jpg",
+   "foretag": "Lufthansa",
+   "avtryck": "6033306730376135620f4903c913c1a8c1838493a4d3a2c94a4a2b27359f391f",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "resor/402-lufthansa-triumfbagen-presentinslagen.jpg",
+   "foretag": "Lufthansa",
+   "avtryck": "013f01bf09bf183f1a271ba71ae718671ce31ce71ce33cf334f704e730e33893",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "resor/403-visit-wien-post-vienna-blues.jpg",
+   "foretag": "Visit",
+   "avtryck": "55552f96d19ad1ba618cf9a4c9a4d5ecd1ea9dda9dd27192618e01aea966ade6",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "resor/404-eurostar-time-flies-when-you-dont.jpg",
+   "foretag": "Eurostar",
+   "avtryck": "964484cda543114780b685469cc791b791eb9f5be129d803d1123124d113924d",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "resor/405-eurostar-get-a-speeding-ticket.jpg",
+   "foretag": "Eurostar",
+   "avtryck": "038f2b4e626b366f4ecd26d96e6e4aada769bc898e8fcea34a8be70373036a53",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "resor/406-visit-portugal-timmar-av-sol-mot-island.jpg",
+   "foretag": "Visit",
+   "avtryck": "04df04c7016f00ff00bf0167055e013f090f01ae00708067007f003e006d03ed",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "resor/407-visit-portugal-vagmatare-mot-osterrike.jpg",
+   "foretag": "Visit",
+   "avtryck": "c3c444f0196db0c196b29aa00d4e02b6b3b313b3080b80146df47b000280ca98",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "resor/408-sas-potato-potato.jpg",
+   "foretag": "Sas",
+   "avtryck": "a28ea922a86aa862b49a8d4e966e8d4e966ea992b04aa22ab052822e806eb682",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "resor/409-norwegian-flaggan-av-flaggor.jpg",
+   "foretag": "Norwegian",
+   "avtryck": "e58ae58ec586c584c586c540ecc2e94ae5caa4e2b5a8c5a4c5b2c5b2e592e582",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "resor/410-jetblue-palm-springs-yell-fore.jpg",
+   "foretag": "Jetblue",
+   "avtryck": "c0c0c070c0c0c4c0966ee94c8f3893d8b1cca2ecb2ecd68cc970c354dcccd8e8",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "resor/411-jetblue-palm-springs-tooting-the-horn.jpg",
+   "foretag": "Jetblue",
+   "avtryck": "c0e4d0f4cda4e59cf374c6bcc69cfa44d724a714a6448e1cac02cb22b304b44c",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "resor/412-meet-boston-no-boston-no-party.jpg",
+   "foretag": "Meet",
+   "avtryck": "23190d263d19b139f330f0657cc46082f896d988d948f1c2534d13cd5299e887",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "resor/414-expedia-russia-exotic.jpg",
+   "foretag": "Expedia",
+   "avtryck": "0000000000000800290432d037704d484d4c59a091549b5c52a80d4a0a000220",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "resor/415-expedia-spain-siesta.jpg",
+   "foretag": "Expedia",
+   "avtryck": "0000000001100ea06ae83db2b242b2527328e84968aa6cb96aa51d462a000220",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "resor/416-kayak-france-flikar.jpg",
+   "foretag": "Kayak",
+   "avtryck": "64c16c7f05fbe7db84f073a7632e64d494c8ee4aef36db2106c0896001600200",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "resor/417-kayak-bookboards-hej-katie.jpg",
+   "foretag": "Kayak",
+   "avtryck": "644c261c271c059e025a025a049a0418c158c1da53d292052d6d2d652d670cc7",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "resor/418-heathrow-the-best-trips-start-here-strand.jpg",
+   "foretag": "Heathrow",
+   "avtryck": "7033a804840484048e048704870c860c86049604960494cc968494c48404e000",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "resor/419-heathrow-the-best-trips-start-here-oken.jpg",
+   "foretag": "Heathrow",
+   "avtryck": "f844b9c8838b874a27ee01fec63bc92728e72c4326003104813c612ce00cc027",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "resor/420-amtrak-sorry-i-have-to-make-my-train.jpg",
+   "foretag": "Amtrak",
+   "avtryck": "037f103f000733ab31f952592498259a13553d4b3dcb1633c11cc1b2c050007d",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "resor/421-amtrak-magnificent-mile.jpg",
+   "foretag": "Amtrak",
+   "avtryck": "037f003f02072d8b4db92d8d4d4c4f6c4eb05fc41e511623c11cc936c054007d",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "resor/422-meet-boston-dying-for-winter-same.jpg",
+   "foretag": "Meet",
+   "avtryck": "f4f364f75cb2f4b2b455586446fce7b6e7fc95d6e4c38d471d7fdc321a52599a",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "resor/423-meet-boston-enough-sweat-more-sweaters.jpg",
+   "foretag": "Meet",
+   "avtryck": "000000000000490c480028f06d3e4d07cc47c98671a38e6c2b339119b198f09c",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "resor/424-meet-boston-space-savers-hurricane.jpg",
+   "foretag": "Meet",
+   "avtryck": "4a972a4b2c302db42db43db054753cc52693b543bc42f9c1b183b2daf9c264c6",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "resor/425-transavia-holidays-are-back-kamera.jpg",
+   "foretag": "Transavia",
+   "avtryck": "c1043c001c807c041c068c000c3f0cf125c12d116ccc4414cc342d1fe98543b1",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "resor/426-transavia-holidays-are-back-stadsguide.jpg",
+   "foretag": "Transavia",
+   "avtryck": "119002900e13361f761e7646060f811f259b050f0c131c601c96bc01381bf0d9",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "resor/427-ouigo-lastbil-no-we-are-not-there-yet.jpg",
+   "foretag": "Ouigo",
+   "avtryck": "10ef0656015e06821632d63236703263183e5834542448ce4f030d8952065a8b",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "resor/428-ouigo-lastbil-respect-distances.jpg",
+   "foretag": "Ouigo",
+   "avtryck": "00de1d2659265a30d874daf61b3498dc48d92137613c4d6c013adf0daf045f0a",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "rubrik/700-specsavers-sneda-affischer-2022.jpg",
+   "foretag": "Specsavers",
+   "ar": "2022",
+   "kalla": "https://www.creativebloq.com/news/specsavers-billboards",
+   "avtryck": "24d98793db135b0116452ce30cf34ceb2cf114f914e334e532a5fb09da18cca0",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "rubrik/701-specsavers-stege-pa-affisch-2022.jpg",
+   "foretag": "Specsavers",
+   "ar": "2022",
+   "kalla": "https://www.creativebloq.com/news/specsavers-billboards",
+   "avtryck": "6333623162306b00283032101290131012601de01ca019699b479b049355a334",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "rubrik/702-economist-sexism-and-the-city-2018.jpg",
+   "foretag": "The Economist",
+   "ar": "2018",
+   "kalla": "https://www.adsoftheworld.com/media/outdoor/the_economist_sexism_and_the_city",
+   "avtryck": "0000000000001092296cae2694b631439b4f924e623008080001400660114001",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "rubrik/703-economist-birth-penalty-2018.jpg",
+   "foretag": "The Economist",
+   "ar": "2018",
+   "kalla": "https://www.adsoftheworld.com/media/outdoor/the_economist_sexism_and_the_city",
+   "avtryck": "00000000000004406a242b5619571596915e9a5c24e001100001400660114001",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "rubrik/704-guinness-good-things-bank-2020.jpg",
+   "foretag": "Guinness",
+   "ar": "2020",
+   "kalla": "https://www.adsoftheworld.com/campaigns/good-things-come-to-those-who-wait",
+   "avtryck": "00000230080012b402b4088800f0010000800040040000600060020000000000",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "rubrik/705-guinness-good-things-skum-2020.jpg",
+   "foretag": "Guinness",
+   "ar": "2020",
+   "kalla": "https://www.adsoftheworld.com/campaigns/good-things-come-to-those-who-wait",
+   "avtryck": "000000b008001074007410f008e0036002c00040040000600060020000000000",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "rubrik/706-marmite-baby-scan-2023-a.jpg",
+   "foretag": "Marmite",
+   "ar": "2023",
+   "kalla": "https://www.adsoftheworld.com/campaigns/baby-scan",
+   "avtryck": "e7c0d9c0d870db1059c233c1b1d8b19cb19cb39833821e89679861986859e605",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "rubrik/707-marmite-baby-scan-2023-b.jpg",
+   "foretag": "Marmite",
+   "ar": "2023",
+   "kalla": "https://www.adsoftheworld.com/campaigns/baby-scan",
+   "avtryck": "cfc0c3f0d830db80d182f189f198f19c309cb198b38736891f9861f8f039e705",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "rubrik/709-kfc-fck-2018.jpg",
+   "foretag": "KFC",
+   "ar": "2018",
+   "kalla": "https://www.creativebloq.com/inspiration/print-ads-1233780",
+   "avtryck": "138711f6907f148d056f257b24d3273711631cc71f0f0c4f005f023f003f001f",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "rubrik/710-apple-ii-simplicity-1977.jpg",
+   "foretag": "Apple",
+   "ar": "1977",
+   "kalla": "https://www.creativebloq.com/inspiration/print-ads-1233780",
+   "avtryck": "23202b28272026982cd0233827183690369027102708230823082328232824c0",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "rubrik/711-apple-absolute-power-corrupts-1999.jpg",
+   "foretag": "Apple",
+   "ar": "1999",
+   "kalla": "https://digitalsynopsis.com/advertising/creative-copywriting-headlines-inspiring-ads/",
+   "avtryck": "22002ca038a43ea42d482dc81e641c8404805780078039407ca0612803006b00",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "rubrik/712-altoids-cranial-jolt.jpg",
+   "foretag": "Altoids",
+   "kalla": "https://digitalsynopsis.com/advertising/creative-copywriting-headlines-inspiring-ads/",
+   "avtryck": "a67f333f2b3b217f217b047f252f015f023f0d8f01b706df0d4f054f079bb13f",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "rubrik/713-debeers-return-on-investment.jpg",
+   "foretag": "De Beers",
+   "kalla": "https://digitalsynopsis.com/advertising/creative-copywriting-headlines-inspiring-ads/",
+   "avtryck": "001024582c482b0828e82c6829682968286829e829682d482c882cc825d80310",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "rubrik/714-guinness-guess-who.jpg",
+   "foretag": "Guinness",
+   "kalla": "https://digitalsynopsis.com/advertising/creative-copywriting-headlines-inspiring-ads/",
+   "avtryck": "80028002800280128962961a961a89a2f07000ff0fff07fe3e00fc008023a002",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "rubrik/715-mercedes-amg-525-horses.jpg",
+   "foretag": "Mercedes-Benz",
+   "kalla": "https://digitalsynopsis.com/advertising/creative-copywriting-headlines-inspiring-ads/",
+   "avtryck": "0004000488d2c9d29a90ca82416102e0019805e805f0058c25d889f08160b088",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "rubrik/716-wonderbra-918915-friends.jpg",
+   "foretag": "Wonderbra",
+   "kalla": "https://digitalsynopsis.com/advertising/creative-copywriting-headlines-inspiring-ads/",
+   "avtryck": "803e807e803e805e005e005f043fce19025f002f003f805e805e803e807e807e",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "rubrik/717-loreal-this-is-an-ad-for-men.jpg",
+   "foretag": "L'Oréal Paris",
+   "kalla": "https://digitalsynopsis.com/advertising/creative-copywriting-headlines-inspiring-ads/",
+   "avtryck": "025f239b489d0c9f036336274927492549250927092464b1769908c700df023f",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "rubrik/718-airasia-phuket-ill-go.jpg",
+   "foretag": "AirAsia",
+   "kalla": "https://digitalsynopsis.com/advertising/creative-copywriting-headlines-inspiring-ads/",
+   "avtryck": "002300850127800735a0135e8a4b83ecaee57bcc19f487864f85cf812d408d84",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "rubrik/719-burger-king-clown-vs-king.jpg",
+   "foretag": "Burger King",
+   "kalla": "https://digitalsynopsis.com/advertising/creative-copywriting-headlines-inspiring-ads/",
+   "avtryck": "188a9ce2360d1262517233d33370cd519636173ef3389278b8e4a6f4966096d1",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "rubrik/720-corona-honestly-boss.jpg",
+   "foretag": "Corona",
+   "kalla": "https://digitalsynopsis.com/advertising/creative-typography-ads/",
+   "avtryck": "0c7e107e041c08de33b2463c267836ba765ab21aa29aa8fe24fe02da16a38d85",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "rubrik/721-toyota-efficiency.jpg",
+   "foretag": "Toyota",
+   "kalla": "https://digitalsynopsis.com/advertising/creative-typography-ads/",
+   "avtryck": "007f007f007d206c64ecc569cb59f693c647e6cf44d7078f672714954495e64c",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "rubrik/722-bayer-iberogast-cat-migraine.jpg",
+   "foretag": "Bayer Iberogast",
+   "kalla": "https://digitalsynopsis.com/advertising/creative-typography-ads/",
+   "avtryck": "94a718e7077f053f19af93df8dbfccbf81bf09f501ed06ef69ff9dff91ffd1ff",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "rubrik/723-olay-correct-your-age.jpg",
+   "foretag": "Olay",
+   "kalla": "https://digitalsynopsis.com/advertising/creative-typography-ads/",
+   "avtryck": "00010001000102010001068116c10f411681000104040001002c000c006c006c",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "rubrik/724-smarties-feed-your-imagination.jpg",
+   "foretag": "Smarties",
+   "kalla": "https://digitalsynopsis.com/advertising/creative-typography-ads/",
+   "avtryck": "c0ce009c008d8067cc674f8f070c8b199b1e8b848b109b0e974646518009802e",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "sport/300-nike-airmax-3d-skylt-tokyo.jpg",
+   "foretag": "Nike Air Max",
+   "ar": "ca 2021–22 (35-årsjubileum)",
+   "kalla": "https://www.creativebloq.com/news/nike-ads",
+   "avtryck": "d291c249c10accd3ee70e8e4c9d8cbccc9eecc5ac9d2ee32e995facdda64da70",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "sport/301-asics-la-marathon-landmarks-i-en-sko.jpg",
+   "foretag": "Asics",
+   "ar": "2015",
+   "kalla": "https://justcreative.com/clever-advertising-ads/",
+   "avtryck": "7fff3fff1fff0c7f03f70fc71f1b3c632db36b2367cf27df0fff07ff0fff0fff",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "sport/304-powerhouse-gym-byggkranar-som-vajrar.jpg",
+   "foretag": "Powerhouse Gym",
+   "ar": "okänt (ca 2008)",
+   "kalla": "https://digitalsynopsis.com/advertising/creative-billboards-outdoor-ads/",
+   "avtryck": "91ffee6f3f3f5d071e451ce53d273d523d523c723cb23cb33cb33e286facec20",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "sport/305-adidas-forever-sport-vikning.jpg",
+   "foretag": "Adidas",
+   "kalla": "https://digitalsynopsis.com/design/best-art-directed-ads/",
+   "avtryck": "813c996eb0709974c11cc0fc837c833e865c833e862e817e837e8e72a37ec17e",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "sport/306-puma-forever-faster-playbook-instinct.jpg",
+   "foretag": "Puma",
+   "ar": "2014",
+   "kalla": "https://www.creativebloq.com/features/9-inspiring-examples-of-sports-imagery-in-branding",
+   "avtryck": "027f266f1e673626666f2661268b3643532317329d9b94df92df0c9e6f353295",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "sport/308-sure-some-cans-leave-white-marks.jpg",
+   "foretag": "Sure (deodorant)",
+   "ar": "2014 (VM)",
+   "kalla": "https://www.creativebloq.com/features/9-inspiring-examples-of-sports-imagery-in-branding",
+   "avtryck": "1e72ce726526641344214b4c5f992cb6b6a1b625a66a1677b254664d624fc31f",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "sport/309-this-girl-can-under-these-gloves.jpg",
+   "foretag": "This Girl Can (Sport England)",
+   "ar": "2015",
+   "kalla": "https://www.creativebloq.com/features/9-inspiring-examples-of-sports-imagery-in-branding",
+   "avtryck": "3d83dd03b813da025d1a5c11c999e919f3986309eecaf68efce8dce5db06cd22",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "sport/310-o2-wear-the-rose-make-them-giants.jpg",
+   "foretag": "O2 (England Rugby)",
+   "ar": "2015",
+   "kalla": "https://www.creativebloq.com/features/9-inspiring-examples-of-sports-imagery-in-branding",
+   "avtryck": "2a5b472c352d9b33f29466b8e758f2b4f31af0587579d2b4d49cb69ab69a249a",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "sport/311-adidas-cech-pariserhjul.jpg",
+   "foretag": "Adidas",
+   "ar": "2008 (EM)",
+   "kalla": "https://www.hongkiat.com/blog/brilliant-creative-billboard-advertisements/",
+   "avtryck": "021f0a8c19e736a136b2ab226e4ba69927022b3193391cfc88f908fa24a344f7",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "sport/312-nike-barge-ready-for-your-45.jpg",
+   "foretag": "Nike",
+   "kalla": "https://www.hongkiat.com/blog/brilliant-creative-billboard-advertisements/",
+   "avtryck": "022e812e082e024e021ba982b040bec8a8cfa64b93da4a114a5932d1b18d100e",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "sport/314-titleist-bandit-1968.jpg",
+   "foretag": "Titleist",
+   "ar": "1968",
+   "kalla": "https://www.golfscout.net/content/history-of-titleist-golf-ball-print-ads",
+   "avtryck": "609e30d6983ee767e346e26c364cf749903a9425e61d21597834759c17590b67",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "sport/315-titleist-how-come-we-win-all-the-money-1970.jpg",
+   "foretag": "Titleist",
+   "ar": "1970",
+   "kalla": "https://www.golfscout.net/content/history-of-titleist-golf-ball-print-ads",
+   "avtryck": "cee7ce19649939e97976579923790659251b265b06db039b30f708eb096b0467",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "sport/316-titleist-384-dt-biggest-hit-in-golf-1985.jpg",
+   "foretag": "Titleist",
+   "ar": "1985",
+   "kalla": "https://www.golfscout.net/content/history-of-titleist-golf-ball-print-ads",
+   "avtryck": "003f213f003f800f401ba077100f081e6b39eb30f174d150e4cc8660db68bd0c",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "sport/317-titleist-dt-surlyn-tough-to-cut-1977.jpg",
+   "foretag": "Titleist",
+   "ar": "1977",
+   "kalla": "https://www.golfscout.net/content/history-of-titleist-golf-ball-print-ads",
+   "avtryck": "19a7abc6eda0373049d4e138c1f8d23045990c8e1e16f6c8fcc8f618f330ff01",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "sport/318-hogan-is-your-handicap-hanging-in-the-balance.jpg",
+   "foretag": "Ben Hogan",
+   "kalla": "https://golf.com/gear/golf-equipment-ads-retro-gear",
+   "avtryck": "0b491b431a259a4c9d848d9899849d84add08c0c957ca47ce57ca6b095bd9339",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "sport/319-nike-bernard-lagat-busshallplats.jpg",
+   "foretag": "Nike",
+   "kalla": "https://creativecriminals.com/post/creative-sport-campaigns",
+   "avtryck": "18e264f085300f822679667d667b6e7364932593fc8bf08b6d9c89361f9c7320",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "sport/320-adidas-running-skyskrapa.jpg",
+   "foretag": "Adidas",
+   "kalla": "https://creativecriminals.com/post/creative-sport-campaigns",
+   "avtryck": "13dfb07e3335738373c3f3887388f628f6287264e660e664e664e671e6118611",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "sport/321-asics-refocus-2026-affisch-1.jpg",
+   "foretag": "Asics",
+   "ar": "2026",
+   "kalla": "https://www.creativereview.co.uk/asics-refocus-marathon-ooh-campaign/",
+   "avtryck": "f93af99af81ee41ae61ec79ac6dcc3d5d7d987d3079292d8b29c929c129c0319",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "sport/322-asics-refocus-2026-affisch-2.jpg",
+   "foretag": "Asics",
+   "ar": "2026",
+   "kalla": "https://www.creativereview.co.uk/asics-refocus-marathon-ooh-campaign/",
+   "avtryck": "2b130f100cc82cdcac8c2cecbd9cac98ac98ad0dadadecadbe8cad98acb8acb0",
+   "status": "sedd"
+  }
+ ]
+}

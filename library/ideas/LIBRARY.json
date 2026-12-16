@@ -455,6 +455,64 @@
       }
     },
     {
+      "id": "ide.bollen-pa-kanten",
+      "name": "Bollen på kanten",
+      "type": "idea",
+      "medium": "video",
+      "formats": [
+        "9:16"
+      ],
+      "engine": "none",
+      "description": "[asmr-makro] Makro rakt ovanifrån: bollen står och väger på hålkanten medan klockan tickar – friskvårdsbidraget hänger på kanten – sedan tystnad och klonket när den trillar i. Varför: Ett enda spänt ögonblick som tittaren vill se sluta; ljudet bär hela filmen. Passar: Årets sista dagar – bidraget som hänger på kanten.",
+      "tags": [
+        "idé",
+        "asmr-makro",
+        "spänning, lättnad",
+        "golfkuponger",
+        "higgsfield",
+        "html-playwright",
+        "blender"
+      ],
+      "path": "library/ideas/bollen-pa-kanten.md",
+      "use": "Läs library/ideas/bollen-pa-kanten.md. Riktning i skills/ny-video; storyboard via scripts/storyboard.py.",
+      "status": "unverified",
+      "verified_at": null,
+      "ide": {
+        "genre": "asmr-makro",
+        "premiss": "Makro rakt ovanifrån: bollen står och väger på hålkanten medan klockan tickar – friskvårdsbidraget hänger på kanten – sedan tystnad och klonket när den trillar i.",
+        "overraskning": "Ett enda spänt ögonblick som tittaren vill se sluta; ljudet bär hela filmen.",
+        "kansla": "spänning, lättnad",
+        "golf": "Årets sista dagar – bidraget som hänger på kanten.",
+        "stack": [
+          "higgsfield",
+          "html-playwright"
+        ],
+        "blender": "Bollens fall kan göras med 3D-golfbollen, men Jonas valde Higgsfield ur det riktiga fotot (2026-12-11).",
+        "material": [
+          "✓ makrofoto på hål med boll (Ljugarns GK 01)",
+          "✓ 07 Ljud: klocktick + golfboll i hålet",
+          "AI-klipp: Kling 3.0 Pro med startbild (bollen på kanten) → slutbild (riktiga fotot)"
+        ],
+        "tekniker": [],
+        "bolag": "golfkuponger",
+        "bevis": null,
+        "anvand": [
+          {
+            "film": "gk-arets-sista-dagar",
+            "datum": "2026-12-11"
+          }
+        ],
+        "omdome": [
+          {
+            "datum": "2026-12-11",
+            "av": "Jonas",
+            "betyg": "👍",
+            "kommentar": "Vald före Årets sista solnedgång (Higgsfield) och Golfare i Stockholm. Rörelsen i Higgsfield, texten läggs på efteråt."
+          }
+        ]
+      }
+    },
+    {
       "id": "ide.imessage-kollegan",
       "name": "Kollegan i iMessage",
       "type": "idea",

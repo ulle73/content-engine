@@ -71,6 +71,16 @@ def kontrollera(vmapp: Path) -> None:
         print(f"omdömen: hoppades över ({exc})")
 
 
+def uppdatera_fardigt() -> None:
+    """Genvägarna i REKLAMMATERIAL/08 Färdigt."""
+    sys.path.insert(0, str(ROT / "scripts"))
+    import fardigt
+    try:
+        fardigt.synka(tyst=True)
+    except OSError as exc:
+        print(f"08 Färdigt: kunde inte uppdateras ({exc})")
+
+
 def main(argv=None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -97,6 +107,7 @@ def main(argv=None) -> int:
             print(f"version: {meta['film']} {meta['namn']} sparad" if meta else "version: oförändrad film – ingen ny version")
             if meta and not a.utan_kontroll:
                 kontrollera(Path(meta["mapp"]))
+            uppdatera_fardigt()
         elif a.cmd == "granska":
             vs = va.versioner(a.film)
             v = va.version(a.film, a.version) if a.version else (vs[-1] if vs else None)
@@ -122,6 +133,7 @@ def main(argv=None) -> int:
             for m in nya:
                 print(f"version: {m['film']} {m['namn']} – {m['titel']}")
             print(f"{len(nya)} nya versioner")
+            uppdatera_fardigt()
         elif a.cmd == "importera":
             mapp = va.filmmapp(a.film)
             filer = sorted((mapp / "resultat").rglob("*.mp4"), key=lambda p: p.stat().st_mtime)

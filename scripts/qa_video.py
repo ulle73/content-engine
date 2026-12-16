@@ -71,7 +71,9 @@ def zoner(fmt: str) -> dict:
     if not m:
         raise SystemExit(f"Hittar inte säkra zoner för {fmt} i {SAFEZONES_JS}")
     top, bottom, left, right = map(float, m.groups())
-    return {"top": top, "bottom": bottom, "left": left, "right": right}
+    o = re.search(r"OVRE_BAND = \{[^;]*'" + re.escape(fmt) + r"':\s*\{\s*tillY:\s*([\d.]+),\s*sida:\s*([\d.]+)", txt)
+    ovre = {"tillY": float(o.group(1)), "sida": float(o.group(2))} if o else None   # ovanför knappraden: smalare sidzoner
+    return {"top": top, "bottom": bottom, "left": left, "right": right, "ovre": ovre}
 
 
 def _lum(rgb) -> float:
@@ -261,15 +263,20 @@ def text(film: Path, info: dict, fmt: str, steg: float, slut_sek: float, av: set
             continue
         stor = max(r["h"] for r in s["rutor"]) >= rubrik
         namn, tid = f"\"{s['text'][:40]}\"", f"{s['start']}–{s['slut'] + steg:.1f} s"
-        utanfor = [r for r in s["rutor"] if not (r["box"][0] >= sakra[0] - 6 and r["box"][1] >= sakra[1] - 6
-                                                and r["box"][2] <= sakra[2] + 6 and r["box"][3] <= sakra[3] + 6)]
+        def zon(r):   # ovanför knappraden (OVRE_BAND i safezones.js) får texten gå närmare sidorna
+            o = z.get("ovre")
+            if o and r["box"][3] <= o["tillY"] * H:
+                return (W * o["sida"], sakra[1], W * (1 - o["sida"]), sakra[3])
+            return sakra
+        utanfor = [r for r in s["rutor"] if not (r["box"][0] >= zon(r)[0] - 6 and r["box"][1] >= zon(r)[1] - 6
+                                                and r["box"][2] <= zon(r)[2] + 6 and r["box"][3] <= zon(r)[3] + 6)]
         if utanfor and "safe-zone" not in av:
             r = utanfor[0]
             # fel bara för rubriktext (stor och bred); liten eller smal text är oftast en del av bilden (appskärm, skylt)
             niva = "fel" if any(x["h"] >= rubrik and x["box"][2] - x["box"][0] >= 0.3 * W for x in utanfor) else "varning"
             ut.append((niva, f"Säker zon: {namn} ({tid})",
-                       f"x {r['box'][0]}–{r['box'][2]}, y {r['box'][1]}–{r['box'][3]}; tillåtet x {sakra[0]:.0f}–"
-                       f"{sakra[2]:.0f}, y {sakra[1]:.0f}–{sakra[3]:.0f}"
+                       f"x {r['box'][0]}–{r['box'][2]}, y {r['box'][1]}–{r['box'][3]}; tillåtet x {zon(r)[0]:.0f}–"
+                       f"{zon(r)[2]:.0f}, y {sakra[1]:.0f}–{sakra[3]:.0f}"
                        + ("" if niva == "fel" else " (liten text – del av bilden eller budskap?)")))
             if niva == "fel":
                 fel_rutor += utanfor
