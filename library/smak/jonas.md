@@ -68,23 +68,23 @@ underkänner något. Skriv dem inte i skills.
 Det här är faktiska val, inte en automatisk tolkning av varför de gjordes.
 
 ### prov-20
-- JA 1: Cineville · stil  · https://kesselskramer.com/project/cineville-cards-come-to-life
-- JA 2: Museumkaart · stil  · https://kesselskramer.com/project/museumkaart-tastbare-voordelen
-- NEJ 3: Museumkaart · stil  · https://kesselskramer.com/project/museumpass
-- NEJ 4: National Art Pass · stil  · https://www.thedrum.com/creative-works/mullenlowe-art-fund-uk-new-year-new-you
-- JA 7: BusinessBike · stil  · https://www.horizont.net/marketing/nachrichten/jung-von-matt-sports-dieser-charmante-radfahrer-bewirbt-dienstradleasing-fuer-business-bike-232761
-- JA 8: BusinessBike · stil  · https://www.horizont.net/marketing/nachrichten/jung-von-matt-sports-dieser-charmante-radfahrer-bewirbt-dienstradleasing-fuer-business-bike-232761
-- NEJ 9: GetYourGuide · stil  · https://www.adsoftheworld.com/campaigns/ooh-campaign
-- JA 11: Cineville · stil  · https://kesselskramer.com/project/theres-more-to-see-with-cineville
-- JA 12: Five Iron Golf · stil  · https://www.adsoftheworld.com/campaigns/it-s-all-good-form
-- JA 13: Vinterior · stil  · https://www.10days.london/vinterior
-- NEJ 14: Vinterior · stil  · https://www.10days.london/vinterior
-- JA 15: HURR · stil  · https://www.marketing-beat.co.uk/2023/05/11/fashion-rental-hurr-ooh/
-- NEJ 16: MOSH · stil  · https://generalben.com/index.php/portfolio/not-your-dads-hair-loss/
-- JA 17: Headspace · stil  · https://www.davidcharlesrodrigues.com/work-portfolio/headspace
-- NEJ 18: Buenos Aires lånecyklar · stil  · https://www.commarts.com/project/23925/never-stop-riding
-- JA 19: Genèves stad · stil  · https://fontsinuse.com/uses/42823/geneve-ville-de-sport-campaign
-- JA 20: Padel Social Club · stil  · https://www.creativeboom.com/news/thisaway-incorporates-shapes-of-the-sport-into-padel-social-clubs-identity-/
+- JA 1: Cineville · https://kesselskramer.com/project/cineville-cards-come-to-life
+- JA 2: Museumkaart · https://kesselskramer.com/project/museumkaart-tastbare-voordelen
+- NEJ 3: Museumkaart · https://kesselskramer.com/project/museumpass
+- NEJ 4: National Art Pass · https://www.thedrum.com/creative-works/mullenlowe-art-fund-uk-new-year-new-you
+- JA 7: BusinessBike · https://www.horizont.net/marketing/nachrichten/jung-von-matt-sports-dieser-charmante-radfahrer-bewirbt-dienstradleasing-fuer-business-bike-232761
+- JA 8: BusinessBike · https://www.horizont.net/marketing/nachrichten/jung-von-matt-sports-dieser-charmante-radfahrer-bewirbt-dienstradleasing-fuer-business-bike-232761
+- NEJ 9: GetYourGuide · https://www.adsoftheworld.com/campaigns/ooh-campaign
+- JA 11: Cineville · https://kesselskramer.com/project/theres-more-to-see-with-cineville
+- JA 12: Five Iron Golf · https://www.adsoftheworld.com/campaigns/it-s-all-good-form
+- JA 13: Vinterior · https://www.10days.london/vinterior
+- NEJ 14: Vinterior · https://www.10days.london/vinterior
+- JA 15: HURR · https://www.marketing-beat.co.uk/2023/05/11/fashion-rental-hurr-ooh/
+- NEJ 16: MOSH · https://generalben.com/index.php/portfolio/not-your-dads-hair-loss/
+- JA 17: Headspace · https://www.davidcharlesrodrigues.com/work-portfolio/headspace
+- NEJ 18: Buenos Aires lånecyklar · https://www.commarts.com/project/23925/never-stop-riding
+- JA 19: Genèves stad · https://fontsinuse.com/uses/42823/geneve-ville-de-sport-campaign
+- JA 20: Padel Social Club · https://www.creativeboom.com/news/thisaway-incorporates-shapes-of-the-sport-into-padel-social-clubs-identity-/
 
 ### 2026-12-16-femtio
 - JA 1: MyFitness · stil A · https://www.adsoftheworld.com/campaigns/don-t-let-the-sofa-stop-you
