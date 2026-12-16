@@ -36,6 +36,7 @@ saknas) och `python scripts/fardigt.py` (uppdaterar mappen).
 **Annonser att välja bland ("hitta 20 annonser", "100 till liknande"): `/annonsreferenser`** (`skills/annonsreferenser/SKILL.md`) –
 samma flöde i Claude och Codex: `scripts/annonser.py` gör briefen, sidan med Ja/Nej och registret (`library/annonser/omgangar/`).
 Kasserade sparas där och stoppas i nya sökningar. Klistrar Jonas in ett "Annonsval": spara det med `annonser.py val`.
+Bilderna hamnar då i `REKLAMMATERIAL/06 Inspiration/Annonser/` (`Ja` och `Kasserade`).
 
 **Många filmer på en gång ("gör 20 videor"): `/batch-video`** (`skills/batch-video/SKILL.md`) – planerar N olika filmer
 ur referenserna och idébanken, en storyboard per film, ett översiktsark där Jonas väljer. Inget renderas eller genereras

@@ -55,7 +55,7 @@ VEKTOR = {".svg", ".ai", ".eps", ".pdf"}
 VIDEO = {".mp4", ".mov", ".m4v", ".webm", ".mkv", ".avi"}
 LJUD = {".mp3", ".wav", ".m4a", ".aac", ".flac"}
 DOK = {".txt", ".md", ".csv", ".url", ".docx", ".rtf", ".html", ".htm", ".json"}
-HOPPA = {"raderade", "__pycache__", ".git", "_arkiv"}
+HOPPA = {"raderade", "kasserade", "__pycache__", ".git", "_arkiv"}
 PORTALER = ["benifex", "benify", "epassi", "edenred", "wellnet", "soderberg", "söderberg", "actiwell", "falck",
             "flexpay", "e-passi", "sodexo", "pluxee"]
 URL = re.compile(r"https?://[^\s<>\"')\]]+")

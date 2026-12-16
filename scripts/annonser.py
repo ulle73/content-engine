@@ -5,6 +5,7 @@ Samma flöde för Claude och Codex – instruktionen står i skills/annonsrefere
   library/annonser/omgangar/<omgång>.json   registret (i git): alla annonser som setts, med källa, bildavtryck och val
   library/annonser/mall.html, BRIEF.md      sidans mall och briefen till den som letar
   work/_annonser/<omgång>/                  bara på datorn: kandidater/, ark/, sida/ (index.html + bilder/)
+  REKLAMMATERIAL/06 Inspiration/Annonser/   bilderna Jonas valt: Ja/ och Kasserade/, fylls automatiskt vid varje val
 
 Andras annonsbilder checkas aldrig in (repot är publikt). Avtrycket i registret räcker för att känna igen dem.
 
@@ -14,7 +15,8 @@ Andras annonsbilder checkas aldrig in (repot är publikt). Avtrycket i registret
   python scripts/annonser.py gallra <omgång> a/03-x.jpg "varför"
   python scripts/annonser.py bygg <omgång> --av Codex [--rubrik "100 nya annonser att välja bland"]
   python scripts/annonser.py visa                          # sidan lokalt; Ja/Nej sparas direkt i registret
-  python scripts/annonser.py val <omgång> [--ja 1,4 --nej 2 --resten nej]   # annars läses det kopierade valet från stdin
+  python scripts/annonser.py val <omgång> [--ja 1,4-9 --nej 2 --resten nej]   # annars läses det kopierade valet från stdin
+  python scripts/annonser.py mappar                        # bygg om bildmapparna Ja och Kasserade
   python scripts/annonser.py byggd <omgång> 4 work/gk-x    # vår version är gjord
   python scripts/annonser.py status
 """
@@ -27,6 +29,7 @@ import html
 import json
 import os
 import re
+import shutil
 import sys
 import threading
 import unicodedata
@@ -37,6 +40,8 @@ ROOT = Path(__file__).resolve().parents[1]
 BANK = ROOT / "library" / "annonser"
 SMAK = ROOT / "library" / "smak" / "jonas.md"
 WORK = Path(os.environ.get("GK_WORK_DIR", ROOT / "work")) / "_annonser"
+MAT = Path(os.environ.get("GK_MATERIAL") or Path.home() / "REKLAMMATERIAL")
+MAPPAR = {"ja": "Ja", "nej": "Kasserade"}     # Kasserade hoppas över i scripts/material.py, så att den aldrig blir inspiration
 PORT = 8771
 SCHEMA = "annonser/v1"
 NAMN_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,60}$")
@@ -459,6 +464,62 @@ def synka_annonsval() -> None:
     tmp.replace(SMAK)
 
 
+def _bildfil(omg: str, a: dict) -> Path | None:
+    """Letarens original om det är samma bild, annars sidans mindre version."""
+    original = mapp(omg) / "kandidater" / a["nyckel"]
+    try:
+        if original.is_file() and (not a.get("avtryck") or _avstand(avtryck(original), a["avtryck"]) < LIKA_BITAR):
+            return original
+    except OSError:
+        pass
+    liten = mapp(omg) / "sida" / "bilder" / str(a.get("fil") or "")
+    return liten if liten.is_file() else None
+
+
+def synka_mappar() -> dict[str, int]:
+    """Lägg bilderna i Ja/ och Kasserade/ i materialmappen. Rör bara filer som skriptet självt har lagt dit."""
+    antal = {"ja": 0, "nej": 0, "saknas": 0}
+    if not MAT.is_dir() or (MAT == Path.home() / "REKLAMMATERIAL" and WORK != ROOT / "work" / "_annonser"):
+        return antal                                      # servern, eller ett test med tillfällig work/
+    bas = MAT / "06 Inspiration" / "Annonser"
+    listor = {s: [] for s in MAPPAR}
+    for namn in MAPPAR.values():
+        (bas / namn).mkdir(parents=True, exist_ok=True)
+    for reg in omgangar():
+        for a in visade(reg):
+            foretag = " ".join(re.sub(r'[<>:"/\\|?*\x00-\x1f]', " ", str(a["foretag"])).split())[:60].rstrip(". ")
+            namn, status = f"{reg['omgang']} {a['nr']:03} {foretag}.jpg", a.get("status")
+            finns = {s: bas / m / namn for s, m in MAPPAR.items() if (bas / m / namn).is_file()}
+            if status in MAPPAR and status not in finns:
+                if finns:
+                    finns.popitem()[1].replace(bas / MAPPAR[status] / namn)      # Jonas har ändrat sig
+                elif kalla := _bildfil(reg["omgang"], a):
+                    shutil.copyfile(kalla, bas / MAPPAR[status] / namn)
+                else:
+                    antal["saknas"] += 1
+            for s, fil in finns.items():
+                if s != status:
+                    fil.unlink(missing_ok=True)
+            if status in MAPPAR:
+                antal[status] += 1
+                listor[status].append(f"{namn}\n  Deras text: {a.get('text_pa_svenska') or a.get('text_i_annonsen')}\n"
+                                      f"  Vår version: {a.get('rubrik')} {a.get('underrad') or ''}\n"
+                                      f"  Vår bild: {a.get('bild')}\n  Källa: {a.get('kalla')}\n")
+    for s, m in MAPPAR.items():
+        (bas / m / "LISTA.txt").write_text("\n".join(listor[s]), encoding="utf-8-sig")
+    return antal
+
+
+def _nummer(text: str) -> list[int]:
+    """"1,4-6" → [1, 4, 5, 6]"""
+    ut = []
+    for del_ in filter(None, re.split(r"[,\s]+", text.strip())):
+        if not (m := re.fullmatch(r"(\d+)(?:-(\d+))?", del_)) or int(m[2] or m[1]) < int(m[1]):
+            raise Fel(f"Förstår inte numret {del_!r}. Skriv till exempel 1,4-6,9.")
+        ut += range(int(m[1]), int(m[2] or m[1]) + 1)
+    return ut
+
+
 def valj(omg: str, val: dict[int, str], resten: str | None = None) -> dict:
     with _las:
         reg = las(omg)
@@ -479,6 +540,10 @@ def valj(omg: str, val: dict[int, str], resten: str | None = None) -> dict:
                 a["valt"] = dt.date.today().isoformat()
         spara(reg)
         synka_annonsval()
+        try:
+            synka_mappar()
+        except OSError as e:                              # valet är redan sparat; en öppen bild får inte stoppa det
+            print(f"Valet är sparat, men bildmapparna uppdaterades inte: {e}. Kör: annonser.py mappar", file=sys.stderr)
     return reg
 
 
@@ -588,6 +653,7 @@ def _kommandon() -> argparse.ArgumentParser:
     lagg("val", omg={"flagga": False, "nargs": "?", "default": ""}, ja={"default": ""}, nej={"default": ""},
          resten={"choices": ("ja", "nej")})
     lagg("byggd", "omg", nr={"flagga": False, "type": int}, var={"flagga": False})
+    lagg("mappar")
     lagg("status")
     return p
 
@@ -622,8 +688,8 @@ def _kor(a) -> int:
         omg, v = a.omg, {}
         if a.ja or a.nej or a.resten:
             for status, text in (("ja", a.ja), ("nej", a.nej)):
-                for n in re.findall(r"\d+", text):
-                    _satt(v, int(n), status)
+                for n in _nummer(text):
+                    _satt(v, n, status)
         else:
             fran, v = tolka(sys.stdin.read())
             if omg and fran and fran != omg:
@@ -634,6 +700,9 @@ def _kor(a) -> int:
         n = rakna(valj(omg, v, a.resten))
         sida(omg)
         print(f"{omg}: {n['ja']} ja, {n['nej']} nej, {n['']} inte valda")
+    elif a.k == "mappar":
+        n = synka_mappar()
+        print(f"{MAT / '06 Inspiration' / 'Annonser'}: {n['ja']} ja, {n['nej']} kasserade, {n['saknas']} utan bild")
     elif a.k == "byggd":
         byggd(a.omg, a.nr, a.var)
         print(f"{a.omg} {a.nr}: byggd i {a.var}")

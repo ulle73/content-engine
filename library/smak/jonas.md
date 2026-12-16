@@ -101,4 +101,88 @@ Det här är faktiska val, inte en automatisk tolkning av varför de gjordes.
 - JA 12: SKY express · stil E · https://www.adsoftheworld.com/campaigns/make-it-up-to-her
 - JA 13: Trainline · stil E · https://www.creativeboom.com/news/trainlines-bums-on-board-campaign-encourages-brits-to-take-the-train/
 - JA 14: Trainline · stil E · https://www.creativeboom.com/news/trainline-launches-new-brand-platform-with-wk-amsterdam-as-rail-disruption-rises-across-the-uk/
+
+### 2026-12-16-hundra
+- JA 1: Tennis Australia · stil B · https://campaignbrief.com/tennis-australia-encourages-aussies-to-get-your-racquet-on-in-new-campaign-via-landor/
+- JA 2: Holey Moley Golf Club · stil B · https://campaignbrief.com/holey-moley-launches-fun-way-to-test-friendships-campaign-via-dentsu-creative/
+- JA 3: Indy · stil B · https://jai-un-pote-dans-la.com/indy-premiere-campagne-publicitaire/
+- JA 4: Galaxus · stil B · https://www.horizont.net/galerien/Das-sind-die-besten-Sujets-aus-der-Galaxus-Kampagne-4626
+- JA 5: Tennis Australia · stil B · https://campaignbrief.com/tennis-australia-encourages-aussies-to-get-your-racquet-on-in-new-campaign-via-landor/
+- JA 6: Perk (tidigare TravelPerk) · stil B · https://www.famouscampaigns.com/?p=44446
+- JA 7: Stadt Biel / Ville de Bienne · stil B · https://www.horizont.net/marketing/arbeiten-la-biennoise-487336
+- JA 8: Galaxus · stil B · https://www.horizont.net/galerien/Das-sind-die-besten-Sujets-aus-der-Galaxus-Kampagne-4626
+- JA 9: The Padel Club · stil B · https://www.adsoftheworld.com/campaigns/can-play-padel-too
+- NEJ 10: Cineville · stil A · https://kesselskramer.com/project/theres-more-to-see-with-cineville
+- JA 11: Cineville · stil A · https://kesselskramer.com/project/theres-more-to-see-with-cineville
+- JA 12: VBZ (Zürichs spårvagnar och bussar) · stil A · https://www.ruflanz.ch/clients/verkehrsbetriebe-zurich/
+- NEJ 13: Triodos Bank · stil A · https://kesselskramer.com/project/triodos
+- JA 14: Evi van Lanschot · stil A · https://kesselskramer.com/project/evi
+- NEJ 15: ScotRail · stil A · https://www.marketing-beat.co.uk/2025/01/14/scotrail-train-campaign/
+- JA 16: Australian Bananas · stil C · https://campaignbrief.com/australian-bananas-turns-a-banana-into-a-gym-pass-for-two-in-new-campaign-via-thinkerbell/
+- JA 17: Interaceituna (La Aceituna de Carta) · stil C · https://fontsinuse.com/uses/61071/la-aceituna-de-carta-campaign
+- JA 18: Alpine Resorts Victoria · stil C · https://campaignbrief.com/alpine-resorts-victoria-launches-new-statewide-campaign-let-winter-in-via-disegno/
+- JA 19: Cityscoot · stil C · https://jai-un-pote-dans-la.com/cityscoot-promeut-offres-flexibles-dans-campagne-coloree/
+- JA 20: New Zealand Police (rekrytering) · stil C · https://creapills.com/police-nouvelle-zelande-recrutement-bureau-20261215
+- JA 21: Interaceituna (La Aceituna de Carta) · stil C · https://fontsinuse.com/uses/61071/la-aceituna-de-carta-campaign
+- JA 22: Check · stil C · https://fontsinuse.com/uses/49160/check-scooter-rental
+- JA 23: Dash Water · stil C · https://www.thegrocer.co.uk/marketing/dash-launches-love-wonky-out-of-home-marketing-push-across-london/669288.article
+- JA 24: Karls Erdbeeren · stil C · https://fontsinuse.com/uses/54729/karls-erdbeeren-campaign
+- JA 25: Laka · stil C · https://www.creativeboom.com/inspiration/ragged-edges-clubbed-together-rebrand-of-laka-a-community-based-insurer-of-cyclists/
+- JA 26: PayFit · stil C · https://jai-un-pote-dans-la.com/payfit-steve-campagne-virer-print/
+- JA 27: KBC Bank Ireland · stil D · https://kesselskramer.com/project/the-bank-of-you
+- JA 28: Bever · stil D · https://kesselskramer.com/project/bever-outside-is-for-everyone
+- NEJ 29: Anytime Fitness · stil D · https://campaignbrief.com/anytime-fitness-welcomes-anybody-to-the-gym-in-new-find-your-fit-campaign-via-the-hallway/
+- JA 30: EatClub · stil E · https://campaignbrief.com/eatclub-launches-first-major-brand-campaign-dining-out-done-smart-via-its-friday/
+- JA 31: Treatwell · stil E · https://fontsinuse.com/uses/37509/treatwell-brand-identity
+- NEJ 32: VBZ (Zürichs spårvagnar och bussar) · stil E · https://www.ruflanz.ch/clients/verkehrsbetriebe-zurich/
+- JA 33: MVG (Münchens kollektivtrafik) · stil E · https://www.ruflanz.ch/clients/mvg-muenchner-verkehrsgesellschaft/
+- JA 34: citizenM · stil E · https://kesselskramer.com/project/citizenm-hotel
+- NEJ 35: Enterprise Dunedin · stil E · https://campaignbrief.com/enterprise-dunedin-encourages-city-weary-folk-to-move-south-in-new-campaign-via-strategy-creative/
+- JA 36: Stadt Biel / Ville de Bienne · stil E · https://www.horizont.net/marketing/arbeiten-la-biennoise-487336
+- JA 37: Stoov · stil E · https://fontsinuse.com/uses/43509/stoov-brand-identity
+- JA 38: Taxfix · stil E · https://www.horizont.net/marketing/nachrichten/taxfix-kampagne-von-jung-von-matt-so-schnell-und-einfach-geht-die-steuklaerung-per-app-196807
+- JA 39: Tecovas · stil E · https://fontsinuse.com/uses/58152/tecovas-holiday-campaign
+- JA 40: Granite Links · stil E · https://www.adsoftheworld.com/campaigns/golf-etiquette
+- JA 41: StreetEasy · stil A · https://streeteasy.com/blog/streeteasy-brand-campaign-warns-against-becoming-former-new-yorker/
+- JA 42: Denver Water · stil A · https://sukle.com/work/denver-water
+- NEJ 43: HUNT · stil A · https://guldagget.se/bidrag/stockholmarnas-jaktbutik/
+- JA 44: StorBergen · stil A · https://www.kreativtforum.no/arbeider/golf-og-pingvin-for-storbergen
+- NEJ 45: Nordisk Kontorforsikring · stil A · https://www.kreativtforum.no/arbeider/ypper-til-priskrig
+- NEJ 46: Flytoget · stil A · https://www.kreativtforum.no/arbeider/dachs-og-esel-2
+- NEJ 47: Barwon Coast Caravan Parks · stil A · https://campaignbrief.com/barwon-coast-caravan-parks-unveils-who-dares-winters-off-peak-campaign-via-goodproper/
+- JA 48: Bodø i vinden · stil A · https://www.kreativtforum.no/arbeider/la-ma-ta-da-med-til-byen-min
+- JA 49: Rumpl · stil A · https://www.diko.co/work/rumpl
+- JA 50: Artotel Group · stil A · https://fontsinuse.com/uses/59404/artotel-group-loyalty-program-campaign
+- NEJ 51: Hans Brinker Budget Hotel · https://kesselskramer.com/project/worse
+- JA 52: Re-turn · stil A · https://www.boysandgirls.ie/case-post/re-turn-it-right
+- JA 53: Balettakademien · stil C · https://guldagget.se/bidrag/tuggummit/
+- JA 54: Pavarotti Bar & Restaurant · stil C · https://www.kreativtforum.no/arbeider/musikk-suppe-2
+- JA 55: ManyPets · stil C · https://www.creativeboom.com/inspiration/insure-your-happiness/
+- JA 56: MOJU · stil C · https://marcommnews.com/moju-unveils-new-brand-platform-bring-on-the-boom/
+- NEJ 57: Craft Sportswear · stil C · https://guldagget.se/bidrag/the-right-shoe/
+- JA 58: Truvia (Silver Spoon) · stil C · https://www.marketing-beat.co.uk/2023/08/29/silver-spoon-truvia-witty-ooh/
+- NEJ 59: A&Til · stil C · https://creativecircle.dk/arbejder/a-og-til-har-du-brug-for-en-a-kasse/
+- NEJ 60: Negotia · stil C · https://www.kreativtforum.no/arbeider/du-trenger-ikke-fagforening
+- NEJ 61: Maja · stil C · https://www.kreativtforum.no/arbeider/utendors-med-utestemme
+- NEJ 62: Denver Water · stil C · https://sukle.com/work/denver-water
+- JA 63: Plum Guide · stil C · https://creativebloq.com/news/terrifying-holiday-ads
+- NEJ 64: Deutsche Bundesbahn · stil C · https://fontsinuse.com/uses/36506/deutsche-bundesbahn-ads-1974-1975
+- NEJ 65: Meela · stil C · https://guldagget.se/bidrag/find-the-one/
+- NEJ 66: Network Norway · stil D · https://www.kreativtforum.no/arbeider/100-prosent-dekning-pa-kontoret
+- NEJ 67: StreetEasy · stil D · https://gdusa.com/mother-and-streeteasy-capture-downsides-of-leaving-nyc/
+- NEJ 68: Whitefish Credit Union · stil D · https://oaaa.org/creative-library/new-to-missoula/
+- NEJ 69: BBC Philharmonic Orchestra · stil D · https://fontsinuse.com/uses/79294/bbc-philharmonic-orchestra-2025-26
+- JA 70: Treatwell · stil E · https://www.marketing-beat.co.uk/2025/03/12/treatwell-encourages-londoners-to-boost-their-confidence-with-self-care/
+- JA 71: Butternut Box · stil E · https://oneday.agency/out-of-home-cases/butternut-box-ooh-campaign
+- JA 72: Trøndelag Reiseliv · stil E · https://www.kreativtforum.no/arbeider/ny-profil-og-lanseringskampanje-for-trondelag-reiseliv
+- JA 73: Daniel Stowe Conservancy · stil E · https://oaaa.org/creative-library/daniel-stowe-conservancy-rebrand-campaign/
+- JA 74: Snowbird · stil E · https://buildbetterwebsites.substack.com/p/2-brands-that-turned-bad-situations
+- NEJ 75: Tourism Tasmania · stil E · https://campaignbrief.com/tourism-tasmania-builds-on-success-of-come-down-for-air-platform-in-new-work-via-bmf/
+- JA 76: ITCH · stil E · https://marcommnews.com/itch-debuts-first-advertising-campaign-from-now/
+- JA 77: Lucky Saint · stil E · https://www.marketing-beat.co.uk/2024/01/18/lucky-saint-dry-january/
+- NEJ 78: Air Transat · stil E · https://www.famouscampaigns.com/2026/12/the-45-best-billboards-of-2026/
+- JA 79: ITCH · stil E · https://marcommnews.com/itch-debuts-first-advertising-campaign-from-now/
+- JA 80: Pip & Nut · stil E · https://www.marketing-beat.co.uk/2025/01/06/pip-and-nut-who-wot-why/
+- NEJ 81: Tourism Tasmania · stil E · https://campaignbrief.com/tourism-tasmania-builds-on-success-of-come-down-for-air-platform-in-new-work-via-bmf/
+- JA 82: Nebraska Tourism Commission · stil E · https://thepointsguy.com/news/nebraska-tourism-campaign
 <!-- ANNONSVAL SLUT -->

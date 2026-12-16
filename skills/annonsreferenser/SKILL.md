@@ -70,10 +70,14 @@ När Jonas klistrar in texten (den börjar med `Annonsval <omgång>`): skicka de
 
 ```bash
 python scripts/annonser.py val <omgång> < val.txt
-python scripts/annonser.py val <omgång> --ja 1,4,9 --nej 2,3         # lägg till --resten nej bara om Jonas säger det
+python scripts/annonser.py val <omgång> --ja 1,4-9 --nej 2,3         # lägg till --resten nej bara om Jonas säger det
 ```
 
 - **Nej** = kasserad. Den ligger kvar i registret och under Kasserade på sidan, och skriptet stoppar den i alla kommande omgångar.
+- **Bilderna** läggs automatiskt i `REKLAMMATERIAL/06 Inspiration/Annonser/`: `Ja` och `Kasserade`, med omgång, nummer och
+  företag i filnamnet och en `LISTA.txt` med deras text, vår version och källan. Ändrar Jonas sig flyttas bilden. Saknas något:
+  `python scripts/annonser.py mappar`. Leta i `Ja` när en annons ska byggas. `Kasserade` är bara till för att Jonas ska hitta dem;
+  använd dem aldrig som inspiration.
 - **Inte vald** är inte nej. Den visas inte igen av sig själv, men fråga hellre än att gissa.
 - Skriv i `library/smak/jonas.md` vad ja och nej har gemensamt, om det säger något nytt.
 - Checka in registret, `jonas.md` och eventuell ändring i briefen på en branch med PR. Utan det känner den andra datorn inte till valen.
