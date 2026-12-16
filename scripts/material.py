@@ -11,6 +11,7 @@ Jonas lägger allt material i en mapp (standard C:\\Users\\<du>\\REKLAMMATERIAL,
   05 Bilder         produkter, presentkort, golfprylar, miljöer
   06 Inspiration    länkar.txt (en länk per rad, kommentar efter #) och videofiler
   07 Ljud           godkända ljud: Effekter / Musik / Musik – bara organiskt (topplåtar, aldrig annons)
+  08 Färdigt        genvägar till allt färdigt (scripts/fardigt.py); indexet tar bara med "Utan text och logga"
 
   python scripts/material.py index              # läser hela mappen → work/_material/material.json + MATERIAL.md
   python scripts/material.py sortera            # visar var varje fil i inkorgen hamnar (flyttar inget)
@@ -46,6 +47,7 @@ MAPPAR = {  # mappnamn → kategori
     "01 Loggor": "logga", "02 Golfbanor": "bana", "03 Personer": "person",
     "04 Klipp": "klipp", "05 Bilder": "bild", "06 Inspiration": "inspiration", "07 Ljud": "ljud",
 }
+FARDIGT, RENA = "08 Färdigt", "Utan text och logga"   # egna färdiga bilder; bara de rena är material
 LJUDMAPP = "07 Ljud"
 TOPPLAT = "Musik – bara organiskt (aldrig annons)"
 BILD = {".jpg", ".jpeg", ".png", ".webp", ".avif", ".heic", ".tif", ".tiff", ".bmp", ".gif"}
@@ -66,6 +68,8 @@ def kategori_for(p: Path) -> tuple[str, str]:
         return "okand", ""
     if delar[0] == INKORG:
         return "osorterat", ""
+    if delar[0] == FARDIGT:
+        return "eget", delar[2] if len(delar) > 3 else ""
     kat = MAPPAR.get(delar[0], "okand")
     under = delar[1] if len(delar) > 2 else ""
     return kat, under
@@ -113,6 +117,9 @@ def gang_filer():
     """Alla filer i materialmappen, genvägar (arkiv) följs, raderade hoppas över."""
     for dirpath, dirnames, filenames in os.walk(MAT, followlinks=True):
         dirnames[:] = sorted(d for d in dirnames if d.lower() not in HOPPA and not d.startswith("."))
+        if Path(dirpath) == MAT / FARDIGT:
+            dirnames[:] = [d for d in dirnames if d == RENA]
+            continue
         for f in sorted(filenames):
             if f.startswith(("~$", ".")) or f.lower() in ("desktop.ini", "thumbs.db"):
                 continue
@@ -123,6 +130,9 @@ def index(tyst: bool = False) -> dict:
     if not MAT.exists():
         sys.exit(f"Materialmappen finns inte: {MAT} (sätt GK_MATERIAL)")
     UT.mkdir(parents=True, exist_ok=True)
+    if MAT == Path(os.environ.get("GK_MATERIAL") or Path.home() / "REKLAMMATERIAL"):
+        import fardigt
+        fardigt.synka(tyst=True)
     gammal = {}
     if (UT / "material.json").exists():
         gammal = {f["sokvag"]: f for f in json.loads((UT / "material.json").read_text(encoding="utf-8"))["filer"]}
@@ -183,8 +193,8 @@ def sammanfattning(data: dict, kort: bool = False) -> str:
            "Genvägar som slutar på \"(arkiv)\" pekar på befintliga arkiv. Loggor, appskärmar och kvitton ritas aldrig av AI –",
            "de riktiga filerna härifrån läggs ovanpå.", ""]
     namn = {"logga": "Loggor", "bana": "Golfbanor", "person": "Personer", "klipp": "Klipp", "bild": "Bilder",
-            "inspiration": "Inspiration", "ljud": "Ljud", "osorterat": "Osorterat i inkorgen", "okand": "Utanför mapparna"}
-    for kat in ["osorterat", "logga", "bana", "person", "klipp", "bild", "ljud", "inspiration", "okand"]:
+            "inspiration": "Inspiration", "ljud": "Ljud", "eget": "Egna bilder utan text och logga – återanvänd i nya annonser", "osorterat": "Osorterat i inkorgen", "okand": "Utanför mapparna"}
+    for kat in ["osorterat", "logga", "bana", "person", "klipp", "bild", "eget", "ljud", "inspiration", "okand"]:
         lista = per.get(kat, [])
         if not lista:
             continue
@@ -225,6 +235,15 @@ def sammanfattning(data: dict, kort: bool = False) -> str:
                 rad.append(f"- {g}: {len(v)} klipp")
                 if not kort:
                     rad += [f"  - `{f['sokvag']}` {f.get('langd_s', '?')} s, {f.get('orientering', '')}" for f in v]
+        elif kat == "eget":
+            import fardigt
+            grupper = {}
+            for f in (x for x in lista if x["typ"] == "bild"):
+                d = Path(f["sokvag"])
+                grupper.setdefault((d.parts[2], fardigt.bildnamn(Path(*d.parts[3:]).as_posix())), []).append(f)
+            for (mapp, bild), v in sorted(grupper.items(), reverse=True):
+                motiv = fardigt.las_motiv(MAT / FARDIGT / RENA / mapp).get(bild, "motiv ej beskrivet")
+                rad.append(f"- **{motiv}**: " + ", ".join(f"`{x['sokvag']}`" for x in v))
         else:
             rad += [f"- `{f['sokvag']}`" for f in (lista if not kort else lista[:15])]
             if kort and len(lista) > 15:

@@ -42,10 +42,20 @@ Postens `use` säger hur den körs: en skill (`/live-carousel`, `/animate`, `/mo
 `/hyperframes` …), ett komponentblock att kopiera eller en prompt. Arbetsfiler i `work/` (inte i git). Ljud:
 `skills/ljud`.
 
+**Alltid två versioner:** annonsen i `work/<projekt>/resultat/` och samma bild utan text och loggor i
+`resultat/utan-text/`. Stillbilder och karuseller ur HTML: `python scripts/rendera_bild.py <sida.html> <ut.jpg>` (eller
+`rendera()` därifrån i ett byggskript) gör båda. Lägg därför text och logga som egna lager, aldrig inbrända i fotot eller
+i AI-bilden. Skriv motivet på en rad i
+`resultat/utan-text/MOTIV.txt`. Färdigt syns för Jonas i `REKLAMMATERIAL/08 Färdigt`,
+allt samlat i en enda mapp, `00 Allt färdigt` (bilder och videor) – hänvisa dit. Godkänd fil utanför `resultat/`:
+`python scripts/fardigt.py lagg <fil>`.
+**Återanvänd först:** egna rena bilder står med motiv i `work/_material/MATERIAL.md` ("Egna bilder utan text och logga").
+
 ## 5. Granska innan Jonas ser det
 
 Film: spara som version – QA på mp4:an och AI-granskningen körs då automatiskt (`skills/video-regler` avsnitt 3).
 Bild och karusell: titta på varje bild i full storlek och i mobilstorlek, och rätta det sämsta innan du visar.
+Kör `python scripts/fardigt.py kontroll` – inget färdigt får sakna sin version utan text – och titta även på den.
 
 ## 6. Låt biblioteket växa
 

@@ -39,7 +39,7 @@ En film består av:
 5. **Titta på `out/qa-kontakt.png`** (röda linjer = säkra zoner x 151–929, y 270–1250) på riktigt – rapportera vad
    du såg, inte "ser bra ut".
 6. **Leverera:** filmens fil i `resultat/` (`resultat/…-9x16.mp4` – dit kopieras filmen automatiskt när QA har gått
-   igenom; `out/` är arbetsmaterial), vad som ändrats, QA-resultatet, och säg att ljud inte är avlyssnat.
+   igenom; `out/` är arbetsmaterial), att den syns i `REKLAMMATERIAL/08 Färdigt` (sker automatiskt), vad som ändrats, QA-resultatet, och säg att ljud inte är avlyssnat.
    Uppdatera status i `work/FILMER.md` om något valts/godkänts.
 7. **Versioner (gäller alla filmer):** varje film som visas för Jonas blir en låst version i `work/<film>/versioner/vNN/`
    (film, poster, kontaktark, byggunderlaget i `kalla/`, meta.json; kommentarer och status i granskning.json).

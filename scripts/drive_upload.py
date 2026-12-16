@@ -173,6 +173,17 @@ def put_file(upload_url: str, path: Path, size: int, mime: str) -> dict:
         return put_stream(upload_url, fh, size, mime)
 
 
+def visa_i_fardigt(path: Path) -> None:
+    """Det som lämnas i Drive är godkänt: ligger filen i work/<projekt>/ ska den också synas i REKLAMMATERIAL/08 Färdigt."""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import fardigt
+        if fardigt.lagg([path]):
+            fardigt.synka(tyst=True)
+    except Exception as exc:  # noqa: BLE001 – uppladdningen är redan klar
+        print(f"08 Färdigt: kunde inte uppdateras ({exc})", file=sys.stderr)
+
+
 def main(argv: list[str]) -> int:
     if len(argv) < 3:
         print(__doc__)
@@ -194,6 +205,7 @@ def main(argv: list[str]) -> int:
             upload_url = request_session(url, secret, folder, path, size, mime)
             meta = put_file(upload_url, path, size, mime)
             print(f"{path.name}\thttps://drive.google.com/file/d/{meta.get('id', '')}/view")
+            visa_i_fardigt(path)
     except DriveFel as exc:
         sys.exit(str(exc))
     return 0
