@@ -105,6 +105,8 @@ class AnnonserTests(SimpleTestCase):
         self.kandidat("test-1", "a/02-y.jpg", 2, rubrik="Friskvårdsbidrag kvar?", varfor="Tydlig.")
         _, fel, _ = self.a.granska("test-1")
         self.assertIn("trasiga bokstäver i rubrik", fel["a/01-x.jpg"][0])
+        self.assertTrue(self.a.TRASIGT.search("Tv? golfare står p? banan"))
+        self.assertFalse(self.a.TRASIGT.search("Vil du ta tida tilbake sammen med oss? www.bodo.no"))
         self.assertEqual(fel["a/02-y.jpg"], ["samma varfor som a/01-x.jpg: skriv varför just den här är bra"])
 
     def test_nummer_och_val_overlever_nytt_bygge(self):

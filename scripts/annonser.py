@@ -55,7 +55,7 @@ LIKA_TEXT = 0.86
 FORBJUDET = re.compile(r"halva priset|helt godkän|godkän[dt] för friskvård|skattefri|hundratals (golf)?(ban|klubb)"
                        r"|hela (nästa )?säsongen|alla har rätt", re.I)
 # å, ä, ö som blivit ? när filen skrevs genom en konsol med fel teckenkodning
-TRASIGT = re.compile(r"\w\?(?=\w|[.,]|\s[a-zåäö])|(?:^|\s)\?\w|\ufffd|Ã[¥¤¶]")
+TRASIGT = re.compile(r"\w\?(?=\w|[.,])|(?<!\w)\w{1,2}\?(?=\s[a-zåäö])|(?:^|\s)\?\w|\ufffd|Ã[¥¤¶]")
 _las = threading.RLock()
 
 
