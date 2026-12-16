@@ -35,6 +35,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BANK = ROOT / "library" / "annonser"
+SMAK = ROOT / "library" / "smak" / "jonas.md"
 WORK = Path(os.environ.get("GK_WORK_DIR", ROOT / "work")) / "_annonser"
 PORT = 8771
 SCHEMA = "annonser/v1"
@@ -413,6 +414,42 @@ def _satt(val: dict[int, str], nr: int, status: str) -> None:
         raise Fel(f"Nummer {nr} står både som ja och nej.")
 
 
+def synka_annonsval() -> None:
+    """Uppdatera en avgränsad del av smakprofilen utifrån aktuella, faktiska val."""
+    start = "<!-- ANNONSVAL START -->"
+    slut = "<!-- ANNONSVAL SLUT -->"
+    text = SMAK.read_text(encoding="utf-8") if SMAK.exists() else "# Jonas smak\n"
+    if (start in text) != (slut in text) or text.count(start) > 1 or text.count(slut) > 1:
+        raise Fel("Smakprofilens markörer är felaktiga; rätta dem innan synkning.")
+    rader = [start, "## Annonsval – automatiskt från registret", "",
+             "Det här är faktiska val, inte en automatisk tolkning av varför de gjordes."]
+    for reg in omgangar():
+        valda = [a for a in visade(reg) if a.get("status") in ("ja", "nej")]
+        if not valda:
+            continue
+        rader += ["", f"### {reg['omgang']}"]
+        for a in valda:
+            namn = " ".join(str(a.get("foretag") or "Okänt företag").split())
+            typ = str(a.get("typ") or "").strip()
+            typtext = f" · stil {typ}" if len(typ) == 1 and typ in TYPER else ""
+            kalla = str(a.get("kalla") or "")
+            lank = f" · {kalla}" if kalla.startswith(("https://", "http://")) else ""
+            rader.append(f"- {a['status'].upper()} {a['nr']}: {namn}{typtext}{lank}")
+    rader.append(slut)
+    block = "\n".join(rader)
+    if start in text:
+        i, j = text.index(start), text.index(slut) + len(slut)
+        if j < i:
+            raise Fel("Smakprofilens markörer ligger i fel ordning.")
+        text = text[:i] + block + text[j:]
+    else:
+        text = text.rstrip() + "\n\n" + block + "\n"
+    SMAK.parent.mkdir(parents=True, exist_ok=True)
+    tmp = SMAK.with_suffix(".tmp")
+    tmp.write_text(text, encoding="utf-8", newline="\n")
+    tmp.replace(SMAK)
+
+
 def valj(omg: str, val: dict[int, str], resten: str | None = None) -> dict:
     with _las:
         reg = las(omg)
@@ -432,6 +469,7 @@ def valj(omg: str, val: dict[int, str], resten: str | None = None) -> dict:
             if status:
                 a["valt"] = dt.date.today().isoformat()
         spara(reg)
+        synka_annonsval()
     return reg
 
 

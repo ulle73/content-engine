@@ -61,3 +61,44 @@ underkänner något. Skriv dem inte i skills.
 - **Ändra inte bilden för att få plats med loggor** (2026-12-15, Sverigepeggen `work/gk-sverigepeg`): gräset mörkades under peggen så att portalloggorna skulle synas – "varför har du gjort den undre delen så mörk … ha det som det var". Att krympa och flytta upp motivet för att ge plats underkändes också ("du har flyttat om?!"): loggorna flyttades i stället upp ovanför bollen, på orörd originalbild. Behåll bildens ljus, färg och beskärning; lös läsbarheten med loggorna (t.ex. vita), och fråga före varje ändring av själva bilden.
 - **Banan i bakgrunden ska synas direkt** (2026-12-16, GOLF-annonsen `work/gk-fem-annonser`): flygbilden över Ullna med vatten och skog var "lite spretig", han ville "tydligare se att det är en golfbana". Bakom stor text: en närmare vy med en stor bunker och en green, lugn himmel (ullna-15 i stället för ullna-25).
 - **Kostymannonserna är favoriter** (2026-12-16, `work/gk-sex-annonser`, "älskar dessa"): mannen med mustasch i helfärgad kostym mot samma färg, en kontorssak som krockar med golf, kort rubrik i versaler (Barlow Condensed) med en ordvits och en vit sned etikett. Utgå från den stilen när han vill ha fler stillbildsannonser.
+
+<!-- ANNONSVAL START -->
+## Annonsval – automatiskt från registret
+
+Det här är faktiska val, inte en automatisk tolkning av varför de gjordes.
+
+### prov-20
+- JA 1: Cineville · stil  · https://kesselskramer.com/project/cineville-cards-come-to-life
+- JA 2: Museumkaart · stil  · https://kesselskramer.com/project/museumkaart-tastbare-voordelen
+- NEJ 3: Museumkaart · stil  · https://kesselskramer.com/project/museumpass
+- NEJ 4: National Art Pass · stil  · https://www.thedrum.com/creative-works/mullenlowe-art-fund-uk-new-year-new-you
+- JA 7: BusinessBike · stil  · https://www.horizont.net/marketing/nachrichten/jung-von-matt-sports-dieser-charmante-radfahrer-bewirbt-dienstradleasing-fuer-business-bike-232761
+- JA 8: BusinessBike · stil  · https://www.horizont.net/marketing/nachrichten/jung-von-matt-sports-dieser-charmante-radfahrer-bewirbt-dienstradleasing-fuer-business-bike-232761
+- NEJ 9: GetYourGuide · stil  · https://www.adsoftheworld.com/campaigns/ooh-campaign
+- JA 11: Cineville · stil  · https://kesselskramer.com/project/theres-more-to-see-with-cineville
+- JA 12: Five Iron Golf · stil  · https://www.adsoftheworld.com/campaigns/it-s-all-good-form
+- JA 13: Vinterior · stil  · https://www.10days.london/vinterior
+- NEJ 14: Vinterior · stil  · https://www.10days.london/vinterior
+- JA 15: HURR · stil  · https://www.marketing-beat.co.uk/2023/05/11/fashion-rental-hurr-ooh/
+- NEJ 16: MOSH · stil  · https://generalben.com/index.php/portfolio/not-your-dads-hair-loss/
+- JA 17: Headspace · stil  · https://www.davidcharlesrodrigues.com/work-portfolio/headspace
+- NEJ 18: Buenos Aires lånecyklar · stil  · https://www.commarts.com/project/23925/never-stop-riding
+- JA 19: Genèves stad · stil  · https://fontsinuse.com/uses/42823/geneve-ville-de-sport-campaign
+- JA 20: Padel Social Club · stil  · https://www.creativeboom.com/news/thisaway-incorporates-shapes-of-the-sport-into-padel-social-clubs-identity-/
+
+### 2026-12-16-femtio
+- JA 1: MyFitness · stil A · https://www.adsoftheworld.com/campaigns/don-t-let-the-sofa-stop-you
+- JA 2: Longborough Festival Opera · stil C · https://www.creativeboom.com/news/from-chicken-shed-to-opera-house-longbororugh-festival-opera-launches-eccentrically-english-campaign-/
+- JA 3: National Art Pass · stil A · https://www.lizworkman.co.uk/projects/national-art-pass
+- JA 4: Queer Britain · stil C · https://www.creativeboom.com/news/we-are-queer-britain/
+- NEJ 5: Good Company Golf Club · stil E · https://www.saucy-creative.com/work/good-company
+- JA 6: Bumble · stil E · https://www.creativeboom.com/news/female-first-dating-app-bumble-unveils-bold-new-look-and-useful-new-feature/
+- JA 7: The Gym Group · stil E · https://paulfarthing.com/gym-group.html
+- JA 8: The Gym Group · stil E · https://paulfarthing.com/gym-group.html
+- JA 9: Gymbox · stil E · https://www.zipdesign.co.uk/project/gymbox-3/
+- NEJ 10: Gymbox · stil E · https://www.zipdesign.co.uk/project/gymbox-3/
+- NEJ 11: Anytime Fitness · stil E · https://www.media4growth.com/showcase/campaigns/anytime-fitness-brutally-honest-ooh-campaign-80682
+- JA 12: SKY express · stil E · https://www.adsoftheworld.com/campaigns/make-it-up-to-her
+- JA 13: Trainline · stil E · https://www.creativeboom.com/news/trainlines-bums-on-board-campaign-encourages-brits-to-take-the-train/
+- JA 14: Trainline · stil E · https://www.creativeboom.com/news/trainline-launches-new-brand-platform-with-wk-amsterdam-as-rail-disruption-rises-across-the-uk/
+<!-- ANNONSVAL SLUT -->
