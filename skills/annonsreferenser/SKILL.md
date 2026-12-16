@@ -47,7 +47,8 @@ python scripts/annonser.py gallra <omgång> a/03-foretag.jpg "varför"
 ```
 
 Titta på **varje** ark. Gallra det som inte är tydligt utan loggan, är fult, liknar något i NEJ-listan eller saknar en självklar
-golfversion. Läs varje rubrik högt: den ska låta som en svensk copywriter. Rätta rubriker, `underrad` och `bild` direkt i
+golfversion. Stoppas ett nytt motiv bara för att kampanjens text är densamma: sätt `"annat_motiv": true` på den i
+`KALLOR.json` (hjälper inte om den förra är kasserad). Läs varje rubrik högt: den ska låta som en svensk copywriter. Rätta rubriker, `underrad` och `bild` direkt i
 `kandidater/<bokstav>/KALLOR.json`. Nå inte antalet med svaga; säg hellre hur många som höll.
 
 ## 4. Bygg och visa

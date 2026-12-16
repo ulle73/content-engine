@@ -42,7 +42,9 @@ Riktiga, publicerade stillbildsannonser: utomhus, tunnelbana, print, social. Hel
 ## Filer
 Bara i `{{MAPP}}/kandidater/<din bokstav>/`:
 - Bilder: `NN-foretag-kort-namn.jpg` (gemener, a/a/o för å/ä/ö, jpg q92, längsta sidan högst 2000 px).
-- `KALLOR.json` (UTF-8): en lista med objekt. Obligatoriskt: `fil`, `foretag`, `vad_de_gor`, `text_i_annonsen`, `rubrik`, `bild`, `kalla`.
+- `KALLOR.json` (UTF-8): en lista med objekt. Obligatoriskt: `fil`, `foretag`, `vad_de_gor`, `text_i_annonsen`, `varfor`, `rubrik`, `bild`, `kalla`.
+  Skriv filen med ett filverktyg eller Python (`encoding="utf-8"`), inte genom PowerShell: då blir å, ä och ö frågetecken.
+  Varje `varfor` gäller just den annonsen, ingen utfyllnad som "se källan".
 
 ```json
 {"fil": "01-cineville-kortet.jpg", "foretag": "Cineville", "vad_de_gor": "Biokort som gäller på många biografer",

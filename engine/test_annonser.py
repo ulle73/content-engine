@@ -46,7 +46,8 @@ class AnnonserTests(SimpleTestCase):
         kallor = mapp / "KALLOR.json"
         rader = json.loads(kallor.read_text("utf8")) if kallor.exists() else []
         rader.append({"fil": fil, "foretag": f"Bolag {fro}", "vad_de_gor": "Säljer något", "text_i_annonsen": f"Text {fro}",
-                      "rubrik": f"Rubrik {fro}", "bild": "En golfare", "kalla": f"https://example.com/{fro}", "typ": "A", **falt})
+                      "rubrik": f"Rubrik {fro}", "bild": "En golfare", "kalla": f"https://example.com/{fro}", "typ": "A",
+                      "varfor": f"Skäl {fro}", **falt})
         kallor.write_text(json.dumps(rader, ensure_ascii=False), "utf8")
 
     def omgang(self, omg="test-1", antal=3):
@@ -79,6 +80,16 @@ class AnnonserTests(SimpleTestCase):
         self.assertIn("samma text", fel["a/01-foto.jpg"][0])
         self.assertIn("samma företag", obs["a/02-ny.jpg"])
 
+    def test_annat_motiv_slapps_fram_men_inte_ur_kasserad_kampanj(self):
+        self.omgang()
+        self.a.valj("test-1", {1: "ja", 2: "nej"})
+        self.a.ny("test-2", {"a": "Norden"})
+        self.kandidat("test-2", "a/01-ja.jpg", 21, foretag="Bolag 1", text_i_annonsen="Text 1", annat_motiv=True)
+        self.kandidat("test-2", "a/02-nej.jpg", 22, foretag="Bolag 2", text_i_annonsen="Text 2", annat_motiv=True)
+        _, fel, obs = self.a.granska("test-2")
+        self.assertIn("annat motiv", obs["a/01-ja.jpg"])
+        self.assertIn("samma text", fel["a/02-nej.jpg"][0])
+
     def test_kontrollerna(self):
         self.a.ny("test-1", {"a": "Sport"})
         self.kandidat("test-1", "a/01-x.jpg", 1, rubrik="Golf till halva priset", kalla="")
@@ -87,6 +98,14 @@ class AnnonserTests(SimpleTestCase):
         text = "; ".join(fel["a/01-x.jpg"])
         for del_ in ("saknar kalla", "för liten bild: 500x900", "halva priset"):
             self.assertIn(del_, text)
+
+    def test_trasiga_bokstaver_och_utfyllnad_stoppas(self):
+        self.a.ny("test-1", {"a": "Sport"})
+        self.kandidat("test-1", "a/01-x.jpg", 1, rubrik="L?t inte soffan vinna.", varfor="Tydlig.")
+        self.kandidat("test-1", "a/02-y.jpg", 2, rubrik="Friskvårdsbidrag kvar?", varfor="Tydlig.")
+        _, fel, _ = self.a.granska("test-1")
+        self.assertIn("trasiga bokstäver i rubrik", fel["a/01-x.jpg"][0])
+        self.assertEqual(fel["a/02-y.jpg"], ["samma varfor som a/01-x.jpg: skriv varför just den här är bra"])
 
     def test_nummer_och_val_overlever_nytt_bygge(self):
         self.omgang()
@@ -182,6 +201,8 @@ class RegistretTests(SimpleTestCase):
                 for x in r["annonser"]:
                     self.assertIn(x["status"], a.STATUSAR)
                     self.assertRegex(x["avtryck"], r"^[0-9a-f]{64}$")
+                    for falt in ("foretag", "text_pa_svenska", "varfor", "rubrik", "underrad", "bild"):
+                        self.assertNotRegex(x.get(falt) or "", a.TRASIGT)
 
     def test_inga_annonsbilder_i_git(self):
         bilder = [f for f in (ROOT / "library" / "annonser").rglob("*") if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")]

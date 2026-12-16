@@ -45,7 +45,7 @@ VAL = ("ja", "nej", "")
 STATUSAR = (*VAL, "utgallrad", "sedd")
 # Ordningen på sidan: Jonas favoritstil först (library/smak/jonas.md).
 TYPER = "BACDE"
-KRAV = ("fil", "foretag", "vad_de_gor", "text_i_annonsen", "rubrik", "bild", "kalla")
+KRAV = ("fil", "foretag", "vad_de_gor", "text_i_annonsen", "varfor", "rubrik", "bild", "kalla")
 FALT = ("foretag", "vad_de_gor", "land", "ar", "byra", "text_i_annonsen", "text_pa_svenska", "varfor", "typ", "rubrik",
         "underrad", "bild", "kalla", "bild_url", "osakert")
 MIN_SIDA = 600
@@ -54,6 +54,8 @@ LIKA_TEXT = 0.86
 # Löften som inte får stå i våra rubriker (Notion och faktabanken).
 FORBJUDET = re.compile(r"halva priset|helt godkän|godkän[dt] för friskvård|skattefri|hundratals (golf)?(ban|klubb)"
                        r"|hela (nästa )?säsongen|alla har rätt", re.I)
+# å, ä, ö som blivit ? när filen skrevs genom en konsol med fel teckenkodning
+TRASIGT = re.compile(r"\w\?(?=\w|[.,]|\s[a-zåäö])|(?:^|\s)\?\w|\ufffd|Ã[¥¤¶]")
 _las = threading.RLock()
 
 
@@ -134,6 +136,9 @@ def dubblett(a: dict, andra: list[dict]) -> tuple[str, str] | None:
             continue
         tb = _ren(b.get("text_i_annonsen"))
         if ta and tb and difflib.SequenceMatcher(None, ta, tb).ratio() >= LIKA_TEXT:
+            if a.get("annat_motiv") and b.get("status") != "nej":      # ny bild ur en kampanj som inte är kasserad
+                obs = obs or ("obs", f"annat motiv, samma text som {vem}")
+                continue
             return "dubblett", f"samma text som {vem}"
         obs = obs or ("obs", f"samma företag som {vem} – kontrollera att det är en annan annons")
     return obs
@@ -172,7 +177,7 @@ def granska(omg: str, bokstav: str = "") -> tuple[list[dict], dict[str, list[str
     """(kandidater utan gallrade, fel per nyckel, obs per nyckel). Jämför med registret och inom omgången."""
     from PIL import Image
     gallrade, jamfor = _gallrade(omg), sedda(utom=omg)
-    ut, fel, obs = [], {}, {}
+    ut, fel, obs, motiveringar = [], {}, {}, {}
     for a in kandidater(omg):
         n = a["nyckel"]
         if n in gallrade:
@@ -190,6 +195,10 @@ def granska(omg: str, bokstav: str = "") -> tuple[list[dict], dict[str, list[str
                 f.append("bilden går inte att öppna")
         if a.get("kalla") and not str(a["kalla"]).startswith(("http://", "https://")):
             f.append("källan är ingen webbadress")
+        if trasiga := [k for k in FALT if k not in ("kalla", "bild_url") and TRASIGT.search(str(a.get(k) or ""))]:
+            f.append(f"trasiga bokstäver i {', '.join(trasiga)}: spara KALLOR.json som UTF-8")
+        if (v := _ren(a.get("varfor"))) and motiveringar.setdefault(v, n) != n:
+            f.append(f"samma varfor som {motiveringar[v]}: skriv varför just den här är bra")
         for k in ("rubrik", "underrad", "bild"):
             if m := FORBJUDET.search(str(a.get(k) or "")):
                 f.append(f"förbjudet löfte i {k}: {m[0]!r}")
