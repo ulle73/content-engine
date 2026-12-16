@@ -26,7 +26,8 @@ saknade motivet tills Jonas valt väg, om han inte redan har gjort det i sin bes
 (genvägar, där Jonas letar). **ALLT färdigt, bilder och videor, ligger dessutom direkt i en enda mapp,
 `08 Färdigt/00 Allt färdigt`**, så att Jonas kan bläddra och köra bildspel; den fylls automatiskt ur `resultat/`. När Jonas godkänt
 något ska det alltid hamna där: ligger filen någon annanstans i `work/`, kör `python scripts/fardigt.py lagg <fil>` (även
-stillbilder som laddas upp till Drive). Underkänner Jonas en film: sätt versionens status till underkänd, då försvinner den. Varje **bild** (inte film) finns alltid också **utan text och loggor** i `resultat/utan-text/` med samma
+stillbilder). **Drive-uppladdning är pausad tills vidare (Jonas 2026-12-16):** godkänt material sparas bara lokalt, ladda inte upp något
+till Drive. Underkänner Jonas en film: sätt versionens status till underkänd, då försvinner den. Varje **bild** (inte film) finns alltid också **utan text och loggor** i `resultat/utan-text/` med samma
 filnamn, samlat i `08 Färdigt/Utan text och logga`; leta där efter bilder att återanvända innan nya tas fram.
 **Vill Jonas återanvända en bild:** kör `python scripts/material.py index` och sök motivet i `work/_material/MATERIAL.md`, avsnittet
 "Egna bilder utan text och logga" (motiv + sökväg). Motivet skrivs i `resultat/utan-text/MOTIV.txt` när bilden görs.

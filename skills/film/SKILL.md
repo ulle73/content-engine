@@ -50,7 +50,9 @@ En film består av:
    kommentarer på tidpunkt, godkänn). Öppna kommentarer blir nästa uppdrag: `versioner.py uppdrag <film> vNN`. Gå tillbaka
    till en äldre version: `versioner.py aterstall <film> vNN` (underlaget hamnar i `fran-vNN/`, inget skrivs över).
    `versioner.py kontroll` listar färdiga filmer som saknar version; `versioner.py samla` arkiverar dem.
-8. **Godkänd → Drive:** så fort Jonas har godkänt filen laddar Claude upp den direkt (Jonas 2026-12-01) med
+8. **Godkänd → sparas lokalt. Drive är pausat tills vidare (Jonas 2026-12-16):** ladda inte upp något till Drive. Godkänd fil ska
+   ligga i `resultat/`, så syns den i `REKLAMMATERIAL/08 Färdigt` (annars `python scripts/fardigt.py lagg <fil>`).
+   *När Jonas säger att Drive ska igång igen* gäller detta: Claude laddar upp filen direkt när den är godkänd, med
    `python scripts/drive_upload.py <mapp-id> <fil> [...]` till Drive-mappen VIDEOS (GOLFKUPONGER/VIDEOS,
    GOLFKUPONGER/BILDER eller FAIV); ny version av en gammal fil får `_v2` osv. i namnet. n8n-flödet "CE – Ny fil i
    Drive → Discord" postar notisen i Discord #google-drive inom 5 minuter. Lägg aldrig utkast där – allt i mappen
