@@ -79,8 +79,9 @@ ljudgreppen och vilka tekniker vi tar.
    referensens storyboard in som `"storyboard"` i `film.json`. Ta bort `"referensutkast"` och skriv om **varje scen**:
    samma uppgift i berättelsen, vårt innehåll – riktiga banfoton, Tourleif/Chefen, appen, fakta ur faktabanken,
    Golfkupongers Spotlight-slutbild sist, 9:16. Fyll `rorelse`, `blir`, `ljud` och `text` (läsregeln kontrolleras).
-   Saknar vårt material en bild som referensen behöver: gör den med **Higgsfield** från ett riktigt foto ur
-   REKLAMMATERIAL (Jonas 2026-12-10 – Higgsfield är till för att kopiera inspos). Modell och prompt i scenen; pris
+   Saknar vårt material en bild som referensen behöver: följ materialkontrollen i `skills/studio/SKILL.md`, berätta
+   vad som saknas och erbjud Higgsfield eller en färdig prompt till Jonas bild-AI med befintliga referensbilder.
+   Välj väg enligt beställningen eller Jonas svar. För Higgsfield-klipp: modell och prompt i scenen; pris
    först med `scripts/higgsfield_klipp.py pris`, betald start bara efter Jonas ja.
    Stillbilder: `scripts/higgsfield_bild.py` (samma pris → generera-flöde). Varje bild får ett recept
    (`<bild>.json`: prompt, modell, referenser, inställningar, jobb-id, pris) och en rad i `work/_higgsfield/bilder.jsonl`;

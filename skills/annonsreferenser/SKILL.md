@@ -79,7 +79,10 @@ python scripts/annonser.py val <omgång> --ja 1,4,9 --nej 2,3         # lägg ti
 
 ## 6. Bygg våra versioner
 
-Bara för ja, och bara när Jonas ber om det: börja i `/studio`. När bilden är godkänd:
+Bara för ja, och bara när Jonas ber om det: börja i `/studio` och följ dess obligatoriska materialkontroll före
+bildgenerering. Förstå och översätt referensens budskap och bildidé till Golfkupongers erbjudande. Om material saknas,
+visa luckorna och erbjud Higgsfield eller en färdig prompt med konkreta referensbilder innan det saknade motivet genereras.
+När bilden är godkänd:
 `python scripts/annonser.py byggd <omgång> <nr> work/<projekt>`.
 
 ## Om något ska ändras

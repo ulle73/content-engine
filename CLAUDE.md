@@ -16,6 +16,12 @@ ett ljud sägs saknas, Jonas 2026-12-11). Mappar som slutar på "(arkiv)" är ge
 `KLUBBAR/raderade/` används aldrig. Läs `work/_material/MATERIAL.md` (`python scripts/material.py index`) innan en film
 planeras och kopiera det en film behöver in i filmens egen mapp under `work/`.
 
+**Före all ny bildgenerering (Jonas 2026-12-16):** följ materialgenomgången i `skills/studio/SKILL.md`, även för
+bilder till video och när en referensannons återskapas. Inventera och titta på befintligt material först. Saknas
+det motiv eller material som behövs, säg vad som saknas och ge Jonas valet mellan Higgsfield och en färdig prompt
+för valfri bild-AI med exakt vilka tillgängliga referensbilder som ska skickas med. Vänta med att generera det
+saknade motivet tills Jonas valt väg, om han inte redan har gjort det i sin beställning.
+
 **Färdigt material (Jonas 2026-12-16):** allt färdigt ligger i `work/<projekt>/resultat/` och syns då i **`REKLAMMATERIAL/08 Färdigt`**
 (genvägar, där Jonas letar). **ALLT färdigt, bilder och videor, ligger dessutom direkt i en enda mapp,
 `08 Färdigt/00 Allt färdigt`**, så att Jonas kan bläddra och köra bildspel; den fylls automatiskt ur `resultat/`. När Jonas godkänt
