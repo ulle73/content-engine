@@ -16,6 +16,10 @@ ett ljud sägs saknas, Jonas 2026-12-11). Mappar som slutar på "(arkiv)" är ge
 `KLUBBAR/raderade/` används aldrig. Läs `work/_material/MATERIAL.md` (`python scripts/material.py index`) innan en film
 planeras och kopiera det en film behöver in i filmens egen mapp under `work/`.
 
+**Annonser att välja bland ("hitta 20 annonser", "100 till liknande"): `/annonsreferenser`** (`skills/annonsreferenser/SKILL.md`) –
+samma flöde i Claude och Codex: `scripts/annonser.py` gör briefen, sidan med Ja/Nej och registret (`library/annonser/omgangar/`).
+Kasserade sparas där och stoppas i nya sökningar. Klistrar Jonas in ett "Annonsval": spara det med `annonser.py val`.
+
 **Många filmer på en gång ("gör 20 videor"): `/batch-video`** (`skills/batch-video/SKILL.md`) – planerar N olika filmer
 ur referenserna och idébanken, en storyboard per film, ett översiktsark där Jonas väljer. Inget renderas eller genereras
 förrän Jonas sagt vilka som ska byggas.

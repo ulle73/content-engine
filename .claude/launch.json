@@ -64,6 +64,15 @@
                 "work/gk-trollputt/spel"
             ],
             "port": 8769
+        },
+        {
+            "name": "annonsval",
+            "runtimeExecutable": ".venv/Scripts/python.exe",
+            "runtimeArgs": [
+                "scripts/annonser.py",
+                "visa"
+            ],
+            "port": 8771
         }
     ]
 }
