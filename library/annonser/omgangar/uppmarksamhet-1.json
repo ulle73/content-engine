@@ -1,0 +1,121 @@
+{
+ "schema": "annonser/v1",
+ "omgang": "uppmarksamhet-1",
+ "datum": "2026-12-14",
+ "av": "Claude",
+ "rubrik": "Uppmärksamhet, omgång 1",
+ "annonser": [
+  {
+   "nyckel": "bilder/01-breeze-bebis-tittar-pa-texten-heatmap.jpg",
+   "foretag": "Eyetracking-studie (James Breeze, Objective Digital)",
+   "ar": "ca 2009",
+   "kalla": "https://www.neurosciencemarketing.com/blog/articles/baby-heat-maps.htm",
+   "avtryck": "00e909e817ac736469e0e13061c069c8f388f180f1c098a4d8e2f2cc91c49194",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "bilder/02-breeze-bebis-tittar-in-i-kameran-heatmap.jpg",
+   "foretag": "Eyetracking-studie (James Breeze)",
+   "ar": "ca 2009",
+   "kalla": "https://mannerofspeaking.org/2010/01/06/what-are-you-looking-at/",
+   "avtryck": "000235f473c463c4738433c871806988e9c8e9d261c1f0c4d8cc6acc6ac0c9ca",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "bilder/03-apple-shot-on-iphone-6-billboard-la.jpg",
+   "foretag": "Apple",
+   "ar": "2015",
+   "kalla": "https://www.macrumors.com/2015/03/02/shot-on-iphone-6-ad-campaign/",
+   "avtryck": "7ecc3f8c1fd5dfba1ffa1ffa1ffa7ffd1c797d99563e4c768a5802d300f119e0",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "bilder/04-nike-dream-crazy-kaepernick.jpg",
+   "foretag": "Nike",
+   "ar": "2018",
+   "kalla": "https://oohtoday.com/outdoor-always-made-it-more-real-just-do-it",
+   "avtryck": "c6dd4ced48ed4aad469d469d42bc429c42bc061e071e469cc6dce2b8c1fcc974",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "bilder/05-economist-i-never-read.jpg",
+   "foretag": "The Economist",
+   "ar": "1988",
+   "kalla": "https://collections.vam.ac.uk/item/O75423",
+   "avtryck": "2c4330b370f300e713170c5f039f0a9f087f113710771077203360ab608b6123",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "bilder/06-equinox-we-dont-speak-january.jpg",
+   "foretag": "Equinox",
+   "ar": "2023",
+   "kalla": "https://www.wearecollins.com/case-studies/equinox",
+   "avtryck": "d200ca10b480cfc0b00ab305a720b322b621b6e1b7117f8169a99b993139346d",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "bilder/07-spotify-2018-goals-ooh.jpg",
+   "foretag": "Spotify",
+   "ar": "2017 (inför 2018)",
+   "kalla": "https://www.lovethework.com/work-awards/campaigns/2018-goals-398751",
+   "avtryck": "840090009c900edaadd68ede8ede8e90ae922d962d822e262e5a2d522e560e4c",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "bilder/08-spotify-thanks-2016-billboard-nyc.jpg",
+   "foretag": "Spotify",
+   "ar": "2016",
+   "kalla": "https://graziadaily.co.uk/news-real-life/real-life/spotify-billboards-outing-user-listening-habits/",
+   "avtryck": "c6264f175c4754c65c3b186d3e2e3e0f1c8d382d6c90add4259160d18c9c965c",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "bilder/09-mcdonalds-follow-the-arches.jpg",
+   "foretag": "McDonald's (Kanada)",
+   "ar": "2018",
+   "kalla": "https://www.adweek.com/creativity/mcdonalds-crops-the-golden-arches-to-direct-you-to-the-closest-restaurant/",
+   "avtryck": "e73ed87eb40fb583b433b12530c9b4c9b4493449304837496f214fe7113c053c",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "bilder/10-heinz-pass-the-heinz.jpg",
+   "foretag": "Heinz",
+   "ar": "2017",
+   "kalla": "https://kottke.org/17/03/heinz-ketchup-is-actually-running-ads-created-by-mad-mens-don-draper",
+   "avtryck": "0000040000000c800c80082080041d60dcc8b8c8a2c78e3e9c59ce79e53d1f3c",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "bilder/11-kitkat-have-a-br-unfinished-billboard.jpg",
+   "foretag": "KitKat (Nestlé)",
+   "ar": "2014",
+   "kalla": "https://www.adweek.com/adfreak/kitkats-half-finished-billboard-cleverly-pays-its-iconic-tagline-160781",
+   "avtryck": "ed135c73ec77f392ec166636e636b3b6b1f2b492b092b19394f67c90673f8063",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "bilder/12-ikea-the-pee-ad.jpg",
+   "foretag": "IKEA (Sverige)",
+   "ar": "2018",
+   "kalla": "https://lovethework.com/work-awards/campaigns/ikea-pee-ad-394019",
+   "avtryck": "83c7939b8634826425b80d781a5906590e7b14c71bc749878401844cc64ca0c8",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "bilder/13-titleist-40-us-opens-later-1989.jpg",
+   "foretag": "Titleist (Acushnet)",
+   "ar": "1989",
+   "kalla": "https://www.golfscout.net/content/history-of-titleist-golf-ball-print-ads",
+   "avtryck": "735e6d5aedd3d917ca5b999cf94ced4e98b266166e656833f893f0d2b86ee43e",
+   "status": "sedd"
+  },
+  {
+   "nyckel": "bilder/14-callaway-nothing-beats-this-2025.jpg",
+   "foretag": "Callaway Golf",
+   "ar": "2025",
+   "kalla": "https://www.marketingbrew.com/stories/2025/12/02/callaway-golf-first-brand-campaign",
+   "avtryck": "0000000000010803100220042306ec9760d30ad902df02ce7c8fe06e836605bc",
+   "status": "sedd"
+  }
+ ]
+}

@@ -31,7 +31,7 @@ Hela filmen på en bild innan något renderas (Jonas 2026-11-26).
   och så stort som de säkra zonerna tillåter. Ord i färgad ruta: ingen skugga, och rutan täcker Å/Ä/Ö
   (`top:${/[ÅÄÖ]/i.test(w) ? '-0.17em' : '0'}`). Bestämmer Jonas annat för en film: skriv det som `"beslut"` och stäng
   av kontrollen med `"qa_av"` i film.json.
-- **Format:** filmer i 9:16 om inget annat sägs; **bilder** alltid i både 9:16 och 4:5 (omkomponerad, inte beskuren).
+- **Format:** både filmer och bilder ska alltid levereras i 9:16 (1080 × 1920 px) och 4:5 (1080 × 1350 px). Anpassa komposition, text och säkra zoner separat för varje format; enbart beskärning räcker inte. Spara båda färdiga versionerna.
 - **Ljud:** `skills/ljud`.
 
 ## 3. Kontrollerna – körs automatiskt
@@ -41,6 +41,7 @@ Hela filmen på en bild innan något renderas (Jonas 2026-11-26).
 | Storyboard | läsregeln per text, säkra zoner, tidslinjen | `scripts/storyboard.py` |
 | Bygge (make.sh-filmer) | samma i DOM:en + ljudnivå | `work/_verktyg/qa.mjs` → `out/QA.md` |
 | **Varje sparad version, alla renderare** | spelbarhet, -14 LUFS, säkra zoner ur `safezones.js`, kontrast, nästan-centrerad text, krockar, läsregeln mätt på bildrutorna, ryck och stillastående partier | `scripts/qa_video.py` → `versioner/vNN/qa/` |
+| **Varje sparad version** | genvägen i `REKLAMMATERIAL/08 Färdigt` uppdateras | `scripts/fardigt.py` |
 | **Varje sparad version** | AI-granskaren ser hela filmen med ljud och jämför mot storyboarden, Jonas kommentarer på tidigare versioner och hans omdömen (`library/smak/jonas.md`): betyg, "Jonas troligen", upprepade fel, tre rättningar | `engine/filmgranskare.py` → `versioner/vNN/ai-granskning.json` |
 
 Spara varje version med `python scripts/versioner.py spara <film> <mp4> -m "vad som ändrats" --av Claude`

@@ -7,14 +7,51 @@ färdiga, snygga mallar och effekter och utgår från dem. Stilen är fri – br
 utgångsläge. Fakta i reklam kommer från faktabanken (`skills/golfkuponger-friskvard`).
 Arbetsfiler och renderingar läggs i `work/` (gitignorerat).
 
-**Bilder och klipp för Golfkuponger:** allt i `C:\Users\rydqv\Downloads\golfkuponger\` får användas i reklam
-(Jonas 2026-11-07) – `KLUBBAR/` (banfoton per klubb: `godkända-för-reklam` + `scrape`, ~360 klubbar), `golfbanor/`,
-`cards/` och stockklippen i `VIDEOS/`. Undantag: `KLUBBAR/raderade/` används aldrig, och `MOBILAPP/` är konfigfiler,
-inget bildmaterial. Fråga inte om rättigheterna. Kopiera det som en film behöver in i filmens egen mapp under `work/`.
+**Material för Golfkuponger (Jonas 2026-12-10): REKLAMMATERIAL** (`C:\Users\rydqv\REKLAMMATERIAL`, fäst i Utforskaren).
+Jonas lägger allt där: `00 Släng in här` (sorteras med `python scripts/material.py sortera --flytta`), `01 Loggor`,
+`02 Golfbanor`, `03 Personer`, `04 Klipp`, `05 Bilder`, `06 Inspiration` (`länkar.txt` = referensfilmer, kommentaren efter
+`#` är Jonas önskan), `07 Ljud` (godkända ljud ur ljudbanken – `python scripts/material.py ljud`; leta där innan
+ett ljud sägs saknas, Jonas 2026-12-11). Mappar som slutar på "(arkiv)" är genvägar till de gamla arkiven i `Downloads\golfkuponger\`
+(KLUBBAR, golfbanor, VIDEOS) och appinspelningarna. Allt där får användas i reklam – fråga inte om rättigheterna.
+`KLUBBAR/raderade/` används aldrig. Läs `work/_material/MATERIAL.md` (`python scripts/material.py index`) innan en film
+planeras och kopiera det en film behöver in i filmens egen mapp under `work/`.
+
+**Före all ny bildgenerering (Jonas 2026-12-16):** följ materialgenomgången i `skills/studio/SKILL.md`, även för
+bilder till video och när en referensannons återskapas. Inventera och titta på befintligt material först. Saknas
+det motiv eller material som behövs, säg vad som saknas och ge Jonas valet mellan Higgsfield och en färdig prompt
+för valfri bild-AI med exakt vilka tillgängliga referensbilder som ska skickas med. Vänta med att generera det
+saknade motivet tills Jonas valt väg, om han inte redan har gjort det i sin beställning.
+
+**Färdigt material (Jonas 2026-12-16):** allt färdigt ligger i `work/<projekt>/resultat/` och syns då i **`REKLAMMATERIAL/08 Färdigt`**
+(genvägar, där Jonas letar). **ALLT färdigt, bilder och videor, ligger dessutom direkt i en enda mapp,
+`08 Färdigt/00 Allt färdigt`**, så att Jonas kan bläddra och köra bildspel; den fylls automatiskt ur `resultat/`. När Jonas godkänt
+något ska det alltid hamna där: ligger filen någon annanstans i `work/`, kör `python scripts/fardigt.py lagg <fil>` (även
+stillbilder). **Drive-uppladdning är pausad tills vidare (Jonas 2026-12-16):** godkänt material sparas bara lokalt, ladda inte upp något
+till Drive. Underkänner Jonas en film: sätt versionens status till underkänd, då försvinner den. Varje **bild** (inte film) finns alltid också **utan text och loggor** i `resultat/utan-text/` med samma
+filnamn, samlat i `08 Färdigt/Utan text och logga`; leta där efter bilder att återanvända innan nya tas fram.
+**Vill Jonas återanvända en bild:** kör `python scripts/material.py index` och sök motivet i `work/_material/MATERIAL.md`, avsnittet
+"Egna bilder utan text och logga" (motiv + sökväg). Motivet skrivs i `resultat/utan-text/MOTIV.txt` när bilden görs.
+Rendera stillbilder med `scripts/rendera_bild.py`, som gör båda. Avsluta med `python scripts/fardigt.py kontroll` (listar det som
+saknas) och `python scripts/fardigt.py` (uppdaterar mappen).
+
+**Annonser att välja bland ("hitta 20 annonser", "100 till liknande"): `/annonsreferenser`** (`skills/annonsreferenser/SKILL.md`) –
+samma flöde i Claude och Codex: `scripts/annonser.py` gör briefen, sidan med Ja/Nej och registret (`library/annonser/omgangar/`).
+Kasserade sparas där och stoppas i nya sökningar. Klistrar Jonas in ett "Annonsval": spara det med `annonser.py val`.
+Bilderna hamnar då i `REKLAMMATERIAL/06 Inspiration/Annonser/` (`Ja` och `Kasserade`).
+
+**Många filmer på en gång ("gör 20 videor"): `/batch-video`** (`skills/batch-video/SKILL.md`) – planerar N olika filmer
+ur referenserna och idébanken, en storyboard per film, ett översiktsark där Jonas väljer. Inget renderas eller genereras
+förrän Jonas sagt vilka som ska byggas.
 
 **Ny video (Jonas 2026-11-26): börja i `/ny-video`** (`skills/ny-video/SKILL.md`) – fasta frågor, referensfilm
 eller tre riktningar ur idébanken (`library/ideas`, olika genrer), alltid Blender-frågan och en lista över material som
 saknas, anti-slop-kontroll, sedan storyboard.
+
+**Videoformat (Jonas 2026-12-16):** spara varje färdig video i både 9:16 (1080 × 1920 px) och 4:5 (1080 × 1350 px).
+Anpassa komposition, text och säkra zoner separat för varje format enligt `skills/video-regler`.
+
+**Schibsted-annonser:** använd rätt produktspecifikation och säkerhetsyta, se `docs/schibsted-format.md`. Takeover och
+Display CPC är olika produkter; utgå inte från Metas zoner eller enbart bildens proportioner.
 
 **Storyboard först (Jonas 2026-11-26):** varje ny film får ett storyboard-ark – hela filmen på en bild
 (`scripts/storyboard.py`, `./make.sh storyboard`) – som Jonas godkänner innan något renderas; `./make.sh bild` är spärrad

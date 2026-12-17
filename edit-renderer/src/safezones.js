@@ -16,13 +16,27 @@ export const PLATFORM_ZONES = {
   '1:1': { top: 0.05, bottom: 0.06, left: 0.05, right: 0.05, platform: 'flödet' },
   // YouTube/LinkedIn players: title on top, progress bar + captions at the bottom.
   '16:9': { top: 0.08, bottom: 0.12, left: 0.05, right: 0.05, platform: 'YouTube/LinkedIn' },
+  // Schibsted Takeover mobil, separat produkt och aldrig vald enbart utifrån bildförhållande.
+  'schibsted-takeover': { top: 42 / 1000, bottom: 205 / 1000, left: 52 / 640, right: 52 / 640, platform: 'Schibsted Takeover' },
 };
+
+// Ovanför knappraden får text gå närmare sidorna: Metas gilla/kommentera/dela-rad börjar 1152 px ner (60 %) och Meta
+// anger 6 % sidmarginal. Vi tar 10 % (108 px) – mitten 80 % syns även när 20:9-telefoner beskär sidorna (Jonas 2026-12-11:
+// "måste kunna ha mycket större text"). Under 60 % gäller sidzonerna ovan (151 px). Läses av qa.mjs och qa_video.py.
+export const OVRE_BAND = { '9:16': { tillY: 0.60, sida: 0.10 } };
 
 export const FORMATS = {
   '9:16': { W: 1080, H: 1920, safe: { top: 290, bottom: 690, left: 156, right: 156 } },
   '4:5': { W: 1080, H: 1350, safe: { top: 110, bottom: 150, left: 90, right: 90 } },
   '1:1': { W: 1080, H: 1080, safe: { top: 80, bottom: 90, left: 80, right: 80 } },
   '16:9': { W: 1920, H: 1080, safe: { top: 100, bottom: 140, left: 140, right: 140 } },
+  'schibsted-takeover': { W: 640, H: 1000, safe: { top: 42, bottom: 205, left: 52, right: 52 } },
+};
+
+// CPC-underlaget anger filformat och storlekar, men ingen safe area; hitta inte på en.
+export const SCHIBSTED_CPC = {
+  sizes: [{ W: 320, H: 320 }, { W: 640, H: 320 }, { W: 250, H: 600 }],
+  fileTypes: ['png', 'jpg', 'gif'], maxInitialLoadKB: 500, safeArea: null,
 };
 
 /** Unsafe rectangles in px: [{zone, x0, y0, x1, y1}]. */

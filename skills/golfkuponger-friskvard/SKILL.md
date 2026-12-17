@@ -26,7 +26,7 @@ inte om budskapet till något svagare.
 | F3 | Köpvägen i portalen: sök Golfkuponger → välj belopp → koden läggs in i appen | mall `friskvard-portal-ad` | ⚠️ Verifiera mot aktuell portal |
 | F4 | Golf på "300+ klubbar" / "300+ golfklubbar" | Jonas 2026-12-04 (appen visade 361 banor 2026-11-11) | ✅ Bekräftat av Jonas 2026-12-04. Kontrollera igen om fler klubbar går ur |
 | F5 | Kupongerna kan användas "hela nästa säsong" | mall `friskvard-portal-ad` | ⚠️ Verifiera giltighetstid |
-| F6 | Friskvårdsbidraget brinner inne 31 december – säg det rakt: "31 december försvinner det" | Jonas 2026-10-13 | ✅ Godkänt av Jonas. Gäller nästan alla; ingen gardering |
+| F6 | Bidraget brinner inne, men arbetsgivarna har olika sista datum. Nämn aldrig något fast datum ("vid nyår", "31/12", "31 december"). "Brinner inne" utan datum fungerar | Byrån 2026-12-10, med hänvisning till Jonas uppgift om arbetsgivarnas olika sista datum | ✅ Gäller från 2026-12-10. Ersätter "31 december – säg det rakt" (Jonas 2026-10-13) |
 | F7 | Skattefri nivå och vad som räknas som friskvård | Skatteverket | ❌ Använd inte förrän formulering är verifierad mot Skatteverket och juridiskt OK |
 | F8 | Friskvårdsbidraget: 3 000 kr – visa beloppet rakt, utan "t.ex." | Jonas 2026-10-13 | ✅ Godkänt av Jonas |
 
@@ -37,7 +37,7 @@ inte om budskapet till något svagare.
 - "Ingen förmånsportal? Köp direkt på golfkuponger.se." / "Kvittot kommer som pdf." (F2)
 - "Låt chefen betala din golf." / "Friskvårdsbidraget: chefen betalar. Du spelar." (F2, fräck – Jonas 2026-10-13)
 
-- "Den 31 december försvinner ditt friskvårdsbidrag."
+- "Kolla när ditt bidrag brinner inne." / "Låt inte bidraget brinna inne." (utan datum, F6)
 - "3 000 kr kvar? Gör dem till golf."
 - "Gör ditt friskvårdsbidrag till golf."
 - "Sök på Golfkuponger i din förmånsportal." (förutsatt F1)
@@ -45,6 +45,7 @@ inte om budskapet till något svagare.
 ### Undvik
 
 - Att gardera bort budskapet ("hos många arbetsgivare", "t.ex. 3 000 kr", "kolla med din arbetsgivare"). Det gör reklamen svag.
+- Ett fast sista datum för bidraget ("vid nyår", "31/12"). Arbetsgivarna har olika datum (F6, byrån 2026-12-10).
 - Jämförelser med namngivna konkurrenter.
 - Att återskapa portal-, app- eller kvitto-UI med AI. Använd riktiga skärminspelningar.
 

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title><!--RUBRIK--></title>
+<meta name="claude:search" content="Galleri med <!--ANTAL--> reklamannonser från mindre kända företag, var och en med ett förslag på hur Golfkuponger kan göra en egen version. Man trycker Ja eller Nej på varje annons, filtrerar på kvar, ja och kasserade, och kopierar sitt val.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10211a);--ink:light-dark(#12261d,#f3f1ea);--soft:light-dark(#53635b,#b3c0b8);--g:#0f3d2b;--pic:light-dark(#eceae4,#0a1712);--gold:#e3b94f;--line:light-dark(#d9d8d2,#2b4438)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Montserrat,Arial,sans-serif;overflow-x:clip;padding-bottom:90px}
+header{background:var(--g);color:#fff;padding:36px max(20px,calc((100vw - 1200px)/2)) 32px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 12px;font-weight:800;text-wrap:balance}header p{margin:0;max-width:62ch}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:10px max(20px,calc((100vw - 1200px)/2))}
+main{max-width:1240px;margin:auto;padding:0 20px}
+article{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;padding:44px 0;align-items:center;border-bottom:1px solid var(--line)}article[hidden]{display:none}
+figure{margin:0;background:var(--pic);display:grid;place-items:center;padding:18px}
+img{display:block;width:auto;height:auto;max-width:100%;max-height:78vh}.nej img{opacity:.35}
+h2{font-size:24px;line-height:1.15;margin:0 0 4px;font-weight:800}p{margin:0 0 14px}.d{color:var(--soft);font-size:14px}a{color:inherit}
+.v{background:var(--g);color:#fff;padding:20px 22px;margin:4px 0 18px}.v p{margin:0}.l{font-size:14px;color:var(--gold);font-weight:700}.v .r{font-size:25px;line-height:1.15;font-weight:800;margin:6px 0 8px;text-wrap:balance}.v .b{font-size:14px;margin-top:12px;color:#cfdcd4}
+button{font:700 16px Montserrat,Arial,sans-serif;min-height:48px;padding:0 26px;border:2px solid currentColor;background:none;color:inherit;border-radius:6px;cursor:pointer}
+nav button{flex:none;font-size:15px;min-height:44px;padding:0 16px;border-color:var(--line)}nav button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.k{display:flex;gap:10px}.k button{flex:1;max-width:150px}.k [data-v=ja][aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#12261d}.k [data-v=nej][aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#tom{padding:60px 0;text-align:center}
+footer{position:fixed;inset:auto 0 0;z-index:3;background:var(--g);color:#fff;padding:12px 20px;display:flex;gap:16px;align-items:center;justify-content:center}footer p{margin:0}footer button{background:var(--gold);border-color:var(--gold);color:#12261d}
+textarea{position:fixed;inset:auto 16px 84px;z-index:4;height:130px;width:auto;font:16px/1.4 Arial;padding:12px}
+@media(max-width:760px){article{grid-template-columns:minmax(0,1fr);gap:18px;padding:30px 0}figure{padding:10px}footer button{padding:0 16px}}
+</style></head><body>
+<header><h1><!--RUBRIK--></h1><p>Alla ska gå att förstå utan att man känner företaget. Tryck Ja eller Nej på varje. <!--HUR--> Nej betyder kasserad: annonsen sparas i arkivet och kommer inte tillbaka i nya sökningar.</p></header>
+<nav aria-label="Filtrera"><button data-t="" aria-pressed="true">Alla</button><button data-t="kvar" aria-pressed="false">Kvar att välja</button><button data-t="ja" aria-pressed="false">Ja</button><button data-t="nej" aria-pressed="false">Kasserade</button></nav>
+<main><!--KORT--><p id="tom" hidden>Inga annonser här.</p></main>
+<footer><p id="s" aria-live="polite"></p><button id="c">Kopiera mitt val</button></footer>
+<script>{
+const OMG="<!--OMGANG-->",SERVER=/*SERVER*/false,K='annonser:'+OMG,$=i=>document.getElementById(i);
+const A=[...document.querySelectorAll('article')],N=[...document.querySelectorAll('nav button')],s=$('s'),c=$('c');
+let v={},filter='';for(const a of A)if(a.dataset.s)v[a.dataset.n]=a.dataset.s;
+if(!SERVER)try{Object.assign(v,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+const antal=x=>A.filter(a=>(v[a.dataset.n]||'kvar')===x).length;
+const rita=()=>{for(const a of A){const x=v[a.dataset.n]||'';a.classList.toggle('nej',x==='nej');for(const b of a.querySelectorAll('.k button'))b.setAttribute('aria-pressed',x===b.dataset.v)}
+s.textContent=antal('ja')+' ja, '+antal('nej')+' nej, '+antal('kvar')+' kvar'};
+const visa=()=>{let n=0;for(const a of A){a.hidden=filter!==''&&(v[a.dataset.n]||'kvar')!==filter;if(!a.hidden)n++}$('tom').hidden=n>0};
+for(const a of A)a.addEventListener('click',async e=>{const b=e.target.closest('.k button');if(!b)return;const n=a.dataset.n,fore=v[n]||'',ny=fore===b.dataset.v?'':b.dataset.v;v[n]=ny;rita();
+if(SERVER){try{const r=await fetch('val',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nr:+n,status:ny})});if(!r.ok)throw 0}catch(e){v[n]=fore;rita();s.textContent='Valet sparades inte. Är servern igång?'}}
+else try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}});
+for(const b of N)b.addEventListener('click',()=>{filter=b.dataset.t;for(const o of N)o.setAttribute('aria-pressed',o===b);visa();scrollTo(0,0)});
+c.addEventListener('click',async()=>{const f=x=>A.filter(a=>v[a.dataset.n]===x).map(a=>a.dataset.n+' '+a.dataset.f).join(', ')||'inga';const t='Annonsval '+OMG+'\nJa: '+f('ja')+'\nNej: '+f('nej');
+try{await navigator.clipboard.writeText(t);c.textContent='Kopierat';setTimeout(()=>c.textContent='Kopiera mitt val',1800)}catch(e){let x=document.querySelector('textarea');if(!x){x=document.createElement('textarea');x.setAttribute('aria-label','Ditt val');document.body.append(x)}x.value=t;x.focus();x.select()}});
+rita();visa();
+}</script></body></html>
