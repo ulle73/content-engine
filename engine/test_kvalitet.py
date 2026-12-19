@@ -11,7 +11,8 @@ import numpy as np
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 
-from . import filmgranskare
+from . import filmgranskare, filmmatning, filmprov
+from scripts import filmblindtest
 from . import versionsarkiv as va
 from .test_versioner import _gor_video
 
@@ -61,14 +62,14 @@ class QaVideoTest(TestCase):
         self.assertEqual(qa_video.avstangda(self.tmp / "film.json"), {"centrering"})
 
 
-def _svar(**extra):
-    s = {"score": 6, "note": "ok"}
-    data = {"observations": "Grön bild.", "score": 4, "summary": "Inget händer.", "jonas_gissning": "underkänd",
-            "jonas_varfor": "Död tid, som i Golfare i stad.", "mot_bestallningen": s, "krok": s, "lasbarhet": s,
-            "rorelse": s, "material": s, "ljud": s, "upprepade_fel": ["Död tid"],
-            "rattningar": [{"tid": "0–3", "fix": "Lägg in rörelse."}]}
-    data.update(extra)
-    return filmgranskare.FilmGranskning(**data)
+def _svar(**args):
+    fixes = [{"tid": "0–3", "fix": "Lägg in rörelse."}]
+    if args["schema"] is filmprov.Kreativ:
+        return filmprov.Kreativ(budskap="Golf", krok="Grönt", berattelse="Stilla", trovardighet="Ok",
+                                ljud="Ljud", tveksamt=[], rattningar=fixes, beslut="godkänd", motiv="Tydlig"), {}
+    return filmgranskare.FilmGranskning(summary="Inget händer.", jonas_gissning="underkänd",
+                                        jonas_varfor="Död tid", upprepade_fel=["Död tid"], rattat=[],
+                                        oklart=[], rattningar=fixes), {"model": "m"}
 
 
 class FilmgranskareTest(TestCase):
@@ -99,11 +100,63 @@ class FilmgranskareTest(TestCase):
 
     def test_underlag_har_storyboard_och_tidigare_kommentarer(self):
         _, v2 = self._versioner()
-        u = filmgranskare.underlag(v2)
+        source = "# Jonas smak\n- Gröna rubriker\n<!-- ANNONSVAL START -->\n- Gröna annonser"
+        with mock.patch.object(filmgranskare, "_smakfil", return_value=source):
+            u = filmgranskare.underlag(v2)
+        self.assertNotIn("Gröna annonser", u["facit"])
         self.assertEqual(u["storyboard"]["titel"], "Gröna")
         self.assertEqual(u["tidigare_versioner"][0]["kommentarer"], ["För mörkt"])
         self.assertEqual(u["tidigare_versioner"][0]["status"], "underkänd")
         self.assertIn("Jonas smak", u["facit"])
+
+    def test_gammal_version_anvander_inte_ny_smakfil(self):
+        smak = self.tmp / "smak.md"
+        smak.write_text("- Hemligt facit", encoding="utf8")
+        meta = {"datum": "2020-01-01T10:00:00+01:00", "git": "123abcd"}
+        with mock.patch.object(filmgranskare, "SMAK", smak), \
+                mock.patch("subprocess.check_output", return_value=b"- Gammalt exempel") as git:
+            self.assertEqual(filmgranskare._smakfil(meta), "- Gammalt exempel")
+            self.assertIn("123abcd:library/smak/jonas.md", git.call_args.args[0])
+            self.assertEqual(filmgranskare._smakfil({}), "")
+
+    def test_matningar_kan_skilja_luft_fran_overlapp_och_avsta(self):
+        rgb = np.zeros((80, 90, 3), dtype="u1")
+        rgb[5:30] = rgb[37:68] = (210, 170, 45)
+        args = ((0, 5, 90, 30), (0, 37, 90, 68))
+        self.assertEqual(filmmatning._gold_gap(rgb, *args), 7)
+        rgb[30:37] = (210, 170, 45)
+        self.assertEqual(filmmatning._gold_gap(rgb, *args), 0)
+        self.assertIsNone(filmmatning._gold_gap(rgb*0, *args))
+
+    def test_tickprofil_skiller_volym_fran_efterklang(self):
+        sr = filmmatning.SR
+        ref = np.random.default_rng(42).normal(size=6*sr)
+        mix = ref.copy() * .2
+        self.assertEqual(filmmatning.tickprofil(mix, ref), (24, 0.0))
+        for i in range(24):
+            pos = round((.6047 + .19919*i)*sr)
+            mix[pos+360:pos+930] *= 2
+        self.assertEqual(filmmatning.tickprofil(mix, ref), (24, 6.0))
+        self.assertIsNone(filmmatning.tickprofil(np.zeros(sr), ref))
+
+    def test_historik_kraver_tidigare_svar_och_hanterar_tidszoner(self):
+        g = {"status": "underkänd", "status_datum": "2026-01-01T12:00:00+01:00"}
+        with mock.patch.object(filmblindtest, "beslut", return_value=g):
+            for time, n in [("10:59:59", 1), ("11:00:00", 0), ("11:00:01", 0)]:
+                pred = {"beslut": "osäker", "created_at": "2026-01-01T" + time + "+00:00"}
+                data = filmblindtest.utvardera({self.tmp: pred}, historik=True)
+                self.assertEqual(data["antal"], n)
+                self.assertEqual(data["osäkra"], n)
+                self.assertEqual(data["missade_omtag"], 0)
+
+    def test_uppfoljning_haller_isar_bedomningarna(self):
+        v1, _ = self._versioner()
+        data = {"status": "done", "created_at": "2020-01-01T10:00:00+01:00",
+                "kreativt_beslut": "godkänd", "jonas_gissning": "underkänd"}
+        (v1 / "ai-granskning.json").write_text(json.dumps(data), encoding="utf8")
+        res = filmblindtest.folj_upp(self.work)
+        self.assertEqual(res["utan_facit"]["missade_omtag"], 1)
+        self.assertEqual(res["mot_uppdraget"]["rätt"], 1)
 
     def test_utan_nyckel_hoppas_over_och_sparas(self):
         _, v2 = self._versioner()
@@ -115,18 +168,73 @@ class FilmgranskareTest(TestCase):
     def test_granskning_sparas_och_visas(self):
         _, v2 = self._versioner()
         with mock.patch.dict("os.environ", {"OPENROUTER_API_KEY": "x", "GK_AI_GRANSKNING": "1"}), \
-                mock.patch("engine.openrouter.structured_analysis", return_value=(_svar(), {"model": "m"})) as sa:
+                mock.patch("engine.openrouter.structured_analysis", side_effect=_svar) as sa:
             res = filmgranskare.granska(v2)
         self.assertEqual(res["status"], "done")
         self.assertEqual(res["jonas_gissning"], "underkänd")
         self.assertTrue(sa.call_args.kwargs.get("videos"))
         self.assertIn("Lägg in rörelse", filmgranskare.rad(res))
-        self.assertEqual(va.version("film-a", 2)["ai"]["score"], 4)
+        self.assertEqual(va.version("film-a", 2)["ai"]["kreativt_beslut"], "godkänd")
+        self.assertNotIn("score", res)
+        self.assertIsNone(res["format"][0]["kreativ"]["ljud"])
+        blind, taste = [x.kwargs for x in sa.call_args_list]
+        self.assertEqual(set(blind["payload"]), {"sekunder", "ljudspar"})
+        self.assertNotIn("Jonas", blind["system"])
+        self.assertIn("För mörkt", str(taste["payload"]))
+        self.assertNotIn("kreativ", taste["payload"])
+        (v2.parent / "v01" / "ai-granskning.json").write_text(
+            json.dumps({"score": 4, "status": "done"}), encoding="utf-8")
         user = get_user_model().objects.create_user("jonas", password="x")
         self.client.force_login(user)
         r = self.client.get("/versioner/film-a/")
         self.assertContains(r, "AI-granskning 4/10")
         self.assertContains(r, "Död tid")
+        self.assertContains(r, "Kreativt omdöme utan facit")
+        self.assertContains(r, "Ej bedömt")
+
+    def test_frys_bestallning_uteslut_senare_och_agent(self):
+        v1, v2 = self._versioner()
+        (v1.parent.parent / "film.json").write_text("{}", encoding="utf8")
+        va.kommentera("film-a", 2, "FACIT")
+        va.kommentera("film-a", 1, "GISSNING", av="Claude")
+        g = json.loads((v1 / "granskning.json").read_text("utf8"))
+        g["kommentarer"].append({"av": "Jonas", "text": "SENT", "datum": "2099-01-01T00:00:00+01:00"})
+        (v1 / "granskning.json").write_text(json.dumps(g), encoding="utf8")
+        self.assertEqual(filmgranskare.underlag(v1)["tidigare_versioner"], [])
+        u = filmgranskare.underlag(v2)
+        self.assertEqual(u["storyboard"]["titel"], "Gröna")
+        self.assertEqual(u["tidigare_versioner"], [{"version": "v01", "status": None, "kommentarer": ["För mörkt"]}])
+        self.assertNotIn("FACIT", str(u))
+        self.assertIsNone(filmblindtest.beslut(v1))
+
+    def test_blindtest_laser_inte_facit_eller_filnamn(self):
+        v1, _ = self._versioner()
+        with mock.patch.object(filmblindtest, "beslut", side_effect=AssertionError), \
+                mock.patch("engine.openrouter.structured_analysis", side_effect=_svar) as call:
+            pred = filmblindtest.blind(v1)
+        self.assertEqual(pred["beslut"], "godkänd")
+        self.assertNotIn("film-a", str(call.call_args))
+        self.assertEqual(filmblindtest.utvardera({v1: pred})["missade_omtag"], 1)
+        self.assertEqual(filmblindtest.utvardera({v1: pred}, historik=True)["antal"], 0)
+
+    def test_varje_format_alla_fel_och_delvis_bortfall(self):
+        path = self.work / "film-a/resultat"
+        files = [_gor_video(path / "a-9x16.mp4"), _gor_video(path / "a-4x5.mp4")]
+        v2 = Path(va.spara("film-a", files)["mapp"])
+        (v2 / "film-4x5.mp4").chmod(0o666)
+        (v2 / "film-4x5.mp4").unlink()
+        path = v2 / "qa/film-4x5"
+        path.mkdir(parents=True)
+        rows = [["varning", "Kontrast: test", str(i)] for i in range(40)] + [["fel", "Sent fel", "8 s"]]
+        (path / "qa-video.json").write_text(json.dumps({"resultat": rows}), encoding="utf8")
+        with mock.patch.dict("os.environ", {"OPENROUTER_API_KEY": "x", "GK_AI_GRANSKNING": "1"}), \
+                mock.patch("engine.openrouter.structured_analysis", side_effect=_svar):
+            res = filmgranskare.granska(v2)
+        self.assertEqual(res["status"], "partial")
+        self.assertEqual(res["kreativt_beslut"], "osäker")
+        self.assertEqual(res["antal_fel"], 1)
+        self.assertIn("4x5 · Sent fel", res["summary"])
+        self.assertEqual(res["format"][1]["qa"]["varningar"][0]["antal"], 40)
 
     def test_fel_stoppar_aldrig(self):
         _, v2 = self._versioner()

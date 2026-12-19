@@ -28,7 +28,32 @@
           <span class="badge {{ v.granskning.status }}">{{ v.granskning.status|capfirst }}</span></div>
         <div class="muted">{{ v.datum|slice:":16"|cut:"T" }} {% if v.av %}· {{ v.av }}{% endif %} · {% for f in v.filer %}{{ f.format }} {{ f.langd|floatformat:1 }} s{% if not forloop.last %}, {% endif %}{% endfor %}</div>
         {% if v.andring %}<div>{{ v.andring }}</div>{% endif %}
-        {% if v.ai.status == "done" %}<details class="ai"><summary><b>AI-granskning {{ v.ai.score }}/10</b> · Jonas troligen: {{ v.ai.jonas_gissning }} – {{ v.ai.summary }}</summary>
+        {% if v.ai.version == "film-granskare/2" %}
+        <details class="ai"><summary><b>Filmgranskning</b> · {{ v.ai.summary }}{% if v.ai.status != "done" %} · Ofullständig{% endif %}</summary>
+          {% if v.ai.reason %}<p>{{ v.ai.reason }}</p>{% endif %}
+          {% for f in v.ai.format %}
+          <h4>{{ f.format }} · {{ f.fil }}</h4>
+          {% if f.qa.saknas %}<p>QA saknas för det här formatet.</p>{% endif %}
+          {% for e in f.qa.fel %}<div><b>QA-fel</b> · {{ e }}</div>{% endfor %}
+          {% for e in f.fel %}<p>{{ e }}</p>{% endfor %}
+          {% for m in f.matningar %}<div>{% if m.niva == "risk" %}<b>Kontrollera</b>{% else %}{{ m.niva|capfirst }}{% endif %} · {{ m.prov }} · {{ m.text }}</div>{% endfor %}
+          {% if f.smak %}
+          <p><b>Mot uppdraget{% if f.har_smak %} och tidigare omdömen{% else %} (tidigare omdömen saknas){% endif %} · {{ f.smak.jonas_gissning }}</b> · {{ f.smak.summary }}<br>{{ f.smak.jonas_varfor }}</p>
+          {% for x in f.smak.upprepade_fel %}<div><b>Återkommer</b> · {{ x }}</div>{% endfor %}
+          {% for x in f.smak.rattat %}<div><b>Rättat</b> · {{ x }}</div>{% endfor %}
+          {% for x in f.smak.oklart %}<div><b>Oklart</b> · {{ x }}</div>{% endfor %}
+          {% for x in f.smak.rattningar %}<div><b>Förslag{% if x.tid %} · {{ x.tid }} s{% endif %}</b> · {{ x.fix }}</div>{% endfor %}
+          {% endif %}
+          {% if f.kreativ %}<details><summary>Kreativt omdöme utan facit · {{ f.kreativ.beslut }} · {{ f.kreativ.motiv }}</summary>
+            <p><b>Budskap</b> · {{ f.kreativ.budskap }}<br><b>Öppning</b> · {{ f.kreativ.krok }}<br>
+            <b>Berättelse</b> · {{ f.kreativ.berattelse }}<br><b>Trovärdighet</b> · {{ f.kreativ.trovardighet }}<br>
+            <b>Ljud</b> · {{ f.kreativ.ljud|default:"Ej bedömt" }}</p>
+            {% for x in f.kreativ.tveksamt %}<div>Oklart · {{ x }}</div>{% endfor %}
+            {% for x in f.kreativ.rattningar %}<div>{% if x.tid %}{{ x.tid }} s · {% endif %}{{ x.fix }}</div>{% endfor %}
+          </details>{% endif %}
+          {% endfor %}
+        </details>
+        {% elif v.ai.status == "done" %}<details class="ai"><summary><b>AI-granskning {{ v.ai.score }}/10</b> · Jonas troligen: {{ v.ai.jonas_gissning }} – {{ v.ai.summary }}</summary>
           <p class="muted">{{ v.ai.jonas_varfor }}</p>
           {% if v.ai.upprepade_fel %}<p><b>Upprepat:</b> {{ v.ai.upprepade_fel|join:"; " }}</p>{% endif %}
           {% if v.ai.rattningar %}<ul>{% for r in v.ai.rattningar %}<li>{% if r.tid %}<b>{{ r.tid }} s</b> {% endif %}{{ r.fix }}</li>{% endfor %}</ul>{% endif %}

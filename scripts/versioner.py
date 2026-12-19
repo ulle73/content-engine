@@ -53,11 +53,10 @@ def kontrollera(vmapp: Path) -> None:
         except ImportError as exc:  # numpy/Pillow saknas i den här pythonmiljön
             print(f"qa: hoppades över ({exc})")
         else:
-            film_dir = vmapp.parent.parent
             for f in meta["filer"]:
                 try:
                     data = qa_video.kor(vmapp / f["namn"], vmapp / "qa" / Path(f["namn"]).stem,
-                                        av=qa_video.avstangda(film_dir / "film.json"))
+                                        av=qa_video.avstangda(vmapp / "kalla" / "film.json"))
                     print(f"qa {f['namn']}: " + data["md"].splitlines()[2])
                 except Exception as exc:  # noqa: BLE001
                     print(f"qa {f['namn']}: misslyckades ({exc})")
