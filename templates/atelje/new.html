@@ -1,0 +1,44 @@
+{% url 'atelje_new' kind as create %}
+<section>
+<form method="post" action="{{ create }}" enctype="multipart/form-data" data-submit>{% csrf_token %}
+{% if kind == 'ide' %}
+<h2>Sex perspektiv på samma uppdrag</h2><p>Sex separata förslag. Varje deltagare granskar de fem andras idéer. De tre starkaste omarbetas till bildmanus.</p>
+<label>Vad vill du åstadkomma?<textarea name="brief" rows="5" maxlength="1500" minlength="8" required placeholder="Vem vill du nå, vad ska de göra och vad får vi lova?"></textarea></label>
+<p>Briefen skickas till den anslutna AI-tjänsten. Normalt 15 betalda anrop, fler vid omtag.</p>
+<button>Starta idétävling</button>
+{% elif kind == 'effekt' %}
+<h2>Lägg till en tagning</h2><p>Välj ett klipp på högst tre minuter. Spola till träffen och markera tidpunkten. Du får ett klipp med upp till två sekunders ansats och en fryst slutbild.</p>
+<div class="grid"><label>Namn<input name="title" required maxlength="70"></label><label>Kamerarörelse och vinkel<input name="camera" required maxlength="140" placeholder="Låg vinkel, följer bollen åt höger"></label>
+<label>Originalfilm<input type="file" name="video" accept="video/mp4,video/quicktime,video/webm" required data-media="take"></label><label>Separat ljud, valfritt<input type="file" name="audio" accept="audio/*" data-media="track"></label>
+<div><video controls id="take" hidden playsinline></video><button type="button" class="alt" data-mark="take" data-input="impact">Markera bildträff</button><label>Sekunder<input name="impact" type="number" step=".001" min="0" max="180" required></label></div>
+<div><audio id="track" hidden controls></audio><button type="button" class="alt" data-mark="track" data-input="beat">Markera ljudträff</button><label>Sekunder<input name="beat" type="number" step=".001" min="0" max="180" value="0"></label></div>
+<label>Bildens mitt vid start, % från vänster<input name="start" type="number" min="0" max="100" value="50" required></label>
+<label>Bildens mitt vid träffen, % från vänster<input name="end" type="number" min="0" max="100" value="50" required></label>
+<label>Frilagt motiv vid träffen, valfri PNG 1080 × 1920<input type="file" name="layer" accept="image/png"></label>
+<label>Inspelningskostnad, kr<input type="number" min="0" step=".01" name="cost"></label></div>
+<label class="inline"><input name="rights" required type="checkbox"> Jag får använda materialet i reklam.</label><button>Spara tagning</button>
+{% else %}
+{% if kind == "smak" %}<h2>Jämför 20 bildvarianter</h2><p>Samma foto och budskap med olika färg, textstorlek och placering.</p>
+<div class="grid"><label>Rubrik<input maxlength="60" required name="title"></label><label>Andra raden<input required maxlength="70" name="sub"></label></div>
+{% elif kind == 'lokal' %}<h2>Bygg en kampanj runt en bana</h2>
+<p>Fem foton från anslutna banor, en lokal annons, en presentation och en film i två format per köpväg.</p>
+<label>Ort i rubriken, valfritt<input name="area" maxlength="32" placeholder="Tomt använder banans region"></label>
+{% else %}<h2>Från fem kort till en sammanhängande film</h2><label>Berättelse<select name="story">{% for k,name in stories.items %}<option value="{{ k }}">{{ name }}</option>{% endfor %}</select></label>{% endif %}
+<label>{% if kind == 'lokal' %}Utgångsbanor · håll Ctrl för att välja flera{% else %}Utgångsbana{% endif %}
+<input type="search" data-filter placeholder="Sök på klubb eller region">
+<select name="club" required {% if kind == 'lokal' %}multiple size="5"{% endif %}>{% for c in catalog.clubs %}<option value="{{ c.slug }}">{{ c.name }} · {{ c.region }}</option>{% endfor %}</select></label>
+{% if kind != "smak" %}
+<div class="grid"><label>Radie i km, fågelvägen<input type="number" min="1" max="200" value="65" required name="km"></label>
+<label>Bildstil<select name="style"><option value="">Original</option>{% for s in styles %}<option value="{{ forloop.counter }}" {% if forloop.counter|stringformat:"s" == chosen %}selected{% endif %}>{{ s.look }} · {% if s.large %}stor{% else %}liten{% endif %} · {% if s.center %}centrerad{% else %}vänster{% endif %}</option>{% endfor %}</select></label>
+<label>Inledning<select name="effect"><option value="">Utan effekt</option>{% for e in effects %}<option value="{{ e.id }}">{{ e.title }}</option>{% endfor %}</select></label><label>Text vid träffen<input name="overlay" maxlength="22" placeholder="Om du väljer effekt"></label></div>
+<div class="bar"><label class="inline"><input type="checkbox" name="route" value="direkt" checked> Direktköp</label><label class="inline"><input type="checkbox" name="route" value="portal" {% if kind == 'lokal' %}checked{% endif %}> Förmånsportal</label></div>
+{% endif %}
+<button {% if not catalog %}disabled{% endif %}>{% if kind == 'smak' %}Skapa varianter{% else %}Skapa bildmanus{% endif %}</button>
+{% endif %}</form>
+{% if catalog or catalog_error %}<form class="bar" method="post" action="{{ create }}">{% csrf_token %}<p>{% if catalog %}{{ catalog.clubs|length }} av {{ catalog.count }} banor med matchat foto och läge · {{ catalog.updated|slice:":10" }}{% else %}Kunde inte läsa banregistret.{% endif %}</p><button class="link" name="action" value="refresh">Uppdatera register</button></form>{% endif %}
+</section>
+{% if kind == 'smak' %}<section><h2>Jämför samma ögonblick i två filmversioner</h2><form method="post" action="{{ create }}" data-submit>{% csrf_token %}
+<label>Arkivfilm<select required name="film">{% for f in films %}<option value="{{ f.film }}">{{ f.film }} · {{ f.antal }} versioner</option>{% endfor %}</select></label>
+<div class="grid">{% for n in "12" %}<div><label>Versionsnummer<input type="number" min="1" value="{{ n }}" name="v{{ n }}" required></label><label>Starttid i sekunder<input type="number" step=".01" min="0" value="0" name="s{{ n }}" required></label>
+<label class="inline"><input type="checkbox" name="labels{{ n }}" value="humor"> Humor</label><label class="inline"><input type="checkbox" name="labels{{ n }}" value="voice"> Berättarröst</label><label class="inline"><input type="checkbox" name="labels{{ n }}" value="real"> Praktisk effekt</label></div>{% endfor %}</div>
+<label>Längd i sekunder<input type="number" name="duration" min="1" max="12" value="3" required></label><button>Jämför filmklipp</button></form></section>{% endif %}

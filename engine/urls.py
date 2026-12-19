@@ -12,6 +12,7 @@ from .onboarding import SignInView, setup
 from .performance_views import performance
 from .review import views as review_views
 from . import version_views
+from .atelje import views as atelje
 
 engine_urls = [
     path("annonser/", ad_views.ad_list, name="ad_list"),
@@ -128,6 +129,13 @@ urlpatterns = [
     path("webhooks/higgsfield/", media_views.higgsfield_webhook, name="higgsfield_webhook"),
     path("webhooks/discord/", review_views.discord_interaction, name="engine_review_discord"),
     path("review/v/<str:token>/", review_views.video, name="engine_review_video"),
+    path("atelje/", atelje.home, name="atelje"),
+    path("atelje/jobb/<slug:key>/", atelje.home, name="atelje_job"),
+    path("atelje/fil/<slug:key>/<path:name>", atelje.asset, name="atelje_asset"),
+    path("atelje/svept/<slug:key>/<slug:route>/", atelje.swipe, name="atelje_swipe"),
+    path("atelje/<slug:kind>/", atelje.home, name="atelje_kind"),
+    path("atelje/<slug:kind>/ny/", atelje.action, name="atelje_new"),
+    path("atelje/<slug:kind>/<slug:key>/", atelje.action, name="atelje_action"),
     path("versioner/", version_views.lista, name="versioner"),
     path("versioner/samla/", version_views.samla, name="versioner_samla"),
     path("versioner/<slug:film>/", version_views.film, name="versioner_film"),

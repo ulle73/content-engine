@@ -1,0 +1,15 @@
+<div class="grid"><video controls playsinline src="{% url 'atelje_asset' job.id 'klipp.mp4' %}"></video><div>
+<h3>{{ job.data.camera }}</h3><p>{{ job.data.source }}</p>
+<p>Träff {{ job.result.impact }} s i originalet · {{ job.result.onset }} s i klippet · bildruta {{ job.result.frame30 }} vid 30 bilder/s, räknat från noll.</p>
+<p><a href="{% url 'atelje_asset' job.id 'traff.png' %}" download>Frysbild</a> · <a href="{% url 'atelje_asset' job.id 'tajming.json' %}">Tajming och kamera</a></p>
+{% if job.result.sound %}<audio controls src="{% url 'atelje_asset' job.id 'ljud.wav' %}"></audio><p><a download href="{% url 'atelje_asset' job.id 'ljud.wav' %}">Synkroniserat ljud</a></p>{% else %}<p>Klippet saknar ljud.</p>{% endif %}
+{% if job.result.layer %}<p><a href="{% url 'atelje_asset' job.id 'motiv.png' %}" download>Frilagt motiv med transparens</a></p>{% endif %}
+<form method="post" action="{{ submit }}">{% csrf_token %}
+{% if approved %}<p>Kan användas i nya filmer.</p><button class="alt" name="choice" value="nej">Ta ur bruk</button>
+{% else %}<button name="choice" value="ja">Godkänn för återanvändning</button>{% endif %}</form></div></div>
+<details><summary>Frilägg motivet för grafik och 3D</summary>
+<p>Klicka längs motivets kontur på bilden. Sista punkten kopplas till den första.</p>
+<form method="post" action="{{ submit }}">{% csrf_token %}
+<canvas width="1080" height="1920" data-mask="{% url 'atelje_asset' job.id 'traff.png' %}"></canvas>
+<input type="hidden" name="polygon"><button type="button" class="alt" data-undo>Ångra punkt</button>
+<button name="action" value="mask">Spara friläggning</button></form></details>

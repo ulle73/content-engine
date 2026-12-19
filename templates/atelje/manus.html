@@ -1,0 +1,29 @@
+<p>{% for c in job.result.courses %}{{ c.name }}{% if not forloop.last %} · {% endif %}{% endfor %}</p>
+{% if job.data.effect %}<details><summary>Se inledningen med effekt</summary><video controls src="{% url 'atelje_asset' job.id 'intro.mp4' %}"></video></details>{% endif %}
+{% for r in routes %}
+<article><h2>{{ r.label }}</h2>
+<a href="{% url 'atelje_asset' job.id r.key|add:'/bildmanus.jpg' %}"><img src="{% url 'atelje_asset' job.id r.key|add:'/bildmanus.jpg' %}" alt="Fem kort i följd"></a>
+{% if r.key == 'portal' %}<a href="{% url 'atelje_asset' job.id 'portal/slut.jpg' %}">Filmens avslutning med partnerloggor</a>{% endif %}
+{% if kind == 'lokal' %}<div class="bar"><a href="{% url 'atelje_asset' job.id r.key|add:'/annons-9x16.jpg' %}">Annons 9:16</a><a href="{% url 'atelje_asset' job.id r.key|add:'/annons-4x5.jpg' %}">Annons 4:5</a><a href="{% url 'atelje_asset' job.id r.key|add:'/banor.pdf' %}">Presentation i PDF</a></div>{% endif %}
+<details><summary>Provsvep korten</summary>
+<div class="swipe" data-swipe="{% url 'atelje_swipe' job.id r.key %}" tabindex="0">{% for n in "12345" %}<img loading="lazy" src="{% url 'atelje_asset' job.id r.key|add:'/kort-'|add:n|add:'.jpg' %}" alt="Kort {{ n }} av 5">{% endfor %}</div>
+<div class="bar"><button type="button" class="alt" data-turn="-1">Föregående</button><button type="button" class="alt" data-turn="1">Nästa kort</button></div>
+<p>Lokala provvisningar som nått respektive kort · {{ r.reached|join:" / " }}. Visar bara aktivitet här i Ateljén.</p></details>
+<details><summary>Filmens texter</summary>{% for line in r.copy %}<p>{{ line|join:" · " }}</p>{% endfor %}</details>
+{% if r.slug %}
+{% if r.review.kontroll %}<p role="alert">{{ r.review.kontroll }}</p>{% endif %}
+{% if r.review.ai %}<p>{{ r.review.ai }}</p>{% endif %}
+<div class="bar"><a href="{% url 'versioner_film' r.slug %}">Film och granskarens omdöme ↗</a><a class="button" href="{% url 'atelje_asset' job.id r.key|add:'/leverans.zip' %}">Hämta hela paketet</a></div>
+<details><summary>Jämför med en nationell annons</summary>
+{% if r.outcome %}<p>{{ r.outcome.goal }} · {{ r.outcome.audience }} · {{ r.outcome.period }}</p>
+<p>Kostnad per handling i kronor · denna {{ r.outcome.variant.cpa|default_if_none:"saknar handlingar" }} · nationell {{ r.outcome.control.cpa|default_if_none:"saknar handlingar" }}</p>{% endif %}
+<form method="post" action="{{ submit }}">{% csrf_token %}<input type="hidden" name="route" value="{{ r.key }}">
+<p>Använd samma område, period, mål och erbjudande med jämförbara budgetar. Uppgifterna ersätter föregående jämförelse.</p>
+<label>Handling<input name="goal" value="{{ r.outcome.goal }}" required></label><label>Område, målgrupp och erbjudande<input name="audience" value="{{ r.outcome.audience }}" required></label><label>Period<input name="period" value="{{ r.outcome.period }}" required></label>
+<div class="grid"><label>Denna annons, kr<input name="variant" type="number" step=".01" min=".01" required></label><label>Antal handlingar<input name="variantCount" type="number" min="0" required></label>
+<label>Nationell, kr<input name="control" type="number" step=".01" min=".01" required></label><label>Antal handlingar<input name="controlCount" type="number" min="0" required></label></div>
+<button name="action" value="result">Spara jämförelse</button></form></details>{% endif %}</article>{% endfor %}
+{% if not job.exports %}<form action="{{ submit }}" method="post">{% csrf_token %}
+<label>Utsnitt i sista bilden · från vänster till höger<input type="range" min="0" max="100" step="1" name="focus" value="{{ focus }}"></label><button name="action" value="reframe" class="alt">Skapa nytt bildmanus med utsnittet</button></form>
+<p>Kontrollera banorna, bilderna och budskapet för varje köpväg. Godkännandet startar export i 9:16 och 4:5 samt automatisk filmgranskning.</p>
+<form action="{{ submit }}" method="post" data-submit>{% csrf_token %}<input type="hidden" name="action" value="export"><button>Godkänn bildmanus och skapa filmer</button></form>{% endif %}
