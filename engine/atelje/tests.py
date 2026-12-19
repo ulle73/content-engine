@@ -198,3 +198,62 @@ class StudioTests(SimpleTestCase):
             req.user = self.owner
             views.swipe(req, "demo", "direkt")
         self.assertEqual(list(taste.selections("svep").values()), ["4"])
+
+    def test_openly_ranked_designs_are_not_blind_trials(self):
+        def items(prefix):
+            return [{"hash": str(prefix) + str(n), "features": [n] + [0] * (len(taste.FEATURES) - 1)} for n in (0, 1)]
+
+        initial = items("a")
+        taste.vote(taste.pair(initial)["id"], "a", initial)
+        shown = items("b")
+        pair = taste.pair(shown)
+        taste.reveal(shown)
+        taste.vote(pair["id"], "b", shown)
+        self.assertEqual(taste.stats()["eligible"], 1)
+        self.assertEqual(taste.stats()["choices"], 2)
+
+    def test_result_from_chat_no_division_by_zero(self):
+        jobs.path("demo").mkdir(parents=True)
+        jobs.store(dict(id="demo", kind="lokal", status="klar", result={"routes": {"direkt": []}}, exports=["one"]))
+        args = atelje.parser().parse_args(
+            [
+                "utfall",
+                "demo",
+                "direkt",
+                "--goal",
+                "köp",
+                "--audience",
+                "samma område",
+                "--period",
+                "vecka 4",
+                "--variant",
+                "500",
+                "--variantCount",
+                "0",
+                "--control",
+                "480",
+                "--controlCount",
+                "10",
+            ]
+        )
+        result = atelje.run(args)
+        self.assertIsNone(result["variant"]["cpa"])
+        self.assertEqual(result["control"]["cpa"], 48)
+        self.assertTrue(taste.selections("utfall").get("demo-direkt"))
+
+    def test_approval_is_required_per_job_and_effect(self):
+        self.clubs()
+        with self.assertRaises(ValueError):
+            atelje.create("lokal", {"club": ["klubb-0"], "km": 10, "effect": "../unsafe"})
+        self.assertFalse((self.work / "gk-atelje").exists())
+        self.assertFalse(taste.selections("effekt"))
+
+    def test_all_story_stages_produce_distinct_art(self):
+        images = [Image.new("RGB", (1370, 1920), "green")]
+        for kind in ("slag", "skap", "tee"):
+            previous = None
+            for i in range(5):
+                stage = art.scene(kind, i, images).resize((108, 192)).tobytes()
+                if kind != "skap" or i != 4:
+                    self.assertNotEqual(stage, previous)
+                previous = stage

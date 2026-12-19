@@ -15,7 +15,7 @@ from django.views.decorators.http import require_GET, require_POST
 
 from . import jobs, local
 from .local import va
-from .orders import field, new, number
+from .orders import new, number, record_result
 
 
 def owner(view):
@@ -180,14 +180,7 @@ def action(request, kind, key=None):
                 item = key + "-" + str(number(p, "index", 1, 3, True)) if kind == "ide" else key
                 taste.choose(kind, item, p["choice"])
             elif act == "result" and kind in ("lokal", "svep") and p.get("route") in job["result"]["routes"]:
-                outcome = dict(
-                    goal=field(p, "goal", 80), audience=field(p, "audience", 150), period=field(p, "period", 80)
-                )
-                for group in ("variant", "control"):
-                    spend = number(p, group, 0.01, 10**8)
-                    count = number(p, group + "Count", 0, 10**9, True)
-                    outcome[group] = dict(spend=spend, count=count, cpa=round(spend / count, 2) if count else None)
-                taste.choose("utfall", key + "-" + p["route"], json.dumps(outcome))
+                record_result(job, p)
             else:
                 raise ValueError("Ogiltigt val.")
     except (ValueError, OSError, local.httpx.HTTPError) as exc:

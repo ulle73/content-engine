@@ -4,6 +4,7 @@ import re
 import shutil
 import subprocess
 import zipfile
+from tempfile import TemporaryDirectory
 
 from . import effects
 from .local import directory, read, root, save, va
@@ -50,8 +51,25 @@ def render(folder, intro_path=None):
     end = va.REPO / "library/templates/golfkuponger-portal-slut/ut"
     duration = frames / 30 + (4.5 if portal else 0)
     x = "+".join(f"540*(1-cos(PI*clip((n-{t - 24})/24,0,1)))" for t in offsets[1:])
+    scene = read(folder / "scen.json")
+    kind = scene["story"]
+    focus = scene.get("focus", 0.48)
+    if kind in ("slag", "skap", "tee"):
+        start = 0 if focus > 0.35 else 1
+        x = f"(iw-ow)*({start}+({focus - start})*n/{frames - 1})"
+        if kind == "slag":
+            # Keep the tracer attached to the landscape before moving the camera.
+            move = f"clip((n-{offsets[2]})/{frames - 1 - offsets[2]},0,1)"
+            x = f"(iw-ow)*({start}+({focus - start})*(1-cos(PI*{move}))/2)"
+    camera = f"loop=loop={frames - 1}:size=1:start=0,settb=1/30,setpts=N,crop=1080:1920:'{x}':0:exact=1"
+    if kind == "gissa":
+        camera = (
+            f"crop=1080:1920:'(iw-ow)*{focus}':0,"
+            f"zoompan=z='1+3.5*pow(1-on/{frames},2)':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':"
+            f"d={frames}:s=1080x1920:fps=30"
+        )
     graph = (
-        f"[0:v]loop=loop={frames - 1}:size=1:start=0,settb=1/30,setpts=N,crop=1080:1920:'{x}':0,"
+        f"[0:v]{camera},"
         f"setsar=1,format=yuv420p[land];[1:a]atrim=duration={duration},asetpts=PTS-STARTPTS,"
         f"aresample=48000,aformat=channel_layouts=stereo,afade=in:d=0.18,afade=out:st={duration - 0.6}:d=0.6[nature];"
     )
@@ -84,16 +102,44 @@ def render(folder, intro_path=None):
         )
     else:
         graph += "[base]null[out];"
-    if read(folder / "scen.json")["story"] == "slag":
-        # Orbit above the text, then exit frame. No invented contact point on a photographed hole.
-        idx = 7 + int(bool(intro_path)) + 2 * int(portal)
-        args += ["-i", folder / "boll.png", "-i", va.REPO / "library/sounds/files/golftraff_pixabay-94167.mp3"]
-        takeoff = 0.55
-        travel = 4.65
-        t = f"clip((t-{takeoff})/{travel},0,1)"
+    idx = 7 + int(bool(intro_path)) + 2 * int(portal)
+    if kind == "skap":
+        args += ["-i", folder / "dorrar.png"]
+        distance = "+".join(
+            f"{dx}*(1-cos(PI*clip((n-{t - 24})/24,0,1)))/2" for t, dx in zip(offsets[1:4], (130, 190, 224))
+        )
         graph += (
-            f"[land][{idx}:v]overlay=x='135+1030*({t})':y='1360-980*sin(PI*pow({t},0.6))':"
-            f"enable='lt(t,{takeoff + travel})'[v];"
+            f"[{idx}:v]split[dl][dr];[dl]crop=540:1920:0:0[left];[dr]crop=540:1920:540:0[right];"
+            f"[land][left]overlay=x='-({distance})'[half];[half][right]overlay=x='540+{distance}'[v];"
+            "[nature]anull[a];"
+        )
+    elif kind == "tee":
+        last = "land"
+        for i in range(4):
+            args += ["-framerate", 30, "-i", folder / f"tangenter-{i}.png"]
+            end_frame = offsets[i + 1]
+            graph += (
+                f"[{idx + i}:v]format=rgba,loop=loop={end_frame - 1}:size=1:start=0,settb=1/30,setpts=N,"
+                f"fade=out:s={end_frame - 22}:n=21:alpha=1[keys{i}];"
+                f"[{last}][keys{i}]overlay=eof_action=pass:repeatlast=0[k{i}];"
+            )
+            last = f"k{i}"
+        graph += "[k3]null[v];[nature]anull[a];"
+    elif kind == "slag":
+        from PIL import Image
+
+        from .art import tracer
+
+        with TemporaryDirectory(dir=folder) as temp:
+            for n in range(offsets[2]):
+                frame = Image.new("RGBA", (1080, 660))
+                tracer(frame, min(1, max(0, (n - 17) / 150)), offset=290)
+                frame.save(f"{temp}/{n:04}.png", compress_level=1)
+            effects.ff("-framerate", 30, "-i", f"{temp}/%04d.png", "-c:v", "png", folder / "slag.mov")
+        args += ["-i", folder / "slag.mov", "-i", va.REPO / "library/sounds/files/golftraff_pixabay-94167.mp3"]
+        graph += (
+            f"[{idx}:v]format=rgba,fade=out:s={offsets[2] - 22}:n=21:alpha=1[ball];"
+            "[land][ball]overlay=y=290:eof_action=pass:repeatlast=0[v];"
             f"[{idx + 1}:a]adelay=447:all=1,volume=0.33[shot];"
             "[nature][shot]amix=inputs=2:duration=first:normalize=0[a];"
         )

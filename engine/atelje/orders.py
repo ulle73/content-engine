@@ -98,3 +98,20 @@ def new(kind, p, files):
         key = jobs.create(kind, art.STORIES[story] + " · " + clubs[slug]["name"], dict(data, club=slug, area=area))
         keys.append(key)
     return keys
+
+
+def record_result(job, p):
+    import json
+
+    from . import taste
+
+    if not job.get("exports") or p.get("route") not in job["result"]["routes"]:
+        raise ValueError("Välj en exporterad kampanj och rätt köpväg.")
+    key = job["id"]
+    outcome = dict(goal=field(p, "goal", 80), audience=field(p, "audience", 150), period=field(p, "period", 80))
+    for group in ("variant", "control"):
+        spend = number(p, group, 0.01, 10**8)
+        count = number(p, group + "Count", 0, 10**9, True)
+        outcome[group] = dict(spend=spend, count=count, cpa=round(spend / count, 2) if count else None)
+    taste.choose("utfall", key + "-" + p["route"], json.dumps(outcome))
+    return outcome

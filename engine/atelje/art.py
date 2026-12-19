@@ -24,8 +24,10 @@ CTA = {"direkt": "Köp golfsaldo på golfkuponger.se", "portal": "Sök efter Gol
 
 @lru_cache(maxsize=160)
 def font(size, serif=False):
-    file = va.WORK / (
-        "gk-humor-01/src/assets/fonts/InstrumentSerif.ttf" if serif else "gk-arsskifte/src/assets/fonts/Inter-Bold.ttf"
+    file = va.REPO / (
+        ".claude/skills/persa-short-editing/assets/fonts/InstrumentSerif.ttf"
+        if serif
+        else "engine/ad_studio/fonts/Inter-Bold.ttf"
     )
     return ImageFont.truetype(str(file), size)
 
@@ -46,8 +48,8 @@ def lines(text, size, width, maxlines=2, serif=False):
 
 def shade(img, y, amount):
     a = np.interp(np.arange(H), [0, y - 500, y, y + 450, H], [0.01, 0.06, amount, 0.19, 0.06])
-    mask = Image.fromarray((255 * a[:, None]).astype("uint8")).resize((W, H))
-    return Image.composite(Image.new("RGB", (W, H), "#001f19"), img, mask)
+    mask = Image.fromarray((255 * a[:, None]).astype("uint8")).resize(img.size)
+    return Image.composite(Image.new("RGB", img.size, "#001f19"), img, mask)
 
 
 def style_photo(photo, look):
@@ -62,7 +64,7 @@ def style_photo(photo, look):
     return photo.copy()
 
 
-def caption(photo, kicker, headline, sub, style=None, number=None, logo=True, layer=None):
+def caption(photo, kicker, headline, sub, style=None, number=None, logo=True, layer=None, shot=False):
     style = style or {"look": "Natur", "large": True, "center": True}
     img = style_photo(photo, style["look"])
     center = style["center"]
@@ -71,13 +73,13 @@ def caption(photo, kicker, headline, sub, style=None, number=None, logo=True, la
     face, title = lines(headline, (146 if serif else 118) if style["large"] else (100 if serif else 84), 760, 2, serif)
     body, desc = lines(sub, 43, 760)
     label, intro = lines(kicker.upper(), 32, 760, 1)
-    y = 905 - (len(title) * int(face.size * 1.1) + len(desc) * 53 + 85) // 2
-    img = shade(img, 895, 0.82)
+    y = (1150 if shot else 905) - (len(title) * int(face.size * 1.1) + len(desc) * 53 + 85) // 2
+    img = shade(img, 1150 if shot else 895, 0.82)
     if layer:
         img = Image.new("RGBA", (W, H))
     pen = ImageDraw.Draw(img)
     pen.text((x, y), intro[0], GOLD, font=label, anchor=anchor)
-    y += 65
+    y += 74
     for line in title:
         pen.text((x, y), line, "white", font=face, anchor=anchor)
         y += int(face.size * 1.11)
@@ -85,12 +87,12 @@ def caption(photo, kicker, headline, sub, style=None, number=None, logo=True, la
     for line in desc:
         pen.text((x, y), line, "white", font=body, anchor=anchor)
         y += 54
-    if y > 1250:
+    if y > (1470 if shot else 1250):
         raise ValueError("Textblocket är för högt för Reels.")
     if number:
         pen.text((950, 456), number, "white", font=font(31), anchor="rt", stroke_width=2, stroke_fill=INK)
     if logo:
-        with Image.open(va.WORK / "gk-panorama/assets/logo-final.png") as mark:
+        with Image.open(va.REPO / "library/templates/golfkuponger-portal-slut/src/assets/logo-final.png") as mark:
             mark = mark.convert("RGBA")
             mark.thumbnail((154, 150), Image.Resampling.LANCZOS)
             xx = (W - mark.width) // 2 if center else 158
@@ -183,6 +185,42 @@ def story(kind, places, route, area):
     raise ValueError("Välj en berättelse.")
 
 
+@lru_cache(maxsize=1)
+def golf_ball():
+    """Shade a white sphere with staggered rows of dimples and a soft rim."""
+    y, x = np.mgrid[-1:1:384j, -1:1:384j]
+    radius = x * x + y * y
+    z = np.sqrt(np.clip(1 - radius, 0, 1))
+    lat = np.arcsin(y)
+    lon = np.arctan2(x, z)
+    row = np.round(lat * 6)
+    count = np.maximum(3, np.round(38 * np.cos(row / 6)))
+    u = (lon * count / (2 * np.pi) + row / 2 + 0.5) % 1 - 0.5
+    v = lat * 6 - row
+    d = np.clip(1 - (u * u + v * v) * 5, 0, 1)
+    light = np.clip((-0.48 * x - 0.64 * y + 0.60 * z) * 0.53 + 0.60 + d * (u + v) * 0.38, 0, 1)
+    rgb = np.clip(255 * light[..., None] + [0, 2, 6], 0, 255)
+    return Image.fromarray(np.dstack((rgb, 255 * np.clip(128 * (1 - radius), 0, 1))).astype("uint8"))
+
+
+def tracer(image, t, offset=0):
+    """Project a parabolic shot into the camera, with a gold tracer like a TV replay."""
+    draw = ImageDraw.Draw(image)
+
+    def position(time):
+        # z grows with distance. Both size and apparent velocity drop as the ball recedes.
+        depth = 1 + 4 * time
+        return round(126 + 806 * time * 5 / depth), round(868 - 5440 * time * (1 - time) / depth) - offset
+
+    points = [position(k / 300) for k in range(int(t * 300) + 1)] + [position(t)]
+    draw.line(points, fill="#223127", width=9, joint="curve")
+    draw.line(points, fill="#ffdb91", width=5, joint="curve")
+    x, y = points[-1]
+    size = round(100 / (1 + 8 * t))
+    ball = golf_ball().resize((size, size), Image.Resampling.LANCZOS)
+    image.paste(ball, (x - size // 2, y - size // 2), ball)
+
+
 def scene(kind, i, photos, focus=0.48):
     if i == 4:
         return ImageOps.fit(photos[-1], (W, H), Image.Resampling.LANCZOS, centering=(focus, 0.5))
@@ -201,19 +239,7 @@ def scene(kind, i, photos, focus=0.48):
     img = panorama.crop((offset, 0, offset + W, H))
     draw = ImageDraw.Draw(img)
     if kind == "slag":
-        progress = [0.02, 0.30, 0.58, 0.96, 1][i]
-
-        def position(t):
-            return 130 + int(820 * t), 1440 - int(900 * 4 * t * (1 - t))
-
-        if i < 4:
-            for k in range(0, int(progress * 150), 2):
-                draw.line([position(k / 150), position((k + 1) / 150)], "#ffdb91", width=5)
-            x, y = position(progress)
-            draw.ellipse((x - 30, y - 30, x + 30, y + 30), "white", outline="#d5ddda", width=2)
-            for dx in (-11, 0, 11):
-                for dy in (-11, 0, 11):
-                    draw.ellipse((x + dx, y + dy, x + dx + 4, y + dy + 4), "#d5ddda")
+        tracer(img, [0, 0.16, 0.48, 0.96][i])
     if kind == "skap" and i < 3:
         gap = [0, 130, 320][i]
         for x in [-gap, W // 2 + gap]:
@@ -244,7 +270,14 @@ def panels(folder, kind, courses, route, area, style=None, focus=0.48):
     for i, img in enumerate(originals):
         img.crop((0, 285, W, 1635)).save(clean / f"kort-{i + 1}.jpg", quality=96)
     frames = [
-        caption(photo, *copy, style=style, number=f"{i + 1} / {len(captions)}")
+        caption(
+            photo,
+            *copy,
+            style=style,
+            number=f"{i + 1} / {len(captions)}",
+            shot=kind == "slag" and i < 4,
+            logo=kind != "slag" or i == 4,
+        )
         for i, (photo, copy) in enumerate(zip(originals, captions))
     ]
     width = W * len(frames)
@@ -263,20 +296,6 @@ def panels(folder, kind, courses, route, area, style=None, focus=0.48):
         card.save(folder / f"kort-{i + 1}.jpg", quality=97, subsampling=0)
     # Keep copy locked to the screen during camera moves. Film has no swipe prompts.
     backgrounds = [shade(style_photo(img, (style or {}).get("look", "Natur")), 895, 0.82) for img in originals]
-    if kind == "slag":
-        # In the film a single moving ball follows the shot. Printed cards show successive positions.
-        for i in range(4):
-            bg = scene("bana", i, photos)
-            backgrounds[i] = shade(style_photo(bg, (style or {}).get("look", "Natur")), 895, 0.82)
-        ball = Image.new("RGBA", (84, 84))
-        draw = ImageDraw.Draw(ball)
-        draw.ellipse((2, 2, 81, 81), fill="#d1d9d4", outline="#486259", width=2)
-        draw.ellipse((4, 4, 77, 76), fill="white")
-        for y in range(14, 77, 9):
-            for x in range(11 + (y % 2) * 5, 76, 10):
-                if (x - 42) ** 2 + (y - 42) ** 2 < 31**2:
-                    draw.ellipse((x, y, x + 4, y + 4), fill="#d0d9d4")
-        ball.save(folder / "boll.png")
     read_lengths, film_copy = [], []
     for i, (bg, copy) in enumerate(zip(backgrounds, captions)):
         label, title, body = copy
@@ -284,27 +303,38 @@ def panels(folder, kind, courses, route, area, style=None, focus=0.48):
             body = {
                 "slag": "Följ bollen.",
                 "helg": "Tre förslag till helgen.",
-                "gissa": "En detalj i taget.",
+                "gissa": "En detalj i taget." if i == 0 else "Strax får du svaret.",
                 "lokal": "Fem banor i närheten.",
-                "skap": "Vad finns där inne?",
-                "tee": "Ut från kontoret.",
+                "skap": "Vad finns där inne?" if i == 0 else "Öppna lite till.",
+                "tee": "Ut från kontoret." if i == 0 else "Snart är du ute.",
             }[kind]
         if kind == "slag":
             label, title, body = [
                 (courses[0]["name"], "Slå slaget.", "Var tror du den landar?"),
-                ("I luften", "Håller den linjen?", "Följ bollen."),
-                ("Din gissning", "Green eller vatten?", "Hur hade du spelat hålet?"),
+                ("I luften", "Rakt fram?", "Håll ögonen på bollen."),
+                ("Efter slaget", "Såg du den?", "Hur hade du spelat hålet?"),
                 ("Din tur", "Prova själv.", "Ta med en golfkompis."),
                 (label, title, body),
             ][i]
         if route == "portal" and i == 4:
             body = "Använd ditt friskvårdsbidrag till golf."
         film_copy.append((label, title, body))
-        read_lengths.append(caption(originals[i], label, title, body, style, layer=folder / f"text-{i}.png"))
+        read_lengths.append(
+            caption(
+                originals[i],
+                label,
+                title,
+                body,
+                style,
+                logo=kind != "slag" or i >= 2,
+                shot=kind == "slag" and i < 2,
+                layer=folder / f"text-{i}.png",
+            )
+        )
     from .local import save
 
     save(folder / "lasning.json", read_lengths)
-    save(folder / "scen.json", {"story": kind})
+    save(folder / "scen.json", {"story": kind, "focus": focus})
     if route == "portal":
         from .effects import ff
 
@@ -319,6 +349,25 @@ def panels(folder, kind, courses, route, area, style=None, focus=0.48):
         left = backgrounds[i - 1].crop((W - 88, 0, W, H)).resize((176, H))
         right = backgrounds[i].crop((0, 0, 88, H)).resize((176, H))
         world.paste(Image.composite(right, left, fade), (x - 88, 0))
+    if kind in ("slag", "skap", "tee", "gissa"):
+        # Never tile overlapping crops from the same photo in a moving shot.
+        source = photos[0]
+        span = int(min(W * 5, max(W, H * source.width / source.height))) // 2 * 2
+        world = ImageOps.fit(source, (span, H), Image.Resampling.LANCZOS)
+        world = shade(style_photo(world, (style or {}).get("look", "Natur")), 1030 if kind == "slag" else 895, 0.82)
+        blank = Image.new("RGBA", (W, H))
+        if kind == "skap":
+            scene(kind, 0, [blank]).save(folder / "dorrar.png")
+        if kind == "tee":
+            prev = blank
+            for i in reversed(range(4)):
+                current = scene(kind, i, [blank])
+                part = current.copy()
+                part.paste((0, 0, 0, 0), mask=prev.getchannel("A"))
+                shaded = shade(part.convert("RGB"), 895, 0.92)
+                shaded.putalpha(part.getchannel("A"))
+                shaded.save(folder / f"tangenter-{i}.png")
+                prev = current
     world.save(folder / "panorama.jpg", quality=97, subsampling=0)
     contact(frames, folder / "bildmanus.jpg", width=350)
     if kind == "lokal":

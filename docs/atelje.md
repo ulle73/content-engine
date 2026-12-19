@@ -32,7 +32,9 @@ Samma underlag och beslut används i den lokala ägarvyn `/atelje/` i Content En
   Efter att Jonas godkänt just det bildmanuset kör `atelje export ID --godkant-bildmanus`.
   Kontrollera filerna och omdömena i den returnerade versionen. Originalen ligger i
   `work/<film>/resultat/` och en zip per köpväg i jobbets mapp. Inget skickas till Meta.
-  Lokal svepstatistik avser provvisningar. Registrera jämförbara annonsutfall i arbetsytan.
+  Lokal svepstatistik avser provvisningar. Registrera jämförbara annonsutfall i arbetsytan eller
+  via `atelje utfall ID direkt --goal "köp" --audience "område och erbjudande" --period "datum" --variant KR --variantCount ANTAL --control KR --controlCount ANTAL`
+  med faktiska kostnader och antal för varianten respektive den nationella annonsen.
 
 ### Kreativa val
 
@@ -52,7 +54,9 @@ Samma underlag och beslut används i den lokala ägarvyn `/atelje/` i Content En
 - ”Lägg till min tagning” → `atelje effekt --video FIL --namn "Putt" --kamera "Följer åt höger" --traff 1.8 --start 30 --slut 62 --anvandningsratt`.
   Ange separat inspelning med `--ljud WAV --ljudtraff 0.3`, frilagd PNG med `--lager PNG`
   och känd kostnad i kronor med `--kostnad 300`. Använd material med reklamrätt.
-  Visa klippet. Efter Jonas ja, `atelje val ID ja`. Välj med `--effekt ID --text "Där satt den!"`
+  Visa klippet. För att frilägga en del av frysbilden går det också att ange konturen med
+  `atelje frilagg ID '[[0.2,0.3],[0.8,0.3],[0.6,0.8]]'` med x och y som andelar av bilden.
+  Efter Jonas ja, `atelje val ID ja`. Välj med `--effekt ID --text "Där satt den!"`
   till lokal eller svep. Till egen film eller 3D finns klipp, frysbild, eventuellt motiv
   och ljud samt `tajming.json` i effektmappen. `atelje val ID nej` tar effekten ur bruk.
 

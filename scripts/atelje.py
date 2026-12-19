@@ -72,6 +72,14 @@ def parser():
         if action == "val":
             cmd.add_argument("choice", choices=["a", "b", "skip", "ja", "nej", "stil"])
             cmd.add_argument("--nummer", type=int, help="Visat parnummer, finalist 1–3 eller stil 1–20.")
+    outcome = sub.add_parser("utfall", help="Registrera jämförelse mot nationell annons")
+    outcome.add_argument("id")
+    outcome.add_argument("route", choices=("direkt", "portal"))
+    for name in ("goal", "audience", "period", "variant", "variantCount", "control", "controlCount"):
+        outcome.add_argument("--" + name, required=True)
+    mask = sub.add_parser("frilagg", help="Frilägg motiv på fryst bild med normaliserade xy-punkter")
+    mask.add_argument("id")
+    mask.add_argument("points")
     return cli
 
 
@@ -93,7 +101,7 @@ def plan(brief):
             if j["kind"] == "effekt" and picked.get(j["id"]) == "ja"
         ],
         "valda_ideer": [
-            row["final"]["titel"]
+            {"id": j["id"], "nummer": i, "titel": row["final"]["titel"], "premiss": row["final"]["premiss"]}
             for j in all_jobs
             if j["kind"] == "ide" and j.get("result")
             for i, row in enumerate(j["result"]["ranking"][:3], 1)
@@ -219,6 +227,18 @@ def run(args):
             keys = create(action, vars(args).copy())
         return [show(k) for k in keys] if isinstance(keys, list) else show(keys)
     j = jobs.get(args.id)
+    if action == "utfall":
+        return orders.record_result(j, vars(args))
+    if action == "frilagg":
+        from engine.atelje.effects import cutout
+
+        if j["kind"] != "effekt" or j["status"] != "klar":
+            raise ValueError("Välj en färdig tagning.")
+        folder = jobs.path(args.id)
+        cutout(folder, json.loads(args.points))
+        j["result"]["layer"] = True
+        jobs.store(j)
+        return {"motiv": str(folder / "motiv.png")}
     if action == "val":
         if j["status"] != "klar":
             raise ValueError("Uppdraget är inte klart.")
