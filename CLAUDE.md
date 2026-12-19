@@ -7,6 +7,12 @@ färdiga, snygga mallar och effekter och utgår från dem. Stilen är fri – br
 utgångsläge. Fakta i reklam kommer från faktabanken (`skills/golfkuponger-friskvard`).
 Arbetsfiler och renderingar läggs i `work/` (gitignorerat).
 
+**Ateljén i chatten (Claude och Codex).** Vid nytt Golfkuponger-material, kör
+`.venv/Scripts/python.exe scripts/atelje.py plan "<beställningen>"` i studioflödet. Använd smakprofilen,
+valda idéer och godkända tagningar i arbetet. [Chattverktygen](docs/atelje.md) skapar lokala kampanjer,
+svepberättelser, idétävlingar, smakval och effekter direkt här. Visa bildmanus och val i chatten och
+för tillbaka Jonas svar via samma verktyg. Webbgränssnittet är valfritt.
+
 **Material för Golfkuponger (Jonas 2026-12-10): REKLAMMATERIAL** (`C:\Users\rydqv\REKLAMMATERIAL`, fäst i Utforskaren).
 Jonas lägger allt där: `00 Släng in här` (sorteras med `python scripts/material.py sortera --flytta`), `01 Loggor`,
 `02 Golfbanor`, `03 Personer`, `04 Klipp`, `05 Bilder`, `06 Inspiration` (`länkar.txt` = referensfilmer, kommentaren efter

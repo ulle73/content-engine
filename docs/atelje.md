@@ -1,0 +1,66 @@
+# Ateljén i Claude, Codex och Content Engine
+
+Arbeta från repots rot på datorn med materialet. I exemplen nedan betyder `atelje`
+`.venv/Scripts/python.exe scripts/atelje.py`. Inget serverprogram krävs för chatten.
+Samma underlag och beslut används i den lokala ägarvyn `/atelje/` i Content Engine.
+
+## Från en vanlig beställning till material
+
+1. Kör `atelje plan "Jonas beställning"`. Det ger aktuella preferenser, tidigare valda idéer,
+   effekter och banträffar utan betald generering. Läs också den relevanta delen av
+   `library/smak/jonas.md` och använd biblioteket som vanligt.
+2. Tolka uppdraget i samtalet. Välj direkt det verktyg som hör till uppgiften nedan.
+   Kombinera dem när det hjälper. För en friare film kan en finalist, den valda stilen
+   och en verklig effekt användas i det vanliga filmprojektet.
+3. Svaren är JSON med jobb-id och lokala filer. Visa bilder, filmklipp och förslag direkt i
+   chatten. Låt Jonas svara med vanliga ord. Använd samma id för att registrera hans faktiska
+   val. `atelje visa ID` hämtar jobbet. `atelje fortsatt ID` återupptar en avbruten körning.
+   Vid fel finns loggen under `work/_atelje/jobb/ID/logg.txt`.
+
+### Lokala kampanjer och svepberättelser
+
+- ”Gör lokala annonser runt Ullna” → `atelje banor Ullna`, sedan
+  `atelje lokal --bana ullna-gc --ort Stockholm`. Båda köpvägarna ingår. Ange
+  `--kopvag direkt` eller `--kopvag portal` för enbart en. Upprepa `--bana` för
+  flera områden och utelämna då ort. `--km 65` är standardradie fågelvägen.
+  Kontrollera bilder och faktiska resmöjligheter, särskilt vid vatten. `banor --uppdatera`
+  förnyar lokala registret. Alla valda klubbar kontrolleras mot sajten igen vid export.
+- ”Gör en Gissa banan-karusell och en reel” → `atelje svep gissa --bana ullna-gc`.
+  Andra berättelser är `slag`, `skap`, `tee` och `helg`. Standard är direktköp.
+- Visa arket per köpväg, filmtext, eventuell inledning och portalens slutbild.
+  `atelje utsnitt ID 40` skapar ett nytt bildmanus med annan slutbild.
+  Efter att Jonas godkänt just det bildmanuset kör `atelje export ID --godkant-bildmanus`.
+  Kontrollera filerna och omdömena i den returnerade versionen. Originalen ligger i
+  `work/<film>/resultat/` och en zip per köpväg i jobbets mapp. Inget skickas till Meta.
+  Lokal svepstatistik avser provvisningar. Registrera jämförbara annonsutfall i arbetsytan.
+
+### Kreativa val
+
+- ”Ge mig helt olika idéer” → `atelje ide "målgrupp, produkt, mål och ramar"`.
+  Använd för ett beställt idéarbete. Briefen går till OpenRouter i normalt 15 betalda anrop.
+  Visa tre finalister och vad kritiken ändrade. `atelje val ID ja --nummer 2` markerar
+  andra finalisten för produktion. `nej` avstår. Använd det valda manuset i /ny-video.
+- ”Visa alternativ för bilden” → `atelje smak --bana ullna-gc --rubrik "Ut efter jobbet?" --rad "Ta med en vän."`.
+  `atelje topp ID` ger tre av 20. `atelje val ID stil --nummer 8` sparar stilens
+  faktiska nummer för kommande jobb. `--stil 0` väljer originalet för ett enskilt jobb.
+- ”Jämför början i version 13 och 14” → `atelje smak --film gk-humor-01 --v1 13 --s1 0 --v2 14 --s2 0 --langd 3`.
+  Synka samma händelse med respektive starttid. Valfria `--drag1 humor --drag2 voice`
+  anger humor, berättarröst eller praktisk effekt (`real`) vid kända skillnader.
+  Visa bara A och B inför ett blindval. För svaret ”B” kör `atelje val ID b --nummer PARNUMMER`
+  med parets nummer från svaret, eller `skip` vid inget val. En prognos sparas före valet.
+  Ett nytt par kräver två tidigare osedda filer för att ingå i träffsäkerheten.
+- ”Lägg till min tagning” → `atelje effekt --video FIL --namn "Putt" --kamera "Följer åt höger" --traff 1.8 --start 30 --slut 62 --anvandningsratt`.
+  Ange separat inspelning med `--ljud WAV --ljudtraff 0.3`, frilagd PNG med `--lager PNG`
+  och känd kostnad i kronor med `--kostnad 300`. Använd material med reklamrätt.
+  Visa klippet. Efter Jonas ja, `atelje val ID ja`. Välj med `--effekt ID --text "Där satt den!"`
+  till lokal eller svep. Till egen film eller 3D finns klipp, frysbild, eventuellt motiv
+  och ljud samt `tajming.json` i effektmappen. `atelje val ID nej` tar effekten ur bruk.
+
+## Drift
+
+Lokala jobb och råmaterial ligger under gitignorerade `work/`. Spara även
+`work/_atelje/val.sqlite3` och jobbmapparna vid datorbyte. Servern startas med
+`.venv/Scripts/python.exe server.py` på localhost med projektets befintliga miljö.
+Krav är FFmpeg och ffprobe på PATH, repots Pythonmiljö, materialindex, klubbpositioner
+och lokala original. Render saknar dessa privata filer. Testerna körs med
+`.venv/Scripts/python.exe manage.py test engine.atelje --settings=engine.test_settings`.

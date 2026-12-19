@@ -1,0 +1,32 @@
+{% load static %}
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} · Ateljén</title>
+<link rel="stylesheet" href="{% static 'atelje/studio.css' %}">
+<script defer src="{% static 'atelje/studio.js' %}"></script>
+{% if busy %}<meta http-equiv="refresh" content="5">{% endif %}</head>
+<body>
+<aside><a class="brand" href="{% url 'atelje' %}"><span>G</span> Ateljén</a>
+<nav>{% for k,name in pages.items %}<a {% if k == kind %}aria-current="page"{% endif %} href="{% url 'atelje_kind' k %}">{{ name }}</a>{% endfor %}</nav>
+<a class="archive" href="{% url 'versioner' %}">Versioner ↗</a></aside>
+<main>
+<header><div><small>GOLFKUPONGER &nbsp; / &nbsp; CONTENT ENGINE</small>
+<h1>{{ title }}</h1></div>{% if job %}<a class="button" href="{% url 'atelje_kind' kind %}">Nytt uppdrag</a>{% endif %}</header>
+{% for msg in messages %}<p role="status" class="notice">{{ msg }}</p>{% endfor %}
+{% if kind == "smak" %}<p>{{ stats.choices }} val · {{ stats.correct }} rätt av {{ stats.total }} prognoser på {{ stats.eligible }} helt nya par · träffsäkerhet {{ stats.accuracy }}. Målet är 75 %.</p>
+{% elif kind == "ide" %}<p>{{ metrics.yes }} av {{ metrics.judged }} bedömda finalister valda för produktion.</p>
+{% elif kind == "effekt" %}<p>{{ metrics.uses }} av {{ metrics.approved }} godkända Ateljéfilmer använder en effekt. {{ metrics.reuse }} återanvändningar. Inspelningskostnad per godkänd film med effekt {{ metrics.cost|default_if_none:"saknar underlag" }}{% if metrics.cost != None %} kr{% endif %}.</p>
+{% endif %}
+{% if job %}
+{% url 'atelje_action' kind job.id as submit %}
+<section><small>{{ job.created|slice:":10" }} &nbsp; / &nbsp; {{ job.status|upper }}</small><h2>{{ job.title }}</h2>
+{% if busy %}<p role="status">Arbetet fortsätter om du lämnar sidan. Den uppdateras automatiskt.</p>
+{% elif job.error %}<p role="alert">{{ job.error }}</p><form method="post" action="{{ submit }}">{% csrf_token %}<button name="action" value="retry">Fortsätt</button></form>
+{% elif kind == 'smak' %}{% include 'atelje/smak.html' %}
+{% elif kind == 'ide' %}{% include 'atelje/ide.html' %}
+{% elif kind == 'effekt' %}{% include 'atelje/effekt.html' %}
+{% else %}{% include 'atelje/manus.html' %}{% endif %}</section>
+{% else %}{% include 'atelje/new.html' %}{% endif %}
+<section><h2>Senaste uppdrag</h2>{% for past in history %}<a class="row" href="{% url 'atelje_job' past.id %}"><span>{{ past.title }}</span><small>{{ past.status }} · {{ past.created|slice:":10" }}</small></a>{% empty %}<p>Dina uppdrag sparas här på datorn.</p>{% endfor %}</section>
+<footer>Privat arbetsyta &nbsp; · &nbsp; Ingen publicering i Meta</footer>
+</main></body></html>

@@ -1,0 +1,18 @@
+{% if pending %}
+<p>Vilken fungerar bäst? Prognosen är sparad och visas efter ditt val.</p>
+<form action="{{ submit }}" method="post">{% csrf_token %}<input type="hidden" name="action" value="vote"><input type="hidden" name="pair" value="{{ pending.id }}">
+<div class="grid compare">
+{% for letter,v in pending.items %}{% if letter != "id" %}<div>
+{% if job.data.film %}<video controls playsinline src="{% url 'atelje_asset' job.id v.file %}"></video>{% else %}<img src="{% url 'atelje_asset' job.id v.file %}" alt="Version {{ letter|upper }}">{% endif %}
+<button name="choice" value="{{ letter }}">Välj {{ letter|upper }}</button></div>{% endif %}{% endfor %}</div>
+<button name="choice" value="skip" class="link">Hoppa över paret</button></form>
+{% elif not rank %}<p>Jämförelserna är klara.</p>{% endif %}
+{% if job.data.film %}
+{% if not pending %}{% for x in rank %}<p>Version {{ x.version }} · {{ x.reason }}</p>{% endfor %}{% endif %}
+{% else %}
+{% if rank %}<a href="{% url 'atelje_job' job.id %}">Till jämförelsen</a><h3>De tre högst rankade bilderna</h3>
+<p>Vid lika poäng visas varianterna i ursprunglig ordning. Endast nya par med en tydlig prognos räknas i träffsäkerheten.</p>
+<div class="thirds">{% for x in rank %}<form method="post" action="{{ submit }}">{% csrf_token %}
+<input type="hidden" name="action" value="style"><img src="{% url 'atelje_asset' job.id x.file %}" alt="{{ x.look }}">
+<h3>{{ x.look }}</h3><p>{{ x.reason }}</p><button class="alt" name="style" value="{{ x.id }}">Använd stilen</button></form>{% endfor %}</div>
+<a href="{% url 'atelje_asset' job.id 'alla.jpg' %}">Visa alla 20</a>{% else %}<a href="?topp=1">Se de tre högst rankade bilderna</a>{% endif %}{% endif %}

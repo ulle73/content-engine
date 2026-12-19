@@ -4,6 +4,7 @@
 {% block content %}
 <div class="vx">
   <h1>Versioner</h1>
+  {% if request.user.is_superuser %}<a href="{% url 'atelje' %}">Öppna Ateljén</a>{% endif %}
   <p class="sub">Alla filmer i work/ med sina versioner. Varje version är låst och kan jämföras med de andra.</p>
   {% if saknas %}
   <div class="varn"><b>{{ saknas|length }} färdiga filmer saknar version</b> – de har renderats utan att arkiveras.

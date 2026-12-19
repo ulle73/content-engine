@@ -1,0 +1,13 @@
+<p>{{ job.result.brief }}</p><p>Sex förslag · 30 omdömen · tre finalister {% if job.usd %}· {{ job.usd }} USD i registrerad AI-kostnad{% endif %}</p>
+<p>Kontrollera produktlöften, villkor och tillgängligt material före produktion.</p>
+{% for row in job.result.ranking %}<article><small>{{ row.roll|upper }} &nbsp; / &nbsp; {{ row.snitt }} av 5</small>
+{% if row.final %}<h2>{{ row.final.titel }}</h2><p>{{ row.final.premiss }}</p>
+<ol>{% for s in row.final.manus %}<li>{{ s }}</li>{% endfor %}</ol><p><strong>{{ row.final.slutrad }}</strong></p>
+<p>{{ row.final.utveckling }}</p><p>Material · {{ row.final.behov }}</p>
+<form class="bar" method="post" action="{{ submit }}">{% csrf_token %}<input type="hidden" name="index" value="{{ forloop.counter }}">
+<button name="choice" value="ja" {% if row.picked == "ja" %}disabled{% endif %}>{% if row.picked == 'ja' %}Vald för produktion{% else %}Vill producera{% endif %}</button>
+<button class="alt" name="choice" value="nej" {% if row.picked == "nej" %}disabled{% endif %}>Avstå</button></form>
+{% else %}<h3>{{ row.ide.titel }}</h3>{% endif %}
+<details><summary>Ursprungsidé och fem omdömen</summary><p>{{ row.ide.titel }} · {{ row.ide.oppning }} {{ row.ide.premiss }} {{ row.ide.vandning }} {{ row.ide.slutrad }}</p>
+<p>Begriplighet {{ row.poang.begriplighet }} · Originalitet {{ row.poang.originalitet }} · Köplust {{ row.poang.koplust }} · Genomförbarhet {{ row.poang.genomforbarhet }}</p>
+{% for v in row.kritik %}<p><b>{{ v.jury }}</b> · {{ v.invandning }} {{ v.andring }}</p>{% endfor %}</details></article>{% endfor %}

@@ -1,0 +1,32 @@
+*{box-sizing:border-box}
+:root{--accent:#086344;--ink:#172e26;--muted:#51655d;--line:#dce4dd;font:16px/1.53 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:#f5f7f4}
+body{margin:0}aside{width:232px;position:fixed;inset:0 auto 0 0;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:30px 16px;gap:32px}
+main{width:min(100% - 298px,1020px);margin-left:max(265px,calc((100% - 1020px + 232px)/2));padding:46px 0}
+a{color:var(--accent);text-underline-offset:4px}aside a,.button,.row{text-decoration:none}
+aside a{display:block;color:var(--muted);padding:11px 15px;border-radius:8px;font-weight:550;font-size:15px}
+.brand{font-size:21px;padding-block:0;color:var(--ink);font-weight:700;letter-spacing:-.7px}.brand span{display:inline-grid;place-items:center;background:var(--accent);border-radius:50%;width:35px;height:35px;font:italic 24px Georgia;color:white;margin-right:6px}
+nav a:hover,.archive:hover,.row:hover{background:#f5f8f6}nav a[aria-current]{background:#e5f2ea;color:#075337}
+.archive{margin-top:auto}header,.row,.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,.row{justify-content:space-between}header{margin-bottom:26px}
+h1,h2,h3{line-height:1.2;letter-spacing:-.035em;margin:8px 0 14px}h1{font-size:clamp(29px,4vw,41px);margin-bottom:0}h2{font-size:23px}h3{font-size:19px}
+p,li{max-width:76ch;color:var(--muted);margin:10px 0 16px}small,footer{font-weight:600;letter-spacing:.045em;font-size:12px;color:var(--muted)}
+section{background:white;border:1px solid var(--line);border-radius:13px;margin:18px 0;padding:clamp(17px,3vw,34px);overflow-wrap:anywhere}
+article,.row,details{margin-top:16px;border-top:1px solid var(--line);padding-top:18px}
+.row{padding:15px 0;margin:0;font-weight:600}.row small{font-weight:400;letter-spacing:0;font-size:14px}
+label,summary{display:block;font-weight:600;font-size:15px;margin:14px 0}
+summary{display:list-item;cursor:pointer;margin:0 0 12px;color:var(--accent)}
+input,select,textarea,button,.button{font:inherit;border:1px solid #becdc3;padding:11px 13px;border-radius:7px;min-height:44px;background:white;color:var(--ink);font-weight:400}
+input,select,textarea{width:100%;margin-top:6px;min-width:0}option{padding:5px}
+:focus-visible{outline:3px solid #59a886;outline-offset:3px}
+button,.button{display:inline-block;background:var(--accent);font-weight:600;color:white;border:0;cursor:pointer;font-size:15px;padding-inline:19px}
+.alt{background:#edf4ef;color:#13543c}.link{background:none;color:var(--accent);padding-inline:0;text-decoration:underline}
+button:hover,.button:hover{filter:brightness(.91)}button:disabled{opacity:.64;cursor:default}
+.grid,.thirds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px}.thirds{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid>*{min-width:0}.inline{display:flex;align-items:center;gap:9px;font-weight:500}.inline input{width:19px;min-height:19px;margin:0;accent-color:var(--accent)}
+.bar{margin:13px 0}.bar p{margin:0;font-size:14px}.notice,[role=alert]{padding:14px;background:#ffefc9;color:#543604;border-radius:6px}
+img,video,canvas{display:block;width:100%;height:auto;border-radius:7px;margin:12px 0}video,canvas{max-height:62vh;object-fit:contain;max-width:350px;margin-inline:auto}audio{max-width:100%}canvas{cursor:crosshair;height:auto;width:min(100%,34vh);max-height:none;touch-action:none}
+[hidden]{display:none}.compare{text-align:center}.compare video,.compare img{max-height:55vh;object-fit:contain}
+.swipe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;width:min(100%,395px);scrollbar-width:thin}
+.swipe img{scroll-snap-align:start;flex:0 0 100%;min-width:0;aspect-ratio:4/5}
+@media(max-width:850px){aside{width:100%;position:static;padding:13px;gap:10px;border-bottom:1px solid var(--line)}.archive{position:absolute;top:10px;right:9px}nav{display:flex;flex-wrap:wrap;gap:3px}nav a{font-size:14px;padding:8px}main{width:100%;margin:0;padding:22px 15px}.brand{padding-left:5px}}
+@media(max-width:620px){.grid:not(.compare),.thirds{display:block}.grid{gap:9px}input,select,textarea{font-size:16px}.bar{gap:9px}.compare button{padding-inline:8px}.row{display:grid;gap:4px}.thirds form{margin-bottom:20px}}
