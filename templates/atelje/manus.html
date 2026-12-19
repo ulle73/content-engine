@@ -10,7 +10,10 @@
 <div class="bar"><button type="button" class="alt" data-turn="-1">Föregående</button><button type="button" class="alt" data-turn="1">Nästa kort</button></div>
 <p>Lokala provvisningar som nått respektive kort · {{ r.reached|join:" / " }}. Visar bara aktivitet här i Ateljén.</p></details>
 <details><summary>Filmens texter</summary>{% for line in r.copy %}<p>{{ line|join:" · " }}</p>{% endfor %}</details>
-{% if r.slug %}<div class="bar"><a href="{% url 'versioner_film' r.slug %}">Film och granskarens omdöme ↗</a><a class="button" href="{% url 'atelje_asset' job.id r.key|add:'/leverans.zip' %}">Hämta hela paketet</a></div>
+{% if r.slug %}
+{% if r.review.kontroll %}<p role="alert">{{ r.review.kontroll }}</p>{% endif %}
+{% if r.review.ai %}<p>{{ r.review.ai }}</p>{% endif %}
+<div class="bar"><a href="{% url 'versioner_film' r.slug %}">Film och granskarens omdöme ↗</a><a class="button" href="{% url 'atelje_asset' job.id r.key|add:'/leverans.zip' %}">Hämta hela paketet</a></div>
 <details><summary>Jämför med en nationell annons</summary>
 {% if r.outcome %}<p>{{ r.outcome.goal }} · {{ r.outcome.audience }} · {{ r.outcome.period }}</p>
 <p>Kostnad per handling i kronor · denna {{ r.outcome.variant.cpa|default_if_none:"saknar handlingar" }} · nationell {{ r.outcome.control.cpa|default_if_none:"saknar handlingar" }}</p>{% endif %}

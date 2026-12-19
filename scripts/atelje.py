@@ -167,14 +167,12 @@ def show(key, top=False):
     elif j.get("exports"):
         data["filmer"] = []
         for slug in j["exports"]:
-            v = local.va.versioner(slug)[0]
+            v = local.va.versioner(slug)[-1]
             data["filmer"].append(
                 dict(
                     resultat=str(local.va.WORK / slug / "resultat"),
                     version=v["mapp"],
-                    qa=[q.get("fel") for q in v["qa"]],
-                    ai=(v.get("ai") or {}).get("summary"),
-                    beslut=(v.get("ai") or {}).get("kreativt_beslut"),
+                    **jobs.review(v),
                 )
             )
     elif j.get("result"):

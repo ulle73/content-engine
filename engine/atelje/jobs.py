@@ -58,6 +58,27 @@ def get(key):
     return job
 
 
+def review(version):
+    """Report a missing check separately from a completed review with findings."""
+    ai = version.get("ai") or {}
+    checks = version.get("qa", [])
+    notices = []
+    if len(checks) != 2:
+        notices.append("Teknisk kontroll saknas för minst ett format.")
+    if errors := sum(q.get("fel", 0) for q in checks):
+        notices.append(f"Den tekniska kontrollen hittade {errors} fel.")
+    if ai.get("status") != "done":
+        notices.append("AI-granskningen är ofullständig.")
+    return dict(
+        kontroll=" ".join(notices),
+        qa=[q.get("fel") for q in checks],
+        ai=ai.get("summary"),
+        beslut=ai.get("kreativt_beslut"),
+        uppdrag=ai.get("jonas_gissning"),
+        rättningar=ai.get("rattningar", []),
+    )
+
+
 def listing():
     return sorted(
         (get(p.parent.name) for p in (root() / "jobb").glob("*/jobb.json")), key=lambda j: j["created"], reverse=True

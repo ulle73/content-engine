@@ -116,11 +116,14 @@ def home(request, kind="lokal", key=None):
                 ref = key + "-" + route
                 result = json.loads(taste.selections("utfall").get(ref, "null"))
                 visits = [int(x) for k, x in taste.selections("svep").items() if k.startswith(ref + "-")]
+                slug = job["exports"][n] if job.get("exports") else None
+                versions = va.versioner(slug) if slug and (va.WORK / slug).is_dir() else []
                 ctx["routes"].append(
                     {
                         "key": route,
                         "label": "Direktköp" if route == "direkt" else "Förmånsportal",
-                        "slug": job["exports"][n] if job.get("exports") else None,
+                        "slug": slug,
+                        "review": jobs.review(versions[-1] if versions else {}),
                         "copy": local.read(jobs.path(key) / route / "filmtext.json"),
                         "reached": [sum(v >= i for v in visits) for i in range(1, 6)],
                         "outcome": result,

@@ -257,3 +257,13 @@ class StudioTests(SimpleTestCase):
                 if kind != "skap" or i != 4:
                     self.assertNotEqual(stage, previous)
                 previous = stage
+
+    def test_incomplete_review_is_visible_in_chat_and_browser(self):
+        missing = jobs.review({"qa": [{"fel": 0}], "ai": {"status": "partial"}})
+        self.assertIn("saknas", missing["kontroll"])
+        self.assertIn("ofullständig", missing["kontroll"])
+        ok = {"qa": [{"fel": 0}, {"fel": 0}], "ai": {"status": "done", "kreativt_beslut": "underkänd"}}
+        self.assertEqual(jobs.review(ok)["kontroll"], "")
+        self.assertEqual(jobs.review(ok)["beslut"], "underkänd")
+        ok["qa"][1]["fel"] = 2
+        self.assertIn("2 fel", jobs.review(ok)["kontroll"])

@@ -73,7 +73,7 @@ def caption(photo, kicker, headline, sub, style=None, number=None, logo=True, la
     face, title = lines(headline, (146 if serif else 118) if style["large"] else (100 if serif else 84), 760, 2, serif)
     body, desc = lines(sub, 43, 760)
     label, intro = lines(kicker.upper(), 32, 760, 1)
-    y = (1150 if shot else 905) - (len(title) * int(face.size * 1.1) + len(desc) * 53 + 85) // 2
+    y = ((1060 if layer else 1150) if shot else 905) - (len(title) * int(face.size * 1.1) + len(desc) * 53 + 85) // 2
     img = shade(img, 1150 if shot else 895, 0.82)
     if layer:
         img = Image.new("RGBA", (W, H))
@@ -87,7 +87,7 @@ def caption(photo, kicker, headline, sub, style=None, number=None, logo=True, la
     for line in desc:
         pen.text((x, y), line, "white", font=body, anchor=anchor)
         y += 54
-    if y > (1470 if shot else 1250):
+    if y > (1470 if shot and not layer else 1250):
         raise ValueError("Textblocket är för högt för Reels.")
     if number:
         pen.text((950, 456), number, "white", font=font(31), anchor="rt", stroke_width=2, stroke_fill=INK)
@@ -354,7 +354,7 @@ def panels(folder, kind, courses, route, area, style=None, focus=0.48):
         source = photos[0]
         span = int(min(W * 5, max(W, H * source.width / source.height))) // 2 * 2
         world = ImageOps.fit(source, (span, H), Image.Resampling.LANCZOS)
-        world = shade(style_photo(world, (style or {}).get("look", "Natur")), 1030 if kind == "slag" else 895, 0.82)
+        world = shade(style_photo(world, (style or {}).get("look", "Natur")), 895, 0.82)
         blank = Image.new("RGBA", (W, H))
         if kind == "skap":
             scene(kind, 0, [blank]).save(folder / "dorrar.png")
