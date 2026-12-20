@@ -81,11 +81,20 @@ Planeringen och smakvyn uppdaterar automatiskt den lokala profilen när källorn
   annonsomgångar undanhållna. `company` och `batch` anger andelen ja–nej-kombinationer
   där ja fick högre poäng inom en undanhållen grupp av exempel. Lika poäng ger en halv träff.
   Båda resultaten ska vara bättre än slumpen för att startvikterna ska användas.
-- Filmer får en separat modell med även rörelse och ljudnivå. Endast tydliga beslut i
-  `granskning.json` och exakt filmatchning mot uttryckligen godkända filmer i `work/FILMER.md`
-  ger träningsetiketter. Flera format räknas som en version och varje projekt får samma
-  sammanlagda vikt. Det jämförda filmprojektet undantas från den historiska skattningen.
+- Filmer får en separat modell med även rörelse och ljudnivå. Beslut i
+  `granskning.json` och godkännanden med exakt filmatchning i `work/FILMER.md` har företräde.
+  Varje projekt har en sammanlagd vikt på högst ett. Det jämförda projektet och andra filmer
+  med samma gemensamma chattomdöme undantas från den historiska skattningen.
+  Blindtestet undantar båda projekten i varje par med olika helhetsomdömen. Varje projektpar
+  väger lika i andelen rätt. Historiska filmvikter används bara vid ett resultat över 50 %.
   Små underlag kan ge osäkra samband. Höj till exempel aldrig ljudnivån på grund av en modellvikt.
+- `work/_atelje/chattomdomen.json` är ett privat urval av manuellt kontrollerade användarsvar.
+  Ta med filen vid datorbyte. Inga chattmappar läses av appen. Varje svar anger källa,
+  meddelandeavtryck, citat, ämne och versionsreferenser med filavtryck. Alla filer måste stämma.
+  Ett gemensamt omdöme om flera format ger en observation. Delar två filmer på ett omdöme
+  delas vikten. Positiva helhetsintryck med förbehåll får halv vikt. Motsägelser mellan
+  chattsvar ger ingen ny träningsröst. Detaljer används enbart som exempel i planeringen.
+  Inga chattomdömen ändrar godkännanden i arkivet.
 - Planeringen söker också i `library/smak/jonas.md` och i versionskommentarer och dokumenterade
   detaljval. Använd relevanta exempel i beställningen. Utgå från vad Jonas faktiskt sade.
   Ett omdöme om en del gäller bara den delen. Utkast, versionsordning och AI-betyg ger inga röster.

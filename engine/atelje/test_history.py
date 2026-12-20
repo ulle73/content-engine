@@ -25,7 +25,7 @@ class HistoryTests(SimpleTestCase):
     def version(self, nr, status="utkast", by=None):
         d = local.va.WORK / "film" / "versioner" / f"v{nr:02d}"
         d.mkdir(parents=True)
-        local.save(d / "meta.json", {"filer": [{"sha256": str(nr)}], "titel": "Ändring"})
+        local.save(d / "meta.json", {"filer": [{"sha256": str(nr), "namn": "film.mp4"}], "titel": "Ändring"})
         comments = [{"av": by, "text": "Texten är bra"}] if by else []
         local.save(d / "granskning.json", {"status": status, "kommentarer": comments})
         return d
@@ -98,3 +98,86 @@ class HistoryTests(SimpleTestCase):
         rows, skipped = history.observations([p])
         self.assertFalse(rows)
         self.assertEqual(skipped, {"motstridiga": 1})
+
+    def chat(self, nr, label="detalj", key="a"):
+        return dict(
+            program="Claude",
+            roll="user",
+            session="test",
+            rad=1,
+            meddelande=key * 64,
+            versioner={f"film/v{n:02d}": [str(n)] for n in nr},
+            typ=label,
+            ämne="Rörelse",
+            citat="Långsammare rotation",
+        )
+
+    def chat_profile(self, rows):
+        local.save(local.root() / "chattomdomen.json", rows)
+        with (
+            patch.object(local.va, "sha256", side_effect=lambda p: str(int(p.parent.name[1:]))),
+            patch.object(history, "measure_file", side_effect=lambda folder, item: [float(item["sha256"])] * 5),
+        ):
+            return history.profile()
+
+    def test_chat_group_is_one_observation_and_details_are_context_only(self):
+        for i in range(1, 4):
+            self.version(i)
+        self.assertEqual(history.profile()["filmer"]["uppmätta"], 0)
+        both = self.chat([1, 2], "positiv med förbehåll")
+        p = self.chat_profile([both, both, self.chat([3], key="b")])
+        self.assertEqual(p["filmer"]["chattmeddelanden"], 2)
+        self.assertEqual(p["filmer"]["chattversioner"], 3)
+        self.assertEqual(p["filmer"]["chattdetaljer"], 1)
+        self.assertEqual(len(p["mätningar"]), 1)
+        self.assertEqual(p["mätningar"][0]["x"], [1.5] * 5)
+        self.assertEqual(p["mätningar"][0]["vikt"], 0.5)
+        self.assertIn("film/v03", p["kända"])
+        self.assertIn("rotation", history.relevant(p, "rotation")[0]["text"])
+        self.assertEqual(taste.stats()["choices"], 0)
+
+    def test_chat_cannot_override_reviews_or_guess_changed_versions(self):
+        self.version(1, "godkänd")
+        self.version(2)
+        self.version(3)
+        stale = self.chat([2, 3], "positiv", "b")
+        stale["versioner"]["film/v03"] = ["9"]
+        ai = dict(self.chat([2], "negativ", "c"), roll="assistant")
+        p = self.chat_profile([self.chat([1], "negativ"), stale, ai, self.chat([4], "positiv", "d")])
+        self.assertEqual(p["filmer"]["ogiltiga_chattkopplingar"], 3)
+        self.assertEqual(p["filmer"]["chattkonflikter"], 1)
+        self.assertEqual(p["kända"], ["film/v01"])
+        self.assertEqual([s["y"] for s in p["mätningar"]], [1])
+        with patch.object(local.va, "sha256", return_value="changed"):
+            local.save(local.root() / "chattomdomen.json", [self.chat([2])])
+            self.assertEqual(history.profile()["filmer"]["ogiltiga_chattkopplingar"], 1)
+
+    def test_conflicting_chat_verdicts_do_not_vote(self):
+        self.version(1)
+        p = self.chat_profile([self.chat([1], "positiv"), self.chat([1], "negativ", "b")])
+        self.assertFalse(p["mätningar"])
+        self.assertEqual(p["filmer"]["chattkonflikter"], 1)
+
+    def test_shared_feedback_is_split_and_excluded_together(self):
+        self.version(1)
+        second = local.va.WORK / "other" / "versioner" / "v01"
+        second.mkdir(parents=True)
+        local.save(second / "meta.json", {"filer": [dict(namn="film.mp4", sha256="1")]})
+        a = self.chat([1], "negativ")
+        b = dict(a, versioner={"other/v01": ["1"]})
+        p = self.chat_profile([a, b])
+        self.assertEqual(p["filmer"]["chattmeddelanden"], 1)
+        self.assertEqual([r["vikt"] for r in p["mätningar"]], [0.5, 0.5])
+        self.assertEqual(p["mätningar"][0]["relaterade"], ["film", "other"])
+        samples = [dict(x=[y] * 5, y=y, film=str(i)) for i, y in enumerate([1, 1, 1, 0, 0, 0])]
+        samples[0]["relaterade"] = samples[1]["relaterade"] = ["0", "1"]
+        self.assertEqual(history.film_test(samples)["projektpar"], 3)
+
+    def test_historical_film_prior_needs_evidence_above_chance(self):
+        samples = [dict(x=[y] * 5, y=y, film=str(i)) for i, y in enumerate([1, 1, 1, 0, 0, 0])]
+        self.assertEqual(history.film_test(samples)["andel"], 1.0)
+        self.assertFalse(history.film_test(samples[:5])["aktiv"])
+        data = dict(filmer=dict(blindtest=dict(aktiv=False), vikt=[0.0] * 5), mätningar=samples)
+        with taste.db() as conn:
+            self.assertFalse(taste.learn(conn, items=[dict(film="new", version=1)], data=data).any())
+            self.assertFalse(taste.learn(conn, video=True, data=data).any())
