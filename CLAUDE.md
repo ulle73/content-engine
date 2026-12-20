@@ -85,6 +85,8 @@ går något att mäta, bygg in det i QA i stället.
 Varje film som visas för Jonas sparas som en låst version (`work/<film>/versioner/vNN/`) med `python scripts/versioner.py
 spara <film> <video.mp4> -m "vad som ändrats"` (görs automatiskt i `make.sh`). Jonas jämför versioner synkat i Content
 Engine → `/versioner/`. Detaljer i skillen `/film`, punkt 7.
+När du visar filmer i chatten, länka varje visat klipp direkt till dess låsta fil i
+`work/<film>/versioner/vNN/` så att Ateljén kan koppla svaret till rätt version.
 
 ## Kod
 - Tester: `.venv/Scripts/python.exe manage.py test engine --settings=engine.test_settings`

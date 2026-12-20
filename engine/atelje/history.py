@@ -12,9 +12,10 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import GroupKFold
 
+from .chat_collect import AUTO
 from .local import read, root, save, va
 
-SCHEMA = 5
+SCHEMA = 6
 MEASUREMENT_VERSION = 2
 STATUS = {"godkänd", "underkänd"}
 
@@ -23,7 +24,7 @@ def inputs():
     """Only local source files, never AI reports or the A/B database."""
     bank = va.REPO / "library"
     work = va.WORK
-    paths = [bank / "smak/jonas.md", work / "FILMER.md", root() / "chattomdomen.json"]
+    paths = [bank / "smak/jonas.md", work / "FILMER.md", root() / "chattomdomen.json", root() / AUTO]
     paths.extend(sorted((bank / "annonser/omgangar").glob("*.json")))
     paths.extend(sorted((work / "_annonser").glob("*/sida/bilder/*.jpg")))
     paths.extend(sorted(work.glob("*/versioner/v*/meta.json")))
@@ -162,15 +163,17 @@ def message_id(row):
 
 
 def add_chats(path, archive, decisions, counts, docs, known, samples):
-    if not path.is_file():
-        return
-    try:
-        rows = read(path)
-        if not isinstance(rows, list):
-            raise ValueError
-    except (ValueError, OSError):
-        counts["oläsbar_chattfil"] += 1
-        return
+    rows = []
+    for source in (path, path.with_name(AUTO)):
+        if not source.is_file():
+            continue
+        try:
+            batch = read(source)
+            if not isinstance(batch, list):
+                raise ValueError
+            rows.extend(batch)
+        except (ValueError, OSError):
+            counts["oläsbar_chattfil"] += 1
 
     seen, verified = set(), set()
     groups = defaultdict(list)

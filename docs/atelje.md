@@ -89,7 +89,7 @@ Planeringen och smakvyn uppdaterar automatiskt den lokala profilen när källorn
   väger lika i andelen rätt. Historiska filmvikter används bara vid ett resultat över 50 %.
   Små underlag kan ge osäkra samband. Höj till exempel aldrig ljudnivån på grund av en modellvikt.
 - `work/_atelje/chattomdomen.json` är ett privat urval av manuellt kontrollerade användarsvar.
-  Ta med filen vid datorbyte. Inga chattmappar läses av appen. Varje svar anger källa,
+  Ta med filen vid datorbyte. Varje svar anger källa,
   meddelandeavtryck, citat, ämne och versionsreferenser med filavtryck. Alla filer måste stämma.
   Ett gemensamt omdöme om flera format ger en observation. Delar två filmer på ett omdöme
   delas vikten. Positiva helhetsintryck med förbehåll får halv vikt. Motsägelser mellan
@@ -100,3 +100,28 @@ Planeringen och smakvyn uppdaterar automatiskt den lokala profilen när källorn
   Ett omdöme om en del gäller bara den delen. Utkast, versionsordning och AI-betyg ger inga röster.
 - Historiken väger lättare efter hand som jämförbara A/B-val kommer in. Nya jämförelser av
   stillbild respektive film tränas var för sig. Tidigare omdömen räknas aldrig in som nya blindtest.
+
+## Nya filmomdömen i chatten
+
+På Jonas Windows-dator körs `ContentEngine-Filmomdomen` varje minut när kontot är
+inloggat. Den behöver ingen öppen webbläsare eller Django-server. Vid installation på
+en ny dator körs `./scripts/installera_chattomdomen.ps1` en gång från repot.
+Pausa med `Disable-ScheduledTask -TaskName ContentEngine-Filmomdomen` och återuppta
+med `Enable-ScheduledTask -TaskName ContentEngine-Filmomdomen`. Jobbet läser ikapp
+sparade meddelanden vid nästa körning. Det finns ingen automatisk läsning från molnet.
+
+- `scripts/chattomdomen.py` läser nya lokala JSONL-poster från Claude Code och Codex
+  i Content Engine, även kontomappar i T3 och Threadlines. Codex-projekt identifieras via
+  sessionshuvudet. Bara svar från användaren kan ge omdömen. Automatiken bygger på
+  klienternas loggformat och svensk text. Uppdateringar av klienterna kan kräva anpassning.
+- En länk till den låsta mp4-filen i svaret är säkrast. Det går också att känna igen
+  levererade filer, versionsnummer och tydliga hänvisningar från användaren.
+  Ett kort svar behöver en visad version i samma tråd inom sju dagar. Oklara val,
+  underagenter, andra projekt och order om uppladdning ger inga röster.
+- `work/_atelje/chatt-auto.json` innehåller lokala utdrag med källrad och filavtryck.
+  `chattstatus.json` håller läspositioner och senaste kontroll. Inga nya chattdata
+  checkas in. Smakvyn visar jobbets status och räknare. En otydlig versionskoppling
+  kan ge en räknad avvikelse men inget träningsunderlag. Alla formuleringar känns inte igen.
+- Vid nya kopplingar byggs profilen om och blindtestet körs före eventuell rangordning.
+  En versions officiella beslut har fortsatt företräde. Filmer flyttas, ändras eller
+  publiceras aldrig av insamlingen.
