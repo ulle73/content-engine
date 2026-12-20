@@ -58,6 +58,10 @@ def classify(text):
         return None
     if re.match(r"^(?:godkän[dt]|underkän[dt]),? (?:bygg|kör|fortsätt)", t):
         return None
+    if re.match(r"^(?:är|var|har|blev|blir|kan|får|ska|skulle|tycker|anser)\b", t) and re.search(
+        r"\b(?:godkän\w*|underkän\w*)\b", t
+    ):
+        return None
     if "?" not in text and re.fullmatch(r"(?:båda|bägge)(?: filmerna| formaten)?(?: är)? godkända", t):
         return "positiv", "Helhet"
     t = re.sub(

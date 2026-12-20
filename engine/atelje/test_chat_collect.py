@@ -209,6 +209,8 @@ class ChatCollectionTests(SimpleTestCase):
             codex("assistant", LINK),
             codex("user", "godkänt, bygg"),
             codex("assistant", LINK),
+            codex("user", "Är den godkänd?"),
+            codex("assistant", LINK),
             codex(
                 "user",
                 '<send_user_message_question_reply>\n[{"question":"Vad tycker du om filmen?","answer":"Texten är för liten"}]\n</send_user_message_question_reply>',

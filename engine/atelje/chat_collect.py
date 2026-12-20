@@ -230,7 +230,9 @@ def process(archive, context, program, session, line, record):
     excerpt = re.sub(r"(?:\S*[\\/])?[\w-]+[\\/](?:versioner[\\/])?v\d+(?:[\\/][\w.-]+\.mp4)?\b", "", text, flags=re.I)
     for project in archive.projects_in(text):
         excerpt = re.sub(rf"\b{re.escape(project)}\b", "", excerpt, flags=re.I)
-    excerpt = re.sub(r"^är +", "", excerpt.strip(" :–-"), flags=re.I)
+    excerpt = excerpt.strip(" :–-")
+    if explicit and excerpt != text and "?" not in text:
+        excerpt = re.sub(r"^är +", "", excerpt, flags=re.I)
     opinion = classify(excerpt)
     if not opinion:
         return
