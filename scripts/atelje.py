@@ -21,6 +21,7 @@ def parser():
     sub = cli.add_subparsers(dest="action", required=True)
     plan = sub.add_parser("plan", help="Lokala val, effekter, banor och verktyg för uppdraget")
     plan.add_argument("brief", nargs="?", default="")
+    sub.add_parser("historik", help="Läs om historiken och träna om den lokala profilen")
     places = sub.add_parser("banor")
     places.add_argument("sok", nargs="?", default="")
     places.add_argument("--uppdatera", action="store_true")
@@ -84,15 +85,21 @@ def parser():
 
 
 def plan(brief):
-    from engine.atelje import taste
+    from engine.atelje import history, taste
 
+    prior = history.profile()
     picked = taste.selections("effekt")
     selected = taste.selections("ide")
     all_jobs = jobs.listing()
     with taste.db() as conn:
-        profile = taste.explain(taste.learn(conn))
+        profile = taste.explain(taste.learn(conn, data=prior))
+        video = taste.explain(taste.learn(conn, data=prior, video=True))
     result = {
         "smak": profile,
+        "filmsmak_preliminär": video,
+        "tolkning": "Svaga samband för rangordning, inte instruktioner för utformning eller ljudnivå. Prioritera konkreta omdömen.",
+        "historik": history.summary(prior),
+        "relevanta_omdömen": history.relevant(prior, brief),
         "underlag": taste.stats(),
         "vald_stil": taste.selections("stil").get("aktiv"),
         "effekter": [
@@ -212,6 +219,10 @@ def run(args):
     from engine.atelje import taste
 
     action = args.action
+    if action == "historik":
+        from engine.atelje import history
+
+        return history.summary(history.profile(refresh=True))
     if action == "plan":
         return plan(args.brief)
     if action == "banor":
