@@ -12,16 +12,17 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import GroupKFold
 
+from . import creative
 from .chat_collect import AUTO
 from .local import read, root, save, va
 
-SCHEMA = 6
+SCHEMA = 9
 MEASUREMENT_VERSION = 2
 STATUS = {"godkänd", "underkänd"}
 
 
 def inputs():
-    """Only local source files, never AI reports or the A/B database."""
+    """Local sources and isolated blind features, never review reports or A/B votes."""
     bank = va.REPO / "library"
     work = va.WORK
     paths = [bank / "smak/jonas.md", work / "FILMER.md", root() / "chattomdomen.json", root() / AUTO]
@@ -31,6 +32,7 @@ def inputs():
     paths.extend(sorted(work.glob("*/versioner/v*/granskning.json")))
     paths.extend(sorted(work.glob("*/resultat/*.mp4")))
     paths.extend(sorted(work.glob("*/versioner/v*/*.mp4")))
+    paths.extend(sorted((root() / "filmdrag").glob("*.json")))
     digest = hashlib.sha256()
     for path in paths:
         if path.is_file():
@@ -229,6 +231,7 @@ def add_chats(path, archive, decisions, counts, docs, known, samples):
             dict(
                 film=refs[0].split("/")[0],
                 version=",".join(r.split("/")[1] for r in refs),
+                hashes=sorted({item["sha256"] for ref in refs for item in archive[ref][1]}),
                 x=np.mean(vectors, axis=0).tolist(),
                 y=y,
                 relaterade=sorted(projects),
@@ -281,11 +284,13 @@ def film_history(files, index):
             counts[status] += 1
             decisions[ref] = int(status == "godkänd")
             vectors = []
+            hashes = []
             for item in meta.get("filer", []):
                 if source == "FILMER.md" and (film, item.get("sha256")) not in approved:
                     continue
                 try:
                     vectors.append(measure_file(p.parent, item))
+                    hashes.append(item["sha256"])
                 except (ValueError, KeyError, OSError, subprocess.SubprocessError):
                     counts["oläsbara_filer"] += 1
             if vectors:
@@ -293,6 +298,7 @@ def film_history(files, index):
                     dict(
                         film=film,
                         version=p.parent.name,
+                        hashes=sorted(set(hashes)),
                         x=np.mean(vectors, axis=0).tolist(),
                         y=int(status == "godkänd"),
                     )
@@ -412,6 +418,7 @@ def profile(refresh=False):
     text, index = [p.read_text(encoding="utf-8-sig") if p.exists() else "" for p in paths[:2]]
     films, feedback, known, samples = film_history(paths, index)
     films["blindtest"] = film_test(samples)
+    films["kreativ"] = creative.report(samples)
     films["vikt"] = film_weights(samples).round(6).tolist() if films["blindtest"]["aktiv"] else [0.0] * 5
     examples = notes(text)
     result = dict(

@@ -28,9 +28,12 @@
           <span class="badge {{ v.granskning.status }}">{{ v.granskning.status|capfirst }}</span></div>
         <div class="muted">{{ v.datum|slice:":16"|cut:"T" }} {% if v.av %}· {{ v.av }}{% endif %} · {% for f in v.filer %}{{ f.format }} {{ f.langd|floatformat:1 }} s{% if not forloop.last %}, {% endif %}{% endfor %}</div>
         {% if v.andring %}<div>{{ v.andring }}</div>{% endif %}
-        {% if v.ai.version == "film-granskare/2" %}
+        {% if v.ai.version == "film-granskare/2" or v.ai.version == "film-granskare/3" %}
         <details class="ai"><summary><b>Filmgranskning</b> · {{ v.ai.summary }}{% if v.ai.status != "done" %} · Ofullständig{% endif %}</summary>
           {% if v.ai.reason %}<p>{{ v.ai.reason }}</p>{% endif %}
+          {% if v.ai.filmprofil %}<p><b>Preliminär smakprognos · {{ v.ai.filmprofil.prognos }}</b>
+          {% if v.ai.filmprofil.bidrag %} · {{ v.ai.filmprofil.bidrag|join:", " }}{% endif %}
+          {% if v.ai.filmprofil.fel %} · {{ v.ai.filmprofil.fel }}{% endif %}</p>{% endif %}
           {% for f in v.ai.format %}
           <h4>{{ f.format }} · {{ f.fil }}</h4>
           {% if f.qa.saknas %}<p>QA saknas för det här formatet.</p>{% endif %}

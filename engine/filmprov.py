@@ -6,13 +6,25 @@ import json
 import subprocess
 import tempfile
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field
 
 Beslut = Literal["godkänd", "underkänd", "osäker"]
 MAX_BYTES = 14 * 1024 * 1024
-VERSION = "kreativ/1"
+VERSION = "kreativ/2"
+
+Poang = Annotated[int, Field(strict=True, ge=1, le=5)]
+
+
+class FilmDrag(BaseModel):
+    dramaturgi: Poang = Field(description="Krok, utveckling och upplösning för filmens syfte")
+    humor: Poang | None = Field(description="Hur väl landar skämtet? Null om ingen humor avses")
+    originalitet: Poang = Field(description="Egen idé och oväntade val som tillför något")
+    typografi: Poang | None = Field(description="Läsbarhet, hierarki och placering. Null om text saknas")
+    tajming: Poang = Field(description="Rytm, pauser, övergångar och tid att uppfatta poängen")
+    effekter: Poang | None = Field(description="Trovärdig rörelse och integrering av effekter. Null utan effekter")
+    samspel: Poang | None = Field(description="Hur ljud, tal och bild förstärker varandra. Null om ljud inte hörs")
 
 
 class Rattning(BaseModel):
@@ -21,6 +33,7 @@ class Rattning(BaseModel):
 
 
 class Kreativ(BaseModel):
+    drag: FilmDrag
     budskap: str = Field(description="Vad förstod en ny tittare och vilket nästa steg blev tydligt?")
     krok: str = Field(description="Vad får en tittare att stanna eller scrolla under första två sekunderna?")
     berattelse: str = Field(description="Hänger löftet, vändningen och slutet ihop? Fungerar humorn om sådan finns?")
@@ -40,6 +53,10 @@ Granska om personer, föremål, rörelser och ljud hör ihop genom klippen. Var 
 ser och hör utan att gissa ursprung eller teknisk kvalitet. Påstå inte exakt synk eller bildrutefel
 du inte kan belägga. Lägg alla ljudobservationer i ljudfältet. Frånvaro av tillgängligt ljud är
 inget bevis på en tyst film. Utgå från konkret effekt på tittaren, undvik allmänna förbättringsråd.
+Betygsätt varje drag oberoende med heltal 1–5. 1 = tydligt bristfälligt, 2 = stör,
+3 = fungerande, 4 = starkt, 5 = exceptionellt väl genomfört. Ge null där draget inte
+är tillämpligt eller inte kan bedömas och null är tillåtet. Bedöm aldrig avsaknad av humor
+eller effekter som en brist i sig.
 Godkänd betyder att utförandet är redo att visas i avsett sammanhang. Underkänd betyder att ett
 konkret problem kräver omtag. Välj osäker när underlaget inte räcker. Föreslå inga onödiga ändringar."""
 
@@ -96,6 +113,7 @@ def bedom(video: str, info: dict) -> dict:
     data = result.model_dump()
     if not info["ljudspar"]:
         data["ljud"] = None
+        data["drag"]["samspel"] = None
     data.update(version=VERSION, model=usage.get("model"), cost_usd=usage.get("cost_usd"))
     return data
 

@@ -65,7 +65,9 @@ class QaVideoTest(TestCase):
 def _svar(**args):
     fixes = [{"tid": "0–3", "fix": "Lägg in rörelse."}]
     if args["schema"] is filmprov.Kreativ:
-        return filmprov.Kreativ(budskap="Golf", krok="Grönt", berattelse="Stilla", trovardighet="Ok",
+        return filmprov.Kreativ(drag=dict(dramaturgi=3, humor=None, originalitet=3, typografi=4,
+                                         tajming=4, effekter=None, samspel=3),
+                                budskap="Golf", krok="Grönt", berattelse="Stilla", trovardighet="Ok",
                                 ljud="Ljud", tveksamt=[], rattningar=fixes, beslut="godkänd", motiv="Tydlig"), {}
     return filmgranskare.FilmGranskning(summary="Inget händer.", jonas_gissning="underkänd",
                                         jonas_varfor="Död tid", upprepade_fel=["Död tid"], rattat=[],
@@ -152,11 +154,12 @@ class FilmgranskareTest(TestCase):
     def test_uppfoljning_haller_isar_bedomningarna(self):
         v1, _ = self._versioner()
         data = {"status": "done", "created_at": "2020-01-01T10:00:00+01:00",
-                "kreativt_beslut": "godkänd", "jonas_gissning": "underkänd"}
+                "kreativt_beslut": "godkänd", "jonas_gissning": "underkänd", "filmprofil": {"prognos": "underkänd"}}
         (v1 / "ai-granskning.json").write_text(json.dumps(data), encoding="utf8")
         res = filmblindtest.folj_upp(self.work)
         self.assertEqual(res["utan_facit"]["missade_omtag"], 1)
         self.assertEqual(res["mot_uppdraget"]["rätt"], 1)
+        self.assertEqual(res["filmprofil"]["rätt"], 1)
 
     def test_utan_nyckel_hoppas_over_och_sparas(self):
         _, v2 = self._versioner()
@@ -177,6 +180,9 @@ class FilmgranskareTest(TestCase):
         self.assertEqual(va.version("film-a", 2)["ai"]["kreativt_beslut"], "godkänd")
         self.assertNotIn("score", res)
         self.assertIsNone(res["format"][0]["kreativ"]["ljud"])
+        self.assertIsNone(res["format"][0]["kreativ"]["drag"]["samspel"])
+        self.assertNotIn("fel", res["filmprofil"])
+        self.assertEqual(res["filmprofil"]["prognos"], "osäker")
         blind, taste = [x.kwargs for x in sa.call_args_list]
         self.assertEqual(set(blind["payload"]), {"sekunder", "ljudspar"})
         self.assertNotIn("Jonas", blind["system"])
@@ -190,6 +196,7 @@ class FilmgranskareTest(TestCase):
         self.assertContains(r, "AI-granskning 4/10")
         self.assertContains(r, "Död tid")
         self.assertContains(r, "Kreativt omdöme utan facit")
+        self.assertContains(r, "Preliminär smakprognos · osäker")
         self.assertContains(r, "Ej bedömt")
 
     def test_frys_bestallning_uteslut_senare_och_agent(self):

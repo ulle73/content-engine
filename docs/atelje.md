@@ -81,7 +81,7 @@ Planeringen och smakvyn uppdaterar automatiskt den lokala profilen när källorn
   annonsomgångar undanhållna. `company` och `batch` anger andelen ja–nej-kombinationer
   där ja fick högre poäng inom en undanhållen grupp av exempel. Lika poäng ger en halv träff.
   Båda resultaten ska vara bättre än slumpen för att startvikterna ska användas.
-- Filmer får en separat modell med även rörelse och ljudnivå. Beslut i
+- Filmklipp har en separat modell med även rörelse och ljudnivå. Beslut i
   `granskning.json` och godkännanden med exakt filmatchning i `work/FILMER.md` har företräde.
   Varje projekt har en sammanlagd vikt på högst ett. Det jämförda projektet och andra filmer
   med samma gemensamma chattomdöme undantas från den historiska skattningen.
@@ -100,6 +100,41 @@ Planeringen och smakvyn uppdaterar automatiskt den lokala profilen när källorn
   Ett omdöme om en del gäller bara den delen. Utkast, versionsordning och AI-betyg ger inga röster.
 - Historiken väger lättare efter hand som jämförbara A/B-val kommer in. Nya jämförelser av
   stillbild respektive film tränas var för sig. Tidigare omdömen räknas aldrig in som nya blindtest.
+
+## Kreativ filmprofil
+
+När en låst film granskas bedömer samma oberoende videoanrop även dramaturgi,
+humor, originalitet, typografi, tajming, effekternas trovärdighet och samspelet mellan
+ljud och bild. Det får en tillfällig, omkodad film med ljud, dess längd och uppgift om
+ljudspår. Varken filnamn, projektbeskrivning, tidigare omdömen eller smakfil följer med.
+Det separata anropet som bedömer filmen mot uppdraget ingår aldrig i träningen.
+
+Den första mätningen per filavtryck och analysversion sparas i `work/_atelje/filmdrag/`.
+Skalan är 1–5. Ej tillämpliga drag ger ett neutralt bidrag. Alla filer som hör till
+ett omdöme måste ha mätningar. Ta med mappen när du flyttar den lokala profilen.
+För äldre filmer som saknar mätningar finns `atelje filmdrag --max-anrop 10`.
+Det är en separat betald engångskörning via OpenRouter för högst tio saknade filer.
+Den ändrar inga original eller gamla rapporter. Chattinsamlingen gör inga API-anrop.
+
+Lokalt tränas en logistisk modell med bara de sju dragen. Ett gemensamt omdöme om
+flera format eller versioner får ett medelvärde. Varje projekt har begränsad vikt
+och ja och nej får tillsammans lika stor vikt per klass. Detaljsvar används i
+planeringen. De blir aldrig helhetsbetyg. Råden syns i `atelje plan`, i smakvyn och
+som en separat preliminär prognos i filmgranskningen. Ett plustecken visar vad som
+drog prognosen uppåt och ett minustecken vad som drog ned den. En prognos ändrar
+aldrig godkännandestatus. Modellen för en hel film används inte för att bedöma
+en lösryckt sekund i en jämförelse av två klipp.
+
+Blindtestet tränar om från början utan båda jämförda projekten. Projekt som delar
+omdömen eller identiska filmfiler hålls ihop även i flera led. Rangordningen mäts
+för par med olika helhetsbeslut. Lika poäng ger en halv träff. Varje projektpar
+väger lika i andelen rätt. Som referens används medelvärdet av de sju dragen utan
+personlig träning. En andra kontroll förutser ja eller nej med ett helt projekt
+undantaget åt gången. Historiska par är beroende av varandra och redovisas separat
+från nya A/B-val. För nya versioner utesluts det aktuella projektet redan före
+kontrollen av om modellen slår slumpen. Vid för lite stöd visas osäker.
+`python scripts/filmblindtest.py --historik` följer upp sparade prognoser som
+föregick ett daterat beslut i versionsarkivet. Chattsvar ingår inte i den räknaren.
 
 ## Nya filmomdömen i chatten
 
@@ -122,6 +157,7 @@ sparade meddelanden vid nästa körning. Det finns ingen automatisk läsning fr�
   `chattstatus.json` håller läspositioner och senaste kontroll. Inga nya chattdata
   checkas in. Smakvyn visar jobbets status och räknare. En otydlig versionskoppling
   kan ge en räknad avvikelse men inget träningsunderlag. Alla formuleringar känns inte igen.
-- Vid nya kopplingar byggs profilen om och blindtestet körs före eventuell rangordning.
+- Vid nya kopplingar, ändrade arkivbeslut eller nytillkomna filmdrag byggs profilen
+  om och blindtestet körs före eventuell rangordning.
   En versions officiella beslut har fortsatt företräde. Filmer flyttas, ändras eller
   publiceras aldrig av insamlingen.
