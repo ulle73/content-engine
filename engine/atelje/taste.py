@@ -80,7 +80,7 @@ def learn(conn, items=None, data=None, video=False):
     prior = np.zeros(len(FEATURES))
     video = video or bool(items and "version" in items[0])
     if video:
-        if items and items[0].get("film"):
+        if items and items[0].get("film") and data["filmer"]["blindtest"]["aktiv"]:
             prior[7:12] = history.film_weights(data["mätningar"], items[0]["film"])
         elif not items:
             prior[7:12] = data["filmer"]["vikt"]

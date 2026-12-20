@@ -14,7 +14,7 @@ from sklearn.model_selection import GroupKFold
 
 from .local import read, root, save, va
 
-SCHEMA = 3
+SCHEMA = 5
 MEASUREMENT_VERSION = 2
 STATUS = {"godkänd", "underkänd"}
 
@@ -23,7 +23,7 @@ def inputs():
     """Only local source files, never AI reports or the A/B database."""
     bank = va.REPO / "library"
     work = va.WORK
-    paths = [bank / "smak/jonas.md", work / "FILMER.md"]
+    paths = [bank / "smak/jonas.md", work / "FILMER.md", root() / "chattomdomen.json"]
     paths.extend(sorted((bank / "annonser/omgangar").glob("*.json")))
     paths.extend(sorted((work / "_annonser").glob("*/sida/bilder/*.jpg")))
     paths.extend(sorted(work.glob("*/versioner/v*/meta.json")))
@@ -123,12 +123,127 @@ def approved_files(index):
                 yield (slug[1], va.sha256(path)), parts[4]
 
 
+CHAT_LABELS = {"positiv": 1, "negativ": 0, "positiv med förbehåll": 1}
+
+
+def checked_refs(row, archive, verified):
+    """Match curated local excerpts to immutable versions, never by date or filename alone."""
+    if row["roll"] != "user" or row["program"] not in ("Claude", "Codex"):
+        raise ValueError
+    if row["typ"] not in (*CHAT_LABELS, "detalj") or not re.fullmatch("[0-9a-f]{64}", row["meddelande"]):
+        raise ValueError
+    if not all(isinstance(row[k], str) and row[k].strip() for k in ("citat", "ämne", "session")):
+        raise ValueError
+    if not isinstance(row["rad"], int) or row["rad"] < 1:
+        raise ValueError
+    refs = tuple(sorted(row["versioner"]))
+    if len({ref.split("/")[0] for ref in refs}) != 1:
+        raise ValueError
+    for ref in refs:
+        folder, items = archive[ref]
+        if not items or [item["sha256"] for item in items] != row["versioner"][ref]:
+            raise ValueError
+        if ref not in verified:
+            for item in items:
+                path = (folder / item["namn"]).resolve()
+                if (
+                    path.parent != folder.resolve()
+                    or path.suffix.lower() != ".mp4"
+                    or va.sha256(path) != item["sha256"]
+                ):
+                    raise ValueError
+            verified.add(ref)
+    return refs
+
+
+def message_id(row):
+    # Short replies such as "Godkänd" can be repeated for different deliveries.
+    return row["session"], row["rad"], row["meddelande"]
+
+
+def add_chats(path, archive, decisions, counts, docs, known, samples):
+    if not path.is_file():
+        return
+    try:
+        rows = read(path)
+        if not isinstance(rows, list):
+            raise ValueError
+    except (ValueError, OSError):
+        counts["oläsbar_chattfil"] += 1
+        return
+
+    seen, verified = set(), set()
+    groups = defaultdict(list)
+    by_ref = defaultdict(set)
+    for row in rows:
+        try:
+            refs = checked_refs(row, archive, verified)
+        except (ValueError, TypeError, KeyError, OSError):
+            counts["ogiltiga_chattkopplingar"] += 1
+            continue
+        key = (message_id(row), refs[0].split("/")[0])
+        if key in seen:
+            continue
+        seen.add(key)
+        known.update(refs)
+        label = row["typ"]
+        docs.append(
+            dict(källa=", ".join(refs), beslut=label, källa_beslut="chatt", text=row["citat"], ändring=row["ämne"])
+        )
+        if label == "detalj":
+            counts["chattdetaljer"] += 1
+            continue
+        groups[refs].append(row)
+        for ref in refs:
+            by_ref[ref].add(refs)
+
+    counts["chattmeddelanden"] = len({key[0] for key in seen})
+    counts["chattprojekt"] = len({key[1] for key in seen})
+    counts["chattversioner"] = len(verified)
+    # One opinion about two films is shared evidence. Keep both out of each other's test fold.
+    related = defaultdict(set)
+    for refs, group in groups.items():
+        for row in group:
+            related[message_id(row)].add(refs[0].split("/")[0])
+    for refs, group in groups.items():
+        labels = {CHAT_LABELS[r["typ"]] for r in group}
+        if len(labels) != 1 or any(len(by_ref[ref]) > 1 for ref in refs):
+            counts["chattkonflikter"] += 1
+            continue
+        y = labels.pop()
+        if any(ref in decisions for ref in refs):
+            conflict = any(ref in decisions and decisions[ref] != y for ref in refs)
+            counts["chattkonflikter" if conflict else "redan_bedömda"] += 1
+            continue
+        try:
+            vectors = [measure_file(archive[ref][0], item) for ref in refs for item in archive[ref][1]]
+        except (ValueError, KeyError, OSError, subprocess.SubprocessError):
+            counts["oläsbara_chattgrupper"] += 1
+            continue
+        projects = set().union(*(related[message_id(r)] for r in group))
+        qualified = all(r["typ"] == "positiv med förbehåll" for r in group)
+        samples.append(
+            dict(
+                film=refs[0].split("/")[0],
+                version=",".join(r.split("/")[1] for r in refs),
+                x=np.mean(vectors, axis=0).tolist(),
+                y=y,
+                relaterade=sorted(projects),
+                vikt=(0.5 if qualified else 1.0) / len(projects),
+            )
+        )
+        counts["nya_chattomdömen"] += 1
+        if qualified:
+            counts["med_förbehåll"] += 1
+
+
 def film_history(files, index):
     approved = dict(approved_files(index))
     counts = Counter()
     docs = []
     known = set()
     samples = []
+    archive, decisions = {}, {}
     for p in files:
         if p.name != "meta.json":
             continue
@@ -137,6 +252,8 @@ def film_history(files, index):
         if film.startswith(("_", ".")):
             continue
         counts["versioner"] += 1
+        ref = f"{film}/{p.parent.name}"
+        archive[ref] = (p.parent, meta.get("filer", []))
         gpath = p.with_name("granskning.json")
         g = read(gpath) if gpath.exists() else {}
         notes = g.get("kommentarer", [])
@@ -159,6 +276,7 @@ def film_history(files, index):
             status = ""
         if status:
             counts[status] += 1
+            decisions[ref] = int(status == "godkänd")
             vectors = []
             for item in meta.get("filer", []):
                 if source == "FILMER.md" and (film, item.get("sha256")) not in approved:
@@ -180,13 +298,13 @@ def film_history(files, index):
         # A recorded choice of e.g. a font is contextual, not a verdict on a film.
         if not (status or own or re.search(r"\bJonas(?:[: ]+(?:val|gillar|vill)|:)", desc, re.I)):
             continue
-        ref = f"{film}/{p.parent.name}"
         known.add(ref)
         docs.append(
             dict(
                 källa=ref, beslut=status or "detalj", källa_beslut=source, text=" ".join(own)[:600], ändring=desc[:360]
             )
         )
+    add_chats(root() / "chattomdomen.json", archive, decisions, counts, docs, known, samples)
     counts["uppmätta"] = len(samples)
     counts["projekt"] = len({row["film"] for row in samples})
     return dict(counts), docs, sorted(known), samples
@@ -224,16 +342,45 @@ def measure_file(folder, item):
 
 def film_weights(samples, exclude=None):
     """Treat versions of one project as a single unit of evidence."""
-    rows = [s for s in samples if s["film"] != exclude]
+    rows = [s for s in samples if s["film"] != exclude and exclude not in s.get("relaterade", [])]
     n = Counter(s["film"] for s in rows)
     # Require independent projects in each class. Do not copy the ad model to a film.
     if any(len({s["film"] for s in rows if s["y"] == label}) < 2 for label in (0, 1)):
         return np.zeros(5)
     x = np.asarray([s["x"] for s in rows])
     y = np.asarray([s["y"] for s in rows])
-    weights = np.array([1 / n[s["film"]] for s in rows])
+    weights = np.array([s.get("vikt", 1) / n[s["film"]] for s in rows])
     model = LogisticRegression(C=0.5).fit(x, y, sample_weight=weights)
     return model.coef_[0]
+
+
+def film_test(samples):
+    """Compare opposite verdicts with both projects and shared reviews held out."""
+    results = defaultdict(list)
+    for yes in samples:
+        if not yes["y"]:
+            continue
+        for no in samples:
+            if no["y"] or yes["film"] == no["film"]:
+                continue
+            pair = yes["film"], no["film"]
+            held = set(pair)
+            train_rows = [s for s in samples if held.isdisjoint(s.get("relaterade", [s["film"]]))]
+            weights = film_weights(train_rows)
+            if not weights.any():
+                continue
+            diff = (np.asarray(yes["x"]) - no["x"]) @ weights
+            results[pair].append(1.0 if diff > 0 else 0.5 if diff == 0 else 0.0)
+    # A project with many exports should not dominate the validation result.
+    scores = [np.mean(values) for values in results.values()]
+    score = float(np.mean(scores)) if scores else 0
+    return dict(
+        projektpar=len(scores),
+        jämförelser=sum(map(len, results.values())),
+        rätt=sum(map(sum, results.values())),
+        andel=round(score, 4) if scores else None,
+        aktiv=score > 0.5,
+    )
 
 
 def notes(text):
@@ -261,7 +408,8 @@ def profile(refresh=False):
     ads, skipped = observations(paths)
     text, index = [p.read_text(encoding="utf-8-sig") if p.exists() else "" for p in paths[:2]]
     films, feedback, known, samples = film_history(paths, index)
-    films["vikt"] = film_weights(samples).round(6).tolist()
+    films["blindtest"] = film_test(samples)
+    films["vikt"] = film_weights(samples).round(6).tolist() if films["blindtest"]["aktiv"] else [0.0] * 5
     examples = notes(text)
     result = dict(
         schema=SCHEMA,
