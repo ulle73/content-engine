@@ -64,7 +64,7 @@ def metrics(all_jobs):
 @owner
 @require_GET
 def home(request, kind="lokal", key=None):
-    from . import art, history, taste
+    from . import art, chat_collect, history, taste
 
     job = get(key) if key else None
     kind = job["kind"] if job else kind
@@ -79,6 +79,7 @@ def home(request, kind="lokal", key=None):
         history=[j for j in all_jobs if j["kind"] == kind],
         stats=taste.stats(),
         learned=history.summary(history.profile()) if kind == "smak" else None,
+        collection=chat_collect.status() if kind == "smak" else None,
         stories={k: v for k, v in art.STORIES.items() if k != "lokal"},
         metrics=metrics(all_jobs),
     )
