@@ -61,6 +61,7 @@ def db():
             id INTEGER PRIMARY KEY, series TEXT NOT NULL, a TEXT NOT NULL, b TEXT NOT NULL,
             prediction TEXT, reason TEXT, winner TEXT, delta TEXT, created TEXT, voted TEXT,
             UNIQUE(series,a,b));
+        CREATE TABLE IF NOT EXISTS video_pair(id INTEGER PRIMARY KEY);
         CREATE TABLE IF NOT EXISTS exposed(hash TEXT PRIMARY KEY, after_pair INTEGER);
         CREATE TABLE IF NOT EXISTS choice(
             category TEXT, item TEXT, vote TEXT, at TEXT, PRIMARY KEY(category,item));
@@ -72,16 +73,34 @@ def db():
         conn.close()
 
 
-def learn(conn):
-    rows = conn.execute("SELECT delta, a=winner FROM pair WHERE winner IN (a,b) ORDER BY id").fetchall()
+def learn(conn, items=None, data=None, video=False):
+    from . import history
+
+    data = history.profile() if data is None else data
+    prior = np.zeros(len(FEATURES))
+    video = video or bool(items and "version" in items[0])
+    if video:
+        if items and items[0].get("film"):
+            prior[7:12] = history.film_weights(data["mätningar"], items[0]["film"])
+        elif not items:
+            prior[7:12] = data["filmer"]["vikt"]
+    else:
+        prior[7:10] = data["annonser"]["vikt"]
+    # Weak initial influence. Direct choices take precedence, separately for each trait.
+    prior *= 0.5
+    rows = conn.execute(
+        """SELECT delta, a=winner FROM pair WHERE winner IN (a,b)
+                        AND (id IN (SELECT id FROM video_pair))=? ORDER BY id""",
+        (video,),
+    ).fetchall()
     if not rows:
-        return np.zeros(len(FEATURES))
+        return prior
     x = np.array([json.loads(r[0]) for r in rows])
     y = np.array([r[1] for r in rows])
     # Mirror each observation to remove left/right intercept bias.
     model = LogisticRegression(fit_intercept=False, C=0.5, max_iter=500)
     model.fit(np.vstack([x, -x]), np.r_[y, 1 - y])
-    return model.coef_[0]
+    return model.coef_[0] + prior / (1 + np.sum(np.abs(x), axis=0))
 
 
 def explain(contrib):
@@ -92,7 +111,7 @@ def explain(contrib):
 
 def rank(items):
     with db() as conn:
-        w = learn(conn)
+        w = learn(conn, items)
     matrix = np.array([x["features"] for x in items])
     centered = (matrix - matrix.mean(axis=0)) * w
     ranked = [dict(x, score=round(float(row.sum()), 4), reason=explain(row)) for x, row in zip(items, centered)]
@@ -116,17 +135,22 @@ def series_key(items):
 
 def pair(items):
     series = series_key(items)
+    if "version" in items[0]:
+        from . import history
+
+        known = set(history.profile()["kända"])
+        reveal([x for x in items if not x.get("film") or f"{x['film']}/v{x['version']:02d}" in known])
     choices = {x["hash"]: x for x in items}
     with db() as conn:
-        history = [dict(x) for x in conn.execute("SELECT * FROM pair WHERE series=?", (series,))]
-        pending = next((x for x in history if not x["voted"]), None)
+        previous = [dict(x) for x in conn.execute("SELECT * FROM pair WHERE series=?", (series,))]
+        pending = next((x for x in previous if not x["voted"]), None)
         if not pending:
-            used = {frozenset((x["a"], x["b"])) for x in history}
+            used = {frozenset((x["a"], x["b"])) for x in previous}
             exposed = {k for pair in used for k in pair}
             pairs = [(a, b) for a, b in itertools.combinations(choices, 2) if frozenset((a, b)) not in used]
             if not pairs:
                 return None
-            w = learn(conn)
+            w = learn(conn, items)
 
             def diff(a, b):
                 return np.subtract(choices[a]["features"], choices[b]["features"])
@@ -142,6 +166,8 @@ def pair(items):
                 "INSERT INTO pair(series,a,b,prediction,reason,delta,created) VALUES(?,?,?,?,?,?,?)",
                 (series, a, b, pred, explain(delta * w * np.sign(score)), json.dumps(delta.tolist()), now()),
             )
+            if "version" in items[0]:
+                conn.execute("INSERT INTO video_pair VALUES(?)", (cursor.lastrowid,))
             pending = dict(conn.execute("SELECT * FROM pair WHERE id=?", (cursor.lastrowid,)).fetchone())
         return {"id": pending["id"], "a": choices[pending["a"]], "b": choices[pending["b"]]}
 
@@ -196,10 +222,7 @@ def selections(category):
 
 def segment(folder, film, version, start, duration, labels, index):
     """Samma händelse kan infalla olika sent i två klippningar."""
-    import subprocess
     from pathlib import Path
-
-    from PIL import Image
 
     from . import effects
     from .local import va
@@ -229,6 +252,19 @@ def segment(folder, film, version, start, duration, labels, index):
         "+faststart",
         clip,
     )
+    vec = measure(clip)
+    vec[-3:] = [int(x in labels) for x in ("humor", "voice", "real")]
+    return {"id": index, "file": clip.name, "version": version, "film": film, "hash": va.sha256(clip), "features": vec}
+
+
+def measure(clip):
+    """Measure existing files through pipes. No video, audio or still is written."""
+    import subprocess
+
+    from PIL import Image
+
+    from . import effects
+
     raw = subprocess.check_output(
         [
             "ffmpeg",
@@ -236,6 +272,8 @@ def segment(folder, film, version, start, duration, labels, index):
             "error",
             "-i",
             str(clip),
+            "-t",
+            "120",
             "-vf",
             "fps=8,scale=96:120",
             "-f",
@@ -247,13 +285,17 @@ def segment(folder, film, version, start, duration, labels, index):
         timeout=60,
     )
     frames = np.frombuffer(raw, dtype=np.uint8).reshape((-1, 120, 96, 3))
-    vec = features(Image.fromarray(frames[len(frames) // 2]), dict(look="", large=False, center=False))
-    vec[-5] = float(np.mean(np.abs(np.diff(frames.astype(float), axis=0)))) / 32
+    if len(frames) < 2:
+        raise ValueError("För få bildrutor för en jämförelse.")
+    vec = np.mean(
+        [features(Image.fromarray(frame), dict(look="", large=False, center=False)) for frame in frames[::4]], axis=0
+    ).tolist()
+    vec[-5] = float(np.mean(np.abs(np.diff(frames.astype(np.int16), axis=0)))) / 32
     if any(s["codec_type"] == "audio" for s in effects.probe(clip)["streams"]):
         audio = subprocess.check_output(
-            ["ffmpeg", "-v", "error", "-i", str(clip), "-ac", "1", "-f", "f32le", "-"], timeout=60
+            ["ffmpeg", "-v", "error", "-i", str(clip), "-t", "120", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+            timeout=60,
         )
         if audio:
             vec[-4] = float(np.mean(np.frombuffer(audio, dtype="<f4") ** 2) ** 0.5) * 5
-    vec[-3:] = [int(x in labels) for x in ("humor", "voice", "real")]
-    return {"id": index, "file": clip.name, "version": version, "hash": va.sha256(clip), "features": vec}
+    return vec

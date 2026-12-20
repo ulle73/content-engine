@@ -68,3 +68,26 @@ Lokala jobb och råmaterial ligger under gitignorerade `work/`. Spara även
 Krav är FFmpeg och ffprobe på PATH, repots Pythonmiljö, materialindex, klubbpositioner
 och lokala original. Render saknar dessa privata filer. Testerna körs med
 `.venv/Scripts/python.exe manage.py test engine.atelje --settings=engine.test_settings`.
+
+## Tidigare omdömen
+
+Planeringen och smakvyn uppdaterar automatiskt den lokala profilen när källorna ändras.
+`atelje historik` räknar om profilen på begäran. Träningsdata och mätningar sparas bara i
+`work/_atelje/`. En körning behöver inga betalda anrop och skapar inga mediefiler.
+
+- Annonsbilder hämtas ur `work/_annonser` för uttryckliga ja och nej i `library/annonser/omgangar`.
+  Bildavtrycket kontrolleras. Dubbletter räknas en gång och motsägande svar hoppas över.
+  Modellen mäter färgmättnad, kontrast och ljus. Den prövas med hela företag respektive
+  annonsomgångar undanhållna. `company` och `batch` anger andelen ja–nej-kombinationer
+  där ja fick högre poäng inom en undanhållen grupp av exempel. Lika poäng ger en halv träff.
+  Båda resultaten ska vara bättre än slumpen för att startvikterna ska användas.
+- Filmer får en separat modell med även rörelse och ljudnivå. Endast tydliga beslut i
+  `granskning.json` och exakt filmatchning mot uttryckligen godkända filmer i `work/FILMER.md`
+  ger träningsetiketter. Flera format räknas som en version och varje projekt får samma
+  sammanlagda vikt. Det jämförda filmprojektet undantas från den historiska skattningen.
+  Små underlag kan ge osäkra samband. Höj till exempel aldrig ljudnivån på grund av en modellvikt.
+- Planeringen söker också i `library/smak/jonas.md` och i versionskommentarer och dokumenterade
+  detaljval. Använd relevanta exempel i beställningen. Utgå från vad Jonas faktiskt sade.
+  Ett omdöme om en del gäller bara den delen. Utkast, versionsordning och AI-betyg ger inga röster.
+- Historiken väger lättare efter hand som jämförbara A/B-val kommer in. Nya jämförelser av
+  stillbild respektive film tränas var för sig. Tidigare omdömen räknas aldrig in som nya blindtest.

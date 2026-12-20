@@ -118,9 +118,10 @@ def design_round(folder, course, headline, sub):
     for i, style in enumerate(taste.variants(), 1):
         img = caption(bg, course["name"], headline, sub, style)
         path = folder / f"val-{i:02}.jpg"
-        img.crop((0, 285, W, 1635)).save(path, quality=95)
+        card = img.crop((0, 285, W, 1635))
+        card.save(path, quality=95)
         items.append(
-            {"id": i, "file": path.name, "hash": va.sha256(path), "features": taste.features(img, style), **style}
+            {"id": i, "file": path.name, "hash": va.sha256(path), "features": taste.features(card, style), **style}
         )
         images.append(img)
     contact(images, folder / "alla.jpg")
