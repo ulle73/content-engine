@@ -17,7 +17,12 @@
 <p><strong>Din historik</strong> · {{ learned.annonser.ja }} ja och {{ learned.annonser.nej }} nej till annonsbilder. {{ learned.filmer.uppmätta|default:0 }} helhetsomdömen från {{ learned.filmer.projekt|default:0 }} filmprojekt. {{ learned.anteckningar }} smakanteckningar ger exempel när du planerar i chatten.</p>
 {% if learned.filmer.chattmeddelanden %}<p><strong>Tidigare chattar</strong> · {{ learned.filmer.chattmeddelanden }} meddelanden om {{ learned.filmer.chattprojekt }} projekt berör {{ learned.filmer.chattversioner }} versioner. {{ learned.filmer.nya_chattomdömen|default:0 }} nya helhetsomdömen ingår i siffran ovan. {{ learned.filmer.chattdetaljer|default:0 }} detaljomdömen hjälper vid planering.</p>{% endif %}
 {% if collection %}<p><strong>Automatisk insamling</strong> · {% if collection.ok %}Körs lokalt{% else %}Kontroll saknas eller misslyckades{% endif %}{% if collection.checked %} · senast kontrollerad {{ collection.checked }} · {{ collection.trained }} nya kopplingar · {{ collection.unresolved }} oklara svar utanför träningen{% endif %}.</p>{% endif %}
-{% if not learned.filmer.blindtest.aktiv %}<p>Filmerna får inga poäng från historiken ännu. I blindtestet behöver modellen slå slumpen på andra projekt. Dina kommentarer används i planeringen.</p>{% endif %}
+{% with profile=learned.filmer.kreativ %}
+<p><strong>Kreativ filmprofil</strong> · {{ profile.omdömen }} omdömen från {{ profile.projekt }} projekt.
+{% if profile.blindtest.projektpar %}I det historiska blindtestet rangordnade modellen rätt i {% widthratio profile.blindtest.andel 1 100 %} % av fallen, med samma vikt för vart och ett av {{ profile.blindtest.projektpar }} projektpar.{% endif %}
+{% if profile.blindtest.aktiv %}Preliminära samband · {{ profile.samband|join:", " }}.{% else %}Prognosen vilar tills modellen slår slumpen.{% endif %}
+{% if profile.saknas %}{{ profile.saknas }} omdömen saknar komplett filmanalys.{% endif %}</p>
+{% endwith %}
 <p><strong>Nya jämförelser</strong> · {{ stats.choices }} val · {{ stats.correct }} rätt av {{ stats.total }} prognoser på {{ stats.eligible }} helt nya par · träffsäkerhet {{ stats.accuracy }}. Målet är 75 %.</p>
 {% elif kind == "ide" %}<p>{{ metrics.yes }} av {{ metrics.judged }} bedömda finalister valda för produktion.</p>
 {% elif kind == "effekt" %}<p>{{ metrics.uses }} av {{ metrics.approved }} godkända Ateljéfilmer använder en effekt. {{ metrics.reuse }} återanvändningar. Inspelningskostnad per godkänd film med effekt {{ metrics.cost|default_if_none:"saknar underlag" }}{% if metrics.cost != None %} kr{% endif %}.</p>

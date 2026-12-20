@@ -71,15 +71,19 @@ def utvardera(predictions, historik=False):
 
 
 def folj_upp(work):
-    """Jämför de två bedömningarna var för sig på samma versioner, utan nya API-anrop."""
-    creative, context = {}, {}
+    """Följ upp varje bedömning separat, utan nya API-anrop."""
+    creative, context, personal = {}, {}, {}
     for report in sorted(work.glob("*/versioner/v*/ai-granskning.json")):
         data = las(report)
+        prediction = (data.get("filmprofil") or {}).get("prognos")
+        if prediction in ("godkänd", "underkänd"):
+            personal[report.parent] = {"beslut": prediction, "created_at": data.get("created_at")}
         if data.get("status") != "done" or not data.get("kreativt_beslut") or not data.get("jonas_gissning"):
             continue
         for group, key in [(creative, "kreativt_beslut"), (context, "jonas_gissning")]:
             group[report.parent] = {"beslut": data[key], "created_at": data.get("created_at")}
-    return {"utan_facit": utvardera(creative, True), "mot_uppdraget": utvardera(context, True)}
+    return {"utan_facit": utvardera(creative, True), "mot_uppdraget": utvardera(context, True),
+            "filmprofil": utvardera(personal, True)}
 
 
 def main():

@@ -93,6 +93,26 @@ class ChatCollectionTests(SimpleTestCase):
         self.assertEqual(chats.collect(self.home)["added"], 0)
         self.assertFalse(list(local.va.WORK.glob("*/versioner/*/granskning.json")))
 
+    def test_automatic_creative_training_in_both_clients_and_late_archive_change(self):
+        from engine import filmprov
+        from . import film_features
+
+        self.append(self.cx, codex("assistant", LINK), codex("user", "Godkänd!"))
+        self.append(self.cl, claude("user", "gk-reel/v02 är underkänd"))
+        self.assertEqual(chats.collect(self.home)["added"], 2)
+        path = local.root() / "historik.json"
+        self.assertEqual(local.read(path)["filmer"]["kreativ"]["saknas"], 2)
+        for n in ("1", "2"):
+            film_features.store(n * 64, dict(version=filmprov.VERSION, drag=dict.fromkeys(filmprov.FilmDrag.model_fields, 4)))
+        self.assertEqual(chats.collect(self.home)["added"], 0)
+        self.assertEqual(local.read(path)["filmer"]["kreativ"]["omdömen"], 2)
+        folder = local.va.WORK / "gk-reel/versioner/v02"
+        local.save(folder / "granskning.json", dict(status="godkänd", av="Jonas"))
+        chats.collect(self.home)
+        self.assertEqual([r["y"] for r in local.read(path)["mätningar"]], [1, 1])
+        with patch.object(history, "profile", side_effect=AssertionError):
+            self.assertEqual(chats.collect(self.home)["added"], 0)
+
     def test_conflicting_versions_and_format(self):
         links = LINK + " och work/gk-reel/versioner/v02/film-4x5.mp4"
         self.append(

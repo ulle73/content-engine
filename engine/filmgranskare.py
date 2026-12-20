@@ -17,7 +17,7 @@ from . import filmprov
 
 ROT = Path(__file__).resolve().parents[1]
 SMAK = ROT / "library" / "smak" / "jonas.md"
-VERSION = "film-granskare/2"
+VERSION = "film-granskare/3"
 
 
 class FilmGranskning(BaseModel):
@@ -256,10 +256,38 @@ def _granska(vmapp: Path) -> dict:
     if not files:
         raise ValueError("Inga filmfiler i versionen")
     if len(files) == 1:
-        return _sammanfatta([_format(vmapp, files[0], context, not reason)], reason)
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        rows = list(pool.map(lambda f: _format(vmapp, f, context, not reason), files))
-    return _sammanfatta(rows, reason)
+        rows = [_format(vmapp, files[0], context, not reason)]
+    else:
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            rows = list(pool.map(lambda f: _format(vmapp, f, context, not reason), files))
+    data = _sammanfatta(rows, reason)
+    if any("kreativ" in row for row in rows):
+        try:
+            data["filmprofil"] = _profil(vmapp, files, rows)
+        except Exception as exc:
+            data["filmprofil"] = {"prognos": "osäker", "fel": type(exc).__name__}
+    return data
+
+
+def _profil(vmapp, files, rows):
+    from .atelje import creative, film_features, history
+    from . import versionsarkiv as va
+
+    scores = {}
+    for item, row in zip(files, rows):
+        if "kreativ" not in row:
+            continue
+        key = item["sha256"]
+        path = (vmapp / item["namn"]).resolve()
+        if path.parent != vmapp.resolve() or va.sha256(path) != key:
+            raise ValueError("Ändrad version")
+        # Freeze the first blind measurement for a given file, even on a later re-review.
+        if film_features.load(key) is None:
+            film_features.store(key, row["kreativ"])
+        scores[key] = film_features.load(key)
+    if any("kreativ" not in row for row in rows):
+        return {"prognos": "osäker", "fel": "Saknar format"}
+    return creative.forecast(history.profile()["mätningar"], vmapp.parent.parent.name, scores, scores.values())
 
 
 def granska(vmapp: Path) -> dict:
@@ -294,6 +322,9 @@ def rad(data: dict | None) -> str:
         lines.append(data.get("reason") or data.get("error") or "Delar av AI-granskningen saknas.")
     if data.get("kreativt_beslut"):
         lines.append(f"Kreativt omdöme {data['kreativt_beslut']} · mot uppdraget {data['jonas_gissning']}")
+    if profile := data.get("filmprofil"):
+        detail = ", ".join(profile.get("bidrag", [])) or profile.get("fel", "för lite stöd")
+        lines.append(f"Preliminär smakprognos {profile['prognos']} · {detail}")
     lines.extend("Återkommer · " + x for x in data.get("upprepade_fel", []))
     for r in data.get("rattningar", []):
         lines.append("  • " + (r["tid"] + " s · " if r.get("tid") else "") + r["fix"])

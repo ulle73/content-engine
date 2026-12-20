@@ -75,6 +75,7 @@ def review(version):
         ai=ai.get("summary"),
         beslut=ai.get("kreativt_beslut"),
         uppdrag=ai.get("jonas_gissning"),
+        filmprofil=ai.get("filmprofil"),
         rättningar=ai.get("rattningar", []),
     )
 

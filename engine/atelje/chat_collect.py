@@ -325,6 +325,19 @@ def status():
         return dict(ok=False)
 
 
+def review_stamp():
+    """Notice archive decisions and late measurements without loading sklearn on idle ticks."""
+    digest = hashlib.sha256()
+    files = [root() / AUTO, root() / "chattomdomen.json", va.WORK / "FILMER.md"]
+    files.extend(sorted(va.WORK.glob("*/versioner/v*/granskning.json")))
+    files.extend(sorted((root() / "filmdrag").glob("*.json")))
+    for path in files:
+        if path.is_file():
+            info = path.stat()
+            digest.update(f"{path}|{info.st_mtime_ns}|{info.st_size}\n".encode())
+    return digest.hexdigest()
+
+
 def collect(home=None, enable=False):
     state_path = root() / STATE
     now = datetime.now(timezone.utc).isoformat()
@@ -360,10 +373,12 @@ def collect(home=None, enable=False):
     if len(rows) != initial:
         save(output, rows)
     # Write the cursor last. If training failed, retry on the next tick even after a crash.
-    if len(rows) != state.get("trained", 0):
+    stamp = review_stamp()
+    if len(rows) != state.get("trained", 0) or stamp != state.get("review_stamp"):
         from .history import profile
 
-        profile(refresh=True)
+        profile()
+        state["review_stamp"] = stamp
         state["trained"] = len(rows)
         state["trained_at"] = now
     state.update(

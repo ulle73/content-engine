@@ -22,6 +22,8 @@ def parser():
     plan = sub.add_parser("plan", help="Lokala val, effekter, banor och verktyg för uppdraget")
     plan.add_argument("brief", nargs="?", default="")
     sub.add_parser("historik", help="Läs om historiken och träna om den lokala profilen")
+    enrich = sub.add_parser("filmdrag", help="Analysera äldre bedömda filmer via betalda videoanrop")
+    enrich.add_argument("--max-anrop", type=int, required=True)
     places = sub.add_parser("banor")
     places.add_argument("sok", nargs="?", default="")
     places.add_argument("--uppdatera", action="store_true")
@@ -97,6 +99,7 @@ def plan(brief):
     result = {
         "smak": profile,
         "filmsmak_preliminär": video,
+        "kreativ_filmsmak": prior["filmer"]["kreativ"],
         "tolkning": "Svaga samband för rangordning, inte instruktioner för utformning eller ljudnivå. Prioritera konkreta omdömen.",
         "historik": history.summary(prior),
         "relevanta_omdömen": history.relevant(prior, brief),
@@ -219,6 +222,15 @@ def run(args):
     from engine.atelje import taste
 
     action = args.action
+    if action == "filmdrag":
+        from engine.atelje import film_features, history
+        from scripts import versioner  # noqa: F401 – samma lokala .env som vid sparande
+
+        if not os.environ.get("OPENROUTER_API_KEY", "").strip():
+            raise ValueError("OPENROUTER_API_KEY saknas")
+        results = film_features.backfill(history.profile()["mätningar"], args.max_anrop)
+        history.profile(refresh=True)
+        return results
     if action == "historik":
         from engine.atelje import history
 
