@@ -594,6 +594,10 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("index")
+    b = sub.add_parser("bildsok", help="Sök motiv, personer, ljus och plats för text i banbilder")
+    b.add_argument("fraga")
+    b.add_argument("--format", default="9:16", choices=["9:16", "4:5", "1:1", "16:9"])
+    b.add_argument("--uppdatera", action="store_true")
     sub.add_parser("ljud")
     s = sub.add_parser("sortera")
     s.add_argument("--flytta", action="store_true")
@@ -604,6 +608,11 @@ def main(argv=None) -> int:
     r.add_argument("--hamta", action="store_true")
     r.add_argument("--rea", action="store_true")
     a = ap.parse_args(argv)
+    if a.cmd == "bildsok":
+        sys.path.insert(0, str(ROOT))
+        from engine.atelje.photo_search import search
+        print(json.dumps(search(a.fraga, a.format, refresh=a.uppdatera), ensure_ascii=False, indent=2))
+        return 0
     if a.cmd == "index":
         index()
         return 0

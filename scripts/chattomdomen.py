@@ -13,8 +13,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--starta", action="store_true", help="Aktivera insamling från och med nu")
     args = parser.parse_args()
-    result = collect(enable=args.starta)
+    result = collect(enable=args.starta, sync=True)
     if sys.stdout:
         print(json.dumps(result))
+    from engine.atelje.motion_preview import resume
+    resume()
     if result["errors"]:
         sys.exit(1)

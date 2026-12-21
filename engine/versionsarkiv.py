@@ -147,7 +147,7 @@ def filmer() -> list[dict]:
         if not vs:
             continue
         senaste = vs[-1]
-        godkand = next((v for v in reversed(vs) if v["granskning"].get("status") == "godkänd"), None)
+        godkand = next((v for v in reversed(vs) if beslut(v["granskning"]) == "godkänd"), None)
         ut.append({"film": d.name, "antal": len(vs), "senaste": senaste, "godkand": godkand,
                    "oppna": sum(1 for v in vs for k in v["granskning"].get("kommentarer", []) if not k.get("klar"))})
     return sorted(ut, key=lambda f: f["senaste"]["datum"], reverse=True)
@@ -214,7 +214,9 @@ def spara(film: str | Path, videor: list[str | Path], andring: str = "", kalla: 
             "-q:v", "4", tmp / "kontakt.jpg")
 
     kopierat = []
-    monster = kalla if kalla is not None else STANDARD_KALLA
+    monster = list(kalla if kalla is not None else STANDARD_KALLA)
+    if monster:  # an archive import (kalla=[]) has no known sources
+        monster.extend(["film.json", "lager/*/rader/*.png"])
     (tmp / "kalla").mkdir()
     for m in monster:
         for k in sorted(mapp.glob(m)):
@@ -222,6 +224,8 @@ def spara(film: str | Path, videor: list[str | Path], andring: str = "", kalla: 
                 continue
             rel = k.relative_to(mapp)
             dst = tmp / "kalla" / rel
+            if dst.exists():
+                continue
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(k, dst)
             kopierat.append({"fil": str(rel).replace("\\", "/"), "sha256": sha256(k)})
@@ -269,12 +273,32 @@ def markera_kommentar(film, nr, kid: str, klar: bool = True) -> None:
     _skriv_json(p, g)
 
 
-def satt_status(film, nr, status: str) -> None:
+def beslut(g):
+    """Only explicit owner verdicts. Legacy records without authors must not mix in agent notes."""
+    if g.get("status") not in STATUSAR[1:]:
+        return None
+    if "status_av" in g:
+        return g["status"] if g["status_av"] == "Jonas" else None
+    if g.get("av", "Jonas") == "Jonas" and all(c.get("av") == "Jonas" for c in g.get("kommentarer", [])):
+        return g["status"]
+    return None
+
+
+def nollstalld(g):
+    return g.get("status") == "utkast" and bool(g.get("status_datum"))
+
+
+def satt_status(film, nr, status: str, *, av=None, kalla="versionsarkiv") -> None:
     if status not in STATUSAR:
         raise ArkivFel(f"Okänd status: {status}")
     p, g = _granskning(film, nr)
     g["status"] = status
     g["status_datum"] = _nu()
+    if av is None:
+        g.pop("status_av", None)
+    else:
+        g["status_av"] = av
+    g["status_kalla"] = kalla
     _skriv_json(p, g)
 
 

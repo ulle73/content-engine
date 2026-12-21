@@ -14,7 +14,7 @@ from pathlib import Path
 ROT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROT))
 
-from engine import filmprov  # noqa: E402
+from engine import filmprov, versionsarkiv  # noqa: E402
 
 
 def blind(path):
@@ -41,12 +41,7 @@ def las(p):
 
 def beslut(path):
     g = las(path / "granskning.json")
-    if g.get("status") not in {"godkänd", "underkänd"}:
-        return None
-    authors = {k.get("av") for k in g.get("kommentarer", [])}
-    if authors - {"Jonas"} or g.get("av", "Jonas") != "Jonas":
-        return None
-    return g
+    return g if versionsarkiv.beslut(g) and g.get("status_kalla") != "verifierad chatt" else None
 
 
 def utvardera(predictions, historik=False):

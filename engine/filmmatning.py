@@ -112,20 +112,26 @@ def _rubriker(path, qa, w, h):
     times, pairs = defaultdict(list), defaultdict(list)
     for row in qa.get("texter", []):
         box = row["box"]
-        if box[3] - box[1] >= .08 * w and box[2] - box[0] > .25 * w:
+        if 0 <= box[0] < box[2] <= w and 0 <= box[1] < box[3] <= h:
             times[row["t"]].append(row)
     for t, rows in times.items():
         rows.sort(key=lambda r: r["box"][1])
         for a, b in zip(rows, rows[1:]):
-            if b["box"][1] - a["box"][3] < .05 * w:
+            if (b["box"][1] - a["box"][3] < .05 * w and b["box"][1] > a["box"][1]
+                    and min(a["box"][2], b["box"][2]) > max(a["box"][0], b["box"][0])):
                 pairs[key(a), key(b)].append((t, a["box"], b["box"], (a["text"], b["text"])))
     for samples in sorted(pairs.values(), key=len, reverse=True)[:6]:
         t, upper, lower, labels = samples[len(samples) // 2]
         rgb = _frames(path, w, h, .24, start=t, color=True, fps=5)
-        gap = _gold_gap(rgb[0], upper, lower) if len(rgb) else None
+        from .filmtext import pixel_gap
+        gap = pixel_gap(rgb[0], upper, lower) if len(rgb) else None
+        if gap is None and len(rgb):
+            gap = _gold_gap(rgb[0], upper, lower)
+        if gap is None:
+            yield "okänt", f"{t:g} s · kunde inte skilja textraderna från bakgrunden."
         if gap is not None:
             yield ("risk" if gap < 20 * w / 1080 else "mätt",
-                   f"{t:g} s · {' / '.join(labels)} · cirka {gap} px fri höjd mellan guldraderna.")
+                   f"{t:g} s · {' / '.join(labels)} · cirka {gap} px fri höjd mellan textraderna.")
 
 
 def _svep(path, aspect):
@@ -251,6 +257,14 @@ def mat(path: Path, qa: dict, context: str):
                 check("Koppljud", _kopp, path, fx)
     else:
         rows.append({"prov": "Ljud", "niva": "okänt", "text": "Inget ljudspår i filmen."})
+    if w*h <= 4096*2160:
+        from .filmtext import layers
+        folder = path.parent / "kalla/lager" / f"{w//math.gcd(w,h)}x{h//math.gcd(w,h)}" / "rader"
+        try:
+            for level, msg in layers(folder, w, h):
+                rows.append({"prov": "Textlager", "niva": level, "text": msg})
+        except (OSError, ValueError):
+            rows.append({"prov": "Textlager", "niva": "okänt", "text": "Oläsbara textlager."})
     if qa.get("texter") and w*h <= 4096*2160:
         try:
             for level, msg in _rubriker(path, qa, w, h):
@@ -263,6 +277,12 @@ def mat(path: Path, qa: dict, context: str):
         if any(word in context for word in ("telefon", "mobilen", "iphone")) and any(
                 word in context for word in ("demo", "instruktion", "appfilm", "ladda ner appen")):
             check("Skärmrörelse", _telefon, path, h/w)
+    try:
+        from .filmrorelse import inspect
+        for label, level, message in inspect(path, info, _frames, _audio, SR):
+            rows.append({"prov": label, "niva": level, "text": message})
+    except Exception as exc:
+        rows.append({"prov": "Rörelse och ljud", "niva": "okänt", "text": f"Mätning saknas ({type(exc).__name__})."})
     source = path.parent / "kalla/scen_blender.py"
     if source.is_file():
         check("Kortens rörelse", _kort, source)

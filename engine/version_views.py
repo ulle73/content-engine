@@ -164,7 +164,9 @@ def kommentar(request, film, nr):
 def status(request, film, nr):
     _version(film, nr)
     try:
-        va.satt_status(film, nr, _json(request).get("status", ""))
+        author = request.user.get_username()
+        va.satt_status(film, nr, _json(request).get("status", ""),
+                       av="Jonas" if request.user.is_superuser or author.casefold() == "jonas" else author)
     except va.ArkivFel as e:
         return JsonResponse({"fel": str(e)}, status=400)
     _uppdatera_fardigt()
