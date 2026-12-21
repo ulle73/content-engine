@@ -26,6 +26,8 @@ import argparse
 import datetime as dt
 import difflib
 import html
+import hashlib
+from collections import Counter
 import json
 import os
 import re
@@ -265,16 +267,65 @@ def _ark(rutor: list[tuple[Path, str, str]], ut: Path, kol: int, b: int, h: int)
     return ut
 
 
-def smakark(ut: Path) -> Path | None:
-    """De senaste ja (grönt) och nej (rött), så att den som letar ser smaken i bild."""
-    farg = {"ja": "green", "nej": "red"}
-    rutor: dict[str, list] = {"ja": [], "nej": []}
+def utfall(omg, nr, paths=None, status=None):
+    """Private, version-bound verdicts on our own executions. Never change the reference vote."""
+    directory = mapp(omg) / "utfall"
+    file = directory / f"{int(nr)}.json"
+    rows = json.loads(file.read_text(encoding="utf-8")) if file.exists() else {}
+    for path in paths or []:
+        path = Path(path).resolve()
+        if not path.is_relative_to(WORK.parent.resolve()) or path.suffix.lower() not in (".jpg", ".jpeg", ".png", ".webp", ".mp4") or not path.is_file():
+            raise Fel("Ange en färdig fil i work/")
+        key = hashlib.sha256(path.read_bytes()).hexdigest()
+        rows[key] = dict(fil=str(path), status=status or rows.get(key, {}).get("status", "utkast"))
+    if paths:
+        directory.mkdir(parents=True, exist_ok=True)
+        tmp = file.with_suffix(".tmp")
+        tmp.write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
+        tmp.replace(file)
+    votes = set()
+    for key, row in rows.items():
+        path = Path(row["fil"])
+        if (path.resolve().is_relative_to(WORK.parent.resolve()) and path.is_file()
+                and hashlib.sha256(path.read_bytes()).hexdigest() == key):
+            votes.add(row["status"])
+    return int("godkänd" in votes) - int("underkänd" in votes)
+
+
+def urval(status, count):
+    """Spread samples over styles, companies and batches, favour successful adaptations."""
+    pool, seen = [], set()
     for r in reversed(omgangar()):
         for a in visade(r):
             fil = mapp(r["omgang"]) / "sida" / "bilder" / a["fil"]
-            if a.get("status") in rutor and fil.is_file():
-                rutor[a["status"]].append((fil, f"{a['status'].upper()} {a['foretag']}", farg[a["status"]]))
-    alla = rutor["ja"][:18] + rutor["nej"][:12]
+            key = a.get("avtryck") or str(fil)
+            if a.get("status") != status or key in seen or not fil.is_file():
+                continue
+            seen.add(key)
+            pool.append(dict(fil=fil, typ=a.get("typ") or "övrig", bolag=a["foretag"].casefold(),
+                             omg=r["omgang"], nr=a["nr"], namn=a["foretag"], utfall=utfall(r["omgang"], a["nr"])))
+    sizes = Counter(a["typ"] for a in pool)
+    used = {k: Counter() for k in ("typ", "bolag", "omg")}
+    result = []
+    while pool and len(result) < count:
+        def cost(a):
+            return (used["typ"][a["typ"]] > 0,
+                    used["typ"][a["typ"]] / sizes[a["typ"]]**.5 + .4*used["bolag"][a["bolag"]]
+                    + .03*used["omg"][a["omg"]] - .2*a["utfall"])
+        best = min(pool, key=cost)
+        result.append(best)
+        for k in used:
+            used[k][best[k]] += 1
+        pool.remove(best)
+    return result
+
+
+def smakark(ut: Path) -> Path | None:
+    alla = []
+    for status, n, color in (("ja", 18, "green"), ("nej", 12, "red")):
+        for a in urval(status, n):
+            label = f"{status.upper()} {a['typ']} #{a['nr']} {a['namn']}"
+            alla.append((a["fil"], label, color))
     return _ark(alla, ut, 6, 300, 330) if alla else None
 
 
@@ -547,12 +598,16 @@ def valj(omg: str, val: dict[int, str], resten: str | None = None) -> dict:
     return reg
 
 
-def byggd(omg: str, nr: int, var: str) -> None:
+def byggd(omg: str, nr: int, var: str, paths=None, status=None) -> None:
     with _las:
         reg = las(omg)
         a = next((a for a in visade(reg) if a["nr"] == nr), None)
         if not a:
             raise Fel(f"Nummer {nr} finns inte i {omg}.")
+        if status and not paths:
+            raise Fel("Slutomdömet behöver en exakt fil (--fil)")
+        if paths:
+            utfall(omg, nr, paths, status)
         a["byggd"] = var
         spara(reg)
 
@@ -652,7 +707,7 @@ def _kommandon() -> argparse.ArgumentParser:
     lagg("visa", port={"type": int, "default": PORT})
     lagg("val", omg={"flagga": False, "nargs": "?", "default": ""}, ja={"default": ""}, nej={"default": ""},
          resten={"choices": ("ja", "nej")})
-    lagg("byggd", "omg", nr={"flagga": False, "type": int}, var={"flagga": False})
+    lagg("byggd", "omg", nr={"flagga": False, "type": int}, var={"flagga": False}, fil={"action": "append"}, omdome={"choices": ["godkänd", "underkänd", "utkast"]})
     lagg("mappar")
     lagg("status")
     return p
@@ -704,7 +759,7 @@ def _kor(a) -> int:
         n = synka_mappar()
         print(f"{MAT / '06 Inspiration' / 'Annonser'}: {n['ja']} ja, {n['nej']} kasserade, {n['saknas']} utan bild")
     elif a.k == "byggd":
-        byggd(a.omg, a.nr, a.var)
+        byggd(a.omg, a.nr, a.var, a.fil, a.omdome)
         print(f"{a.omg} {a.nr}: byggd i {a.var}")
     else:
         for r in omgangar():

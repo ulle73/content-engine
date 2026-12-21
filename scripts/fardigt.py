@@ -130,9 +130,13 @@ def _omdomen(proj: str) -> tuple[dict[str, str], dict[str, tuple[Path, str]]]:
     status, filer = {}, {}
     for v in va.versioner(proj):
         for x in v.get("filer", []):
-            status[x["sha256"]] = v["granskning"].get("status", "utkast")
+            g = v["granskning"]
+            decision = va.beslut(g)
+            if not decision and not va.nollstalld(g) and x["sha256"] in status:
+                continue
+            status[x["sha256"]] = decision or "utkast"
             filer[x["sha256"]] = (Path(v["mapp"]) / x["namn"], v["namn"])
-    return status, {sha: f for sha, f in filer.items() if status[sha] == "godkänd" and f[0].is_file()}
+    return status, {sha: f for sha, f in filer.items() if status[sha] == "godkänd" and f[0].is_file() and va.sha256(f[0]) == sha}
 
 
 def platta() -> dict[str, Path]:

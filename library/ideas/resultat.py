@@ -14,11 +14,8 @@ Flöde (skills/ny-video avsnitt 4):
      Allt i work/ är gitignorerat: repot är publikt, siffrorna stannar lokalt.
   3. python library/ideas/resultat.py rapport [--sasong deadline]
 
-Mätbarhet (sasonger.json → matbarhet): kr per kundvagn är bara så säker som antalet kundvagnar (Poisson):
-  för lite   < 10 kundvagnar eller < 500 kr  → visas men påverkar inte förslagen
-  indikation ≥ 10 kundvagnar och ≥ 500 kr    → ±~50 %, påverkar förslagen till hälften
-  mätbart    ≥ 30 kundvagnar och ≥ 1 500 kr  → ±~30 %, påverkar fullt
-"Säkert bättre/sämre" = hela 90 %-intervallet ligger under/över övriga annonsers kr per kundvagn i samma säsong.
+Komplettera per rad med mal, malgrupp, kopvag och varde (kr). Saknade värden är okända.
+Kundvagnsindex visas som diagnostik. Bara jämförbara grupper får påverka urvalet.
 Index = idéns kr per kundvagn / övriga annonsers i samma säsong (under 1 = billigare).
 """
 from __future__ import annotations
@@ -39,7 +36,7 @@ UT = MAPP / "resultat.json"
 KOPPLING = HERE / "annonskoppling.json"
 SASONGER = json.loads((HERE / "sasonger.json").read_text(encoding="utf-8"))
 M = SASONGER["matbarhet"]
-FALT = ("kr", "vis", "klick", "kv", "kop", "portal", "v3", "tp", "vis_video")
+FALT = ("kr", "vis", "klick", "kv", "kop", "portal", "v3", "tp", "vis_video", "varde", "med_varde", "felmarkta")
 Z90 = 1.645
 
 
@@ -90,12 +87,15 @@ def derive(s: dict, tot: dict) -> dict:
     out["ctr_pct"] = round(100 * s["klick"] / s["vis"], 2) if s["vis"] else None
     out["kr_per_kv"] = round(s["kr"] / s["kv"], 1) if s["kv"] else None
     out["kop_totalt"] = s["kop"] + s["portal"]
+    out["forsaljning"] = s["varde"] if s["med_varde"] == s["annonser"] else None
+    out["roas"] = round(s["varde"] / s["kr"], 3) if out["forsaljning"] is not None and s["kr"] else None
+    out["kopstod"] = "mätbart" if out["kop_totalt"] >= 30 else "indikation" if out["kop_totalt"] >= 10 else "för lite"
     out["kr_per_kop"] = round(s["kr"] / out["kop_totalt"]) if out["kop_totalt"] else None
     out["stannar_pct"] = round(100 * s["v3"] / s["vis_video"], 1) if s["vis_video"] >= M["video_stannar_min_visningar"] else None
     out["tittar_klart_pct"] = round(100 * s["tp"] / s["v3"], 1) if s["vis_video"] >= M["video_stannar_min_visningar"] and s["v3"] else None
     out["matbarhet"] = niva(s)
     ovr_kr, ovr_kv = tot["kr"] - s["kr"], tot["kv"] - s["kv"]
-    if out["kr_per_kv"] and ovr_kv > 0:
+    if out["kr_per_kv"] and ovr_kv > 0 and ovr_kr > 0:
         ovr = ovr_kr / ovr_kv
         out["ovriga_kr_per_kv"] = round(ovr, 1)
         out["index"] = round(out["kr_per_kv"] / ovr, 2)
@@ -117,6 +117,10 @@ def aggregate(rows: list[dict], rs) -> tuple[dict, dict, dict]:
     for r in rows:
         r = dict(r)
         r["vis_video"] = float(r.get("vis") or 0) if r.get("format") == "video" else 0.0
+        r["med_varde"] = int(r.get("varde") is not None)
+        if not r["vis_video"]:
+            r["felmarkta"] = int(bool(r.get("v3") or r.get("tp")))
+            r["v3"] = r["tp"] = 0
         addera(tot, r)
         ide = idea_for(r.get("ad", ""), rs)
         addera(per.setdefault(ide, tom()) if ide else ej.setdefault(r.get("ad", "?"), tom()), r)
@@ -154,7 +158,24 @@ def berakna(hist: dict) -> dict:
         konto["sasonger"][sid] = derive(stot, stot | {"kr": stot["kr"] * 2, "kv": stot["kv"] * 2})
         for k, v in sper.items():
             ideer.setdefault(k, {"totalt": derive(v, tot), "sasonger": {}})["sasonger"][sid] = derive(v, stot)
+    groups = {}
+    for season, rows in per_sasong_rader.items():
+        by_key = {}
+        for row in rows:
+            key = tuple(row.get(k) for k in ("mal", "malgrupp", "kopvag", "format"))
+            if all(key):
+                by_key.setdefault(key, []).append(row)
+        groups[season] = []
+        for (goal, audience, route, fmt), batch in by_key.items():
+            total, by_idea, _ = aggregate(batch, rs)
+            for idea, metrics in by_idea.items():
+                rest = {k: v - metrics[k] for k, v in total.items()}
+                if rest["kr"] <= 0 or metrics["kr"] <= 0:
+                    continue
+                groups[season].append(dict(ide=idea, mal=goal, malgrupp=audience, kopvag=route, format=fmt,
+                                           egen=derive(metrics, total), andra=derive(rest, total)))
     data = {
+        "grupper": groups,
         "hamtad": dt.date.today().isoformat(),
         "perioder": {k: f"{h['fran']}–{h['till']}" for k, h in sorted(hist.items())},
         "konto": konto,
@@ -184,13 +205,18 @@ def kort_rad(r: dict | None, etikett: str = "") -> str:
     """T.ex. 'Deadline: 58 kr/kundvagn (50–70) · index 0,93 · mätbart · säkert bättre · 68 annonser · 65 481 kr'."""
     if not r:
         return "inga annonsresultat än"
-    delar = []
+    delar = [f"{r['kop_totalt']:g} köp ({r.get('kopstod', 'okänt')} stöd)"]
+    if r.get("kr_per_kop") is not None:
+        delar.append(f"{r['kr_per_kop']:g} kr/köp")
+    delar.append(f"{r['roas']:g} kr försäljning per annonskrona" if r.get("roas") is not None else "försäljningsvärde saknas")
+    if r.get("felmarkta"):
+        delar.append(f"{int(r['felmarkta'])} rader med osäkert videoformat uteslutna ur tittarmått")
     if r.get("kr_per_kv"):
         iv = r.get("intervall_kr_per_kv")
         delar.append(f"{r['kr_per_kv']:.0f} kr/kundvagn" + (f" ({iv[0]}–{iv[1]})" if iv else ""))
     if r.get("index") is not None:
         delar.append(f"index {r['index']:.2f}".replace(".", ","))
-    delar.append(r.get("matbarhet", ""))
+    delar.append("kundvagnsunderlag " + r.get("matbarhet", ""))
     if r.get("slutsats"):
         delar.append(r["slutsats"])
     if r.get("stannar_pct"):
@@ -200,12 +226,39 @@ def kort_rad(r: dict | None, etikett: str = "") -> str:
 
 
 def faktor(r: dict | None) -> float:
-    """Hur mycket resultaten lyfter eller sänker en idé i förslagen (1 = neutral). För lite data påverkar inte."""
-    if not r or r.get("index") is None or r.get("matbarhet") == "för lite":
+    """Compare only matched cohorts. Shrink uncertain differences towards neutral."""
+    if not r or "andra" not in r:
         return 1.0
-    vikt = M["matbart"]["vikt"] if r["matbarhet"] == "mätbart" else M["indikation"]["vikt"]
-    full = max(0.6, min(1.6, (1 / r["index"]) ** 0.5))
-    return 1 + (full - 1) * vikt
+    a, b = r["egen"], r["andra"]
+    if min(a["kr"], b["kr"]) < 500:
+        return 1.0
+    goal = r["mal"]
+    if goal == "uppmärksamhet":
+        if min(a["vis_video"], b["vis_video"]) < M["video_stannar_min_visningar"]:
+            return 1.0
+        x, y = a["stannar_pct"], b["stannar_pct"]
+        n = min(a["v3"], b["v3"])
+    elif goal == "intresse":
+        x, y = (row["kv"] / row["vis"] if row["vis"] else None for row in (a, b))
+        n = min(a["kv"], b["kv"])
+    elif goal in ("köp", "försäljning"):
+        n = min(a["kop_totalt"], b["kop_totalt"])
+        if goal == "försäljning":
+            x, y = a["roas"], b["roas"]
+        else:
+            x, y = (row["kop_totalt"] / row["kr"] for row in (a, b))
+    else:
+        return 1.0
+    if n < 10 or not x or not y or min(x, y) < 0:
+        return 1.0
+    return 1 + max(-0.25, min(0.25, math.sqrt(x / y) - 1)) * min(1, n / 30)
+
+
+def vikt(data, ide, season, goal="köp", audience=None, route=None, fmt="video"):
+    for row in (data or {}).get("grupper", {}).get(season, []):
+        if (row["ide"], row["mal"], row["malgrupp"], row["kopvag"], row["format"]) == (ide, goal, audience, route, fmt):
+            return faktor(row)
+    return 1.0
 
 
 def rapport(data: dict, sasong: str | None) -> None:

@@ -16,9 +16,8 @@ from . import creative
 from .chat_collect import AUTO
 from .local import read, root, save, va
 
-SCHEMA = 9
+SCHEMA = 11
 MEASUREMENT_VERSION = 2
-STATUS = {"godkänd", "underkänd"}
 
 
 def inputs():
@@ -30,6 +29,7 @@ def inputs():
     paths.extend(sorted((work / "_annonser").glob("*/sida/bilder/*.jpg")))
     paths.extend(sorted(work.glob("*/versioner/v*/meta.json")))
     paths.extend(sorted(work.glob("*/versioner/v*/granskning.json")))
+    paths.extend(sorted(work.glob("*/versioner/v*/kalla/film.json")))
     paths.extend(sorted(work.glob("*/resultat/*.mp4")))
     paths.extend(sorted(work.glob("*/versioner/v*/*.mp4")))
     paths.extend(sorted((root() / "filmdrag").glob("*.json")))
@@ -243,7 +243,8 @@ def add_chats(path, archive, decisions, counts, docs, known, samples):
             counts["med_förbehåll"] += 1
 
 
-def film_history(files, index):
+def film_history(files, index, sections=None):
+    comments = []
     approved = dict(approved_files(index))
     counts = Counter()
     docs = []
@@ -265,9 +266,10 @@ def film_history(files, index):
         notes = g.get("kommentarer", [])
         own = [c["text"] for c in notes if c.get("av") == "Jonas" and c.get("text")]
         counts["kommentarer"] += len(own)
+        comments.extend((ref, c["text"], c.get("tid")) for c in notes if c.get("av") == "Jonas" and c.get("text"))
         status = g.get("status")
         source = ""
-        if status in STATUS and g.get("av", "Jonas") == "Jonas" and len(own) == len(notes):
+        if va.beslut(g) and g.get("status_kalla") != "verifierad chatt":
             source = "granskning.json"
             counts["direkta"] += 1
         elif (
@@ -280,6 +282,8 @@ def film_history(files, index):
             counts["filmregister"] += 1
         else:
             status = ""
+        if va.nollstalld(g):
+            decisions[ref] = None
         if status:
             counts[status] += 1
             decisions[ref] = int(status == "godkänd")
@@ -314,6 +318,12 @@ def film_history(files, index):
             )
         )
     add_chats(root() / "chattomdomen.json", archive, decisions, counts, docs, known, samples)
+    if sections is not None:
+        from .moments import learn
+
+        comments.extend((d["källa"], d["text"], None) for d in docs if d["källa_beslut"] == "chatt")
+        sections.extend(learn(archive, comments))
+        counts["ögonblick"] = len(sections)
     counts["uppmätta"] = len(samples)
     counts["projekt"] = len({row["film"] for row in samples})
     return dict(counts), docs, sorted(known), samples
@@ -416,7 +426,8 @@ def profile(refresh=False):
             pass
     ads, skipped = observations(paths)
     text, index = [p.read_text(encoding="utf-8-sig") if p.exists() else "" for p in paths[:2]]
-    films, feedback, known, samples = film_history(paths, index)
+    sections = []
+    films, feedback, known, samples = film_history(paths, index, sections)
     films["blindtest"] = film_test(samples)
     films["kreativ"] = creative.report(samples)
     films["vikt"] = film_weights(samples).round(6).tolist() if films["blindtest"]["aktiv"] else [0.0] * 5
@@ -431,6 +442,7 @@ def profile(refresh=False):
         exempel=examples + feedback,
         kända=known,
         mätningar=samples,
+        ögonblick=sections,
     )
     save(cache, result)
     return result

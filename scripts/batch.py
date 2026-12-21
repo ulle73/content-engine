@@ -83,7 +83,7 @@ def referenskandidater() -> tuple[list[dict], list[str]]:
 
 
 def planera(namn: str, antal: int, bestallning: str, fmt: str, n_ref: int | None, bolag: str,
-            langd: float | None = None) -> int:
+            langd: float | None = None, **market) -> int:
     import riktningar as rk  # läser idébanken + Meta-resultat
 
     bdir = BATCH / slug(namn)
@@ -92,7 +92,7 @@ def planera(namn: str, antal: int, bestallning: str, fmt: str, n_ref: int | None
     material = mat.index(tyst=True)
     refs, saknas = referenskandidater()
     n_ref = min(len(refs), antal // 2 if n_ref is None else n_ref)
-    ideer = rk.suggest(bestallning or "reklamfilm golfkuponger", bolag, n=antal - n_ref)
+    ideer = rk.suggest(bestallning or "reklamfilm golfkuponger", bolag, n=antal - n_ref, **market)
     filmer = []
     for r in refs[:n_ref]:
         filmer.append({"vag": "referens", "kalla": r["mapp"].relative_to(ROOT).as_posix(), "titel": f"Som {r['varumarke']}",
@@ -248,6 +248,9 @@ def main(argv=None) -> int:
     p.add_argument("--langd", type=float, help="filmernas längd i sekunder, t.ex. 10")
     p.add_argument("--referenser", type=int, help="hur många som utgår från referensfilmer (standard hälften)")
     p.add_argument("--bolag", default="golfkuponger")
+    p.add_argument("--mal", choices=["köp", "försäljning", "uppmärksamhet", "intresse"], default="köp")
+    p.add_argument("--malgrupp")
+    p.add_argument("--kopvag")
     for namn in ("status", "ark"):
         sub.add_parser(namn).add_argument("namn")
     g = sub.add_parser("godkann")
@@ -256,7 +259,7 @@ def main(argv=None) -> int:
     g.add_argument("--av", required=True, help="vem som godkände (Jonas)")
     a = ap.parse_args(argv)
     if a.cmd == "planera":
-        return planera(a.namn, a.antal, a.bestallning, a.format, a.referenser, a.bolag, a.langd)
+        return planera(a.namn, a.antal, a.bestallning, a.format, a.referenser, a.bolag, a.langd, goal=a.mal, audience=a.malgrupp, route=a.kopvag)
     if a.cmd == "status":
         return status(a.namn)
     if a.cmd == "ark":

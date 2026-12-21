@@ -87,7 +87,7 @@ def parser():
 
 
 def plan(brief):
-    from engine.atelje import history, taste
+    from engine.atelje import history, moments, taste
 
     prior = history.profile()
     picked = taste.selections("effekt")
@@ -98,6 +98,7 @@ def plan(brief):
         video = taste.explain(taste.learn(conn, data=prior, video=True))
     result = {
         "smak": profile,
+        "ögonblick": moments.match(prior.get("ögonblick", []), brief),
         "filmsmak_preliminär": video,
         "kreativ_filmsmak": prior["filmer"]["kreativ"],
         "tolkning": "Svaga samband för rangordning, inte instruktioner för utformning eller ljudnivå. Prioritera konkreta omdömen.",
@@ -125,6 +126,12 @@ def plan(brief):
             "effekt": "en verklig tagning, träff, kamera, friläggning och separat ljud",
         },
     }
+    from engine.atelje.photo_search import search
+    if brief:
+        try:
+            result["banbilder"] = search(brief, "4:5" if "4:5" in brief else "9:16")
+        except (ValueError, OSError, KeyError) as exc:
+            result["bildsökning_saknas"] = type(exc).__name__
     cache = local.root() / "klubbar.json"
     if cache.exists():
         found = local.read(cache)["clubs"]

@@ -71,6 +71,7 @@ def home(request, kind="lokal", key=None):
     if kind not in jobs.PAGES:
         raise Http404
     all_jobs = jobs.listing()
+    prior = history.profile() if kind == "smak" else None
     ctx = dict(
         kind=kind,
         job=job,
@@ -78,7 +79,8 @@ def home(request, kind="lokal", key=None):
         title=jobs.PAGES[kind],
         history=[j for j in all_jobs if j["kind"] == kind],
         stats=taste.stats(),
-        learned=history.summary(history.profile()) if kind == "smak" else None,
+        learned=history.summary(prior) if prior else None,
+        moments=prior.get("ögonblick", []) if prior else [],
         collection=chat_collect.status() if kind == "smak" else None,
         stories={k: v for k, v in art.STORIES.items() if k != "lokal"},
         metrics=metrics(all_jobs),

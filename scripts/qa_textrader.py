@@ -33,8 +33,9 @@ def luft(ovan, under):
     overst = np.where(under.any(0), np.where(under, rader, 10**6).min(0), 10**6)
     # sprid i sidled: raden ovanför "når" ±SIDLED px
     ned = np.full(w, -10**6)
-    for d in range(-SIDLED, SIDLED + 1):
-        ned = np.maximum(ned, np.roll(nederst, d))
+    padded = np.pad(nederst, SIDLED, constant_values=-10**6)
+    for d in range(2 * SIDLED + 1):
+        ned = np.maximum(ned, padded[d:d+w])
     gap = overst - ned
     ok = (ned > -10**6) & (overst < 10**6)
     if not ok.any():

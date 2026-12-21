@@ -18,7 +18,10 @@ import sys
 from pathlib import Path
 
 ROT = Path(__file__).resolve().parents[2]
-WORK = ROT / "work"
+sys.path.insert(0, str(ROT))
+from engine import versionsarkiv as va  # noqa: E402
+
+WORK = va.WORK
 UT = ROT / "library" / ".omdomen.json"
 KALLOR = ("film*.json", "*.mjs", "*.js", "*.py", "*.html", "*.sh", "MANUS.md", "README.md", "src/*.js", "src/*.html")
 MAX_BYTES = 400_000
@@ -43,7 +46,10 @@ def filmstatus() -> dict[str, str]:
                 status[m[1]] = ny if ny != "väntar" or m[1] not in status else status[m[1]]
     for g in sorted(WORK.glob("*/versioner/v*/granskning.json")):
         try:
-            s = json.loads(g.read_text(encoding="utf-8")).get("status")
+            review = json.loads(g.read_text(encoding="utf-8"))
+            s = va.beslut(review)
+            if va.nollstalld(review):
+                status[g.parents[2].name] = "väntar"
         except (OSError, ValueError):
             continue
         if s in {"godkänd", "underkänd"}:
@@ -84,7 +90,15 @@ def bygg() -> dict:
     ut: dict[str, dict] = {}
     for film in sorted(p for p in WORK.iterdir() if p.is_dir() and not p.name.startswith(("_", "."))):
         s = status.get(film.name, "väntar")
-        for iid in anvanda(film, items):
+        versions = sorted(film.glob("versioner/v*/granskning.json"), key=lambda p: int(p.parent.name[1:]) if p.parent.name[1:].isdigit() else -1)
+        source = film
+        for review in reversed(versions):
+            record = json.loads(review.read_text(encoding="utf-8"))
+            if va.beslut(record) or va.nollstalld(record):
+                source = review.parent / "kalla"
+                s = va.beslut(record) or "väntar"
+                break
+        for iid in anvanda(source, items):
             o = ut.setdefault(iid, {"godkand": [], "underkand": [], "vantar": []})
             o[{"godkänd": "godkand", "underkänd": "underkand"}.get(s, "vantar")].append(film.name)
     UT.write_text(json.dumps(ut, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")

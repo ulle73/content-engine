@@ -347,6 +347,8 @@ def main(argv=None) -> int:
     ap.add_argument("--godkann", action="store_true", help="markera storyboarden som godkänd (bara efter beställarens ja)")
     ap.add_argument("--av", default="Jonas", help="vem som godkände (med --godkann)")
     ap.add_argument("--fran-rea", type=Path, help="gör ett storyboard-utkast av en rea-video-nedbrytning (mappen med breakdown.json)")
+    ap.add_argument("--provfilm", type=Path, help="egen tidslinje för rörelseprovet")
+    ap.add_argument("--provljud", type=Path, help="egen ljudmix från tidslinjens början")
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
 
@@ -375,6 +377,17 @@ def main(argv=None) -> int:
         src.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"storyboarden godkänd: {stamp} ({src})")
         board = data[key] if key else data
+
+    if not a.fran_rea and not any(p[1] == "fel" for p in problems):
+        from engine.atelje.motion_preview import prepare
+        try:
+            preview = prepare(folder, board, bool(board.get("godkand")), a.provfilm, a.provljud)
+            if a.provfilm and (not preview or not preview.get("fil")):
+                return 1
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            print(f"Rörelseprov saknas · {exc}")
+            if a.provfilm:
+                return 1
 
     fmt = board.get("format") or "9:16"
     scener = board.get("scener") or []

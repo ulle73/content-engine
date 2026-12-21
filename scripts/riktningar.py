@@ -63,10 +63,12 @@ def recently_used(idea: dict, days: int = 60) -> bool:
 
 
 def thumbs_down(idea: dict) -> bool:
-    return any(o.get("betyg") == "👎" for o in (idea.get("ide") or {}).get("omdome", []))
+    return any(o.get("betyg") == "👎" and o.get("av") == "Jonas"
+               and (o.get("typ") == "idé" or "idén är" in o.get("kommentar", "").lower())
+               for o in (idea.get("ide") or {}).get("omdome", []))
 
 
-def suggest(query: str, company: str, n: int = 3) -> list[dict]:
+def suggest(query: str, company: str, n: int = 3, *, goal="köp", audience=None, route=None, fmt="video") -> list[dict]:
     """n idéer i olika genrer: bäst matchning först, nyligen använda och 👎 längre ner, minst en oprövad (bredd)."""
     from find import score, tokens  # library/tools/find.py
 
@@ -83,7 +85,7 @@ def suggest(query: str, company: str, n: int = 3) -> list[dict]:
         if thumbs_down(idea):
             s *= 0.6
         # publikens resultat i Meta, helst i nuvarande säsong: bättre än övriga lyfter, sämre sänker, för lite data = neutralt
-        s *= res.faktor(res.for_idea(resdata, idea["id"], sasong)[0])
+        s *= res.vikt(resdata, idea["id"], sasong, goal, audience, route, fmt)
         ranked.append((s, idea))
     ranked.sort(key=lambda x: -x[0])
     picked, genres = [], set()
@@ -103,8 +105,8 @@ def suggest(query: str, company: str, n: int = 3) -> list[dict]:
     return picked
 
 
-def draft(folder: Path, query: str, company: str) -> Path:
-    ideas = suggest(query, company)
+def draft(folder: Path, query: str, company: str, **market) -> Path:
+    ideas = suggest(query, company, **market)
     out = {"titel": query, "bestallning": query, "format": "9:16", "riktningar": [], "gemensamt_material": []}
     for letter, idea in zip("ABC", ideas):
         d = idea["ide"]
@@ -230,13 +232,16 @@ def main(argv=None) -> int:
     ap.add_argument("mapp")
     ap.add_argument("--forslag", help="beställningen i ord – väljer tre idéer i olika genrer och skriver ett utkast")
     ap.add_argument("--bolag", default="golfkuponger")
+    ap.add_argument("--mal", choices=["köp", "försäljning", "uppmärksamhet", "intresse"], default="köp")
+    ap.add_argument("--malgrupp")
+    ap.add_argument("--kopvag")
     ap.add_argument("--ut", type=Path)
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
     folder = Path(a.mapp).resolve()
     folder.mkdir(parents=True, exist_ok=True)
     if a.forslag:
-        draft(folder, a.forslag, a.bolag)
+        draft(folder, a.forslag, a.bolag, goal=a.mal, audience=a.malgrupp, route=a.kopvag)
         return 0
     src = folder / "riktningar.json"
     if not src.exists():

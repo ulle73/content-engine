@@ -13,11 +13,11 @@ from pathlib import Path
 
 from pydantic import BaseModel, Field
 
-from . import filmprov
+from . import filmprov, versionsarkiv
 
 ROT = Path(__file__).resolve().parents[1]
 SMAK = ROT / "library" / "smak" / "jonas.md"
-VERSION = "film-granskare/3"
+VERSION = "film-granskare/4"
 
 
 class FilmGranskning(BaseModel):
@@ -74,10 +74,7 @@ def _tidigare(vmapp, meta):
                 return False
 
         texts = [k["text"] for k in comments if k.get("av") == "Jonas" and kanda(k.get("datum"))]
-        status = None
-        if (kanda(g.get("status_datum")) and g.get("status") in {"godkänd", "underkänd"}
-                and g.get("av", "Jonas") == "Jonas" and all(c.get("av") == "Jonas" for c in comments)):
-            status = g["status"]
+        status = versionsarkiv.beslut(g) if kanda(g.get("status_datum")) else None
         if texts or status:
             rows.append({"version": path.name, "status": status, "kommentarer": texts[-8:]})
     return sorted(rows, key=lambda row: int(row["version"][1:]))[-6:]
@@ -270,7 +267,7 @@ def _granska(vmapp: Path) -> dict:
 
 
 def _profil(vmapp, files, rows):
-    from .atelje import creative, film_features, history
+    from .atelje import creative, film_features, history, moments
     from . import versionsarkiv as va
 
     scores = {}
@@ -287,7 +284,23 @@ def _profil(vmapp, files, rows):
         scores[key] = film_features.load(key)
     if any("kreativ" not in row for row in rows):
         return {"prognos": "osäker", "fel": "Saknar format"}
-    return creative.forecast(history.profile()["mätningar"], vmapp.parent.parent.name, scores, scores.values())
+    prior = history.profile()
+    project = vmapp.parent.parent.name
+    result = creative.forecast(prior["mätningar"], project, scores, scores.values())
+    board = _json(vmapp / "kalla/film.json").get("storyboard")
+    examples = [{k: v for k, v in row.items() if k != "kommentar"}
+                for row in prior.get("ögonblick", []) if not any(f["sha256"] in scores for f in row["filer"])]
+    risk = moments.select(board, examples, exclude=project)
+    if risk and risk["tidigare"]["projekt"]:
+        result["ögonblick"] = risk
+    elif not board:
+        # Without a frozen board, use only observations made in the blind pass.
+        descriptions = " ".join(str(r["kreativ"].get(k, "")) for r in rows
+                                for k in ("krok", "trovardighet", "berattelse"))
+        near = moments.match(examples, descriptions, exclude=project)
+        if near["projekt"]:
+            result["ögonblick"] = dict(scen="utan tidsmarkering", tidigare=near)
+    return result
 
 
 def granska(vmapp: Path) -> dict:
@@ -325,6 +338,10 @@ def rad(data: dict | None) -> str:
     if profile := data.get("filmprofil"):
         detail = ", ".join(profile.get("bidrag", [])) or profile.get("fel", "för lite stöd")
         lines.append(f"Preliminär smakprognos {profile['prognos']} · {detail}")
+        if risk := profile.get("ögonblick"):
+            for row in risk["tidigare"]["exempel"] + risk["tidigare"]["alternativ"]:
+                lines.append(f"Scen {risk['scen']} · {row['källa']} {row['start']} s · "
+                             f"{'behåll' if row['bedömning'] > 0 else 'granska'} {', '.join(row['drag'])}")
     lines.extend("Återkommer · " + x for x in data.get("upprepade_fel", []))
     for r in data.get("rattningar", []):
         lines.append("  • " + (r["tid"] + " s · " if r.get("tid") else "") + r["fix"])

@@ -82,6 +82,9 @@ def classify(text):
         ):
             return "negativ", "Helhet"
     topics = [name for name, pattern in TOPICS.items() if re.search(pattern, text, re.I)]
+    from .moments import TIME, polarity, tags
+    if TIME.search(text) and tags(text) and polarity(text):
+        return "detalj", ", ".join(topics) or "Tidsatt kommentar"
     if not (
         ISSUE.search(text) or (topics and re.search(r"\b(?:inte|borde|istället|ska|bör|måste|ta|mer|visa|vill)\b", t))
     ) or not (

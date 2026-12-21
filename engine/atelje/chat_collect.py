@@ -338,7 +338,34 @@ def review_stamp():
     return digest.hexdigest()
 
 
-def collect(home=None, enable=False):
+def sync_explicit(rows):
+    """Only direct, unqualified responses to one locked delivery can change the archive."""
+    from .history import checked_refs
+
+    for row in rows:
+        if not row.get("leveransrad") or len(row.get("versioner", {})) != 1:
+            continue
+        match = re.fullmatch(r"(?:filmen är )?(godkänd|underkänd)[.! ]*", row.get("citat", "").casefold())
+        if not match or row.get("typ") != ("positiv" if match[1] == "godkänd" else "negativ"):
+            continue
+        ref = next(iter(row["versioner"]))
+        if not re.fullmatch(r"[\w-]+/v\d{2,}", ref):
+            continue
+        project, version = ref.split("/")
+        try:
+            v = va.version(project, version)
+            g = v["granskning"]
+            if g.get("status", "utkast") != "utkast" or g.get("status_datum"):
+                continue
+            if timestamp(row["tid"]) < timestamp(v["datum"]):
+                continue
+            checked_refs(row, {ref: (Path(v["mapp"]), v["filer"])}, set())
+        except (va.ArkivFel, ValueError, OSError, TypeError, KeyError):
+            continue
+        va.satt_status(project, version, match[1], av="Jonas", kalla="verifierad chatt")
+
+
+def collect(home=None, enable=False, sync=False):
     state_path = root() / STATE
     now = datetime.now(timezone.utc).isoformat()
     if not state_path.exists():
@@ -377,7 +404,17 @@ def collect(home=None, enable=False):
     if len(rows) != state.get("trained", 0) or stamp != state.get("review_stamp"):
         from .history import profile
 
+        if sync:
+            sync_explicit(rows[state.get("trained", 0):])
+            stamp = review_stamp()
         profile()
+        # The local collector also notices decisions written outside the browser.
+        if sync and va.WORK.resolve() == (va.REPO / "work").resolve() and home is None:
+            from library.tools import omdomen
+            from scripts import fardigt
+
+            omdomen.bygg()
+            fardigt.synka(tyst=True)
         state["review_stamp"] = stamp
         state["trained"] = len(rows)
         state["trained_at"] = now
