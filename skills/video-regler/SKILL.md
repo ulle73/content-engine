@@ -39,6 +39,7 @@ Hela filmen på en bild innan något renderas (Jonas 2026-11-26).
 | När | Vad | Var |
 |---|---|---|
 | Storyboard | läsregeln per text, säkra zoner, tidslinjen | `scripts/storyboard.py` |
+| Storyboard | **främlingstestet:** en AI som inte vet något om filmen ser bara öppningen. Underkänt → byt idé eller bild i öppningen, putsa inte | `engine/framlingstest.py` → `out/storyboard/framlingstest.json` |
 | Bygge (make.sh-filmer) | samma i DOM:en + ljudnivå | `work/_verktyg/qa.mjs` → `out/QA.md` |
 | **Varje sparad version, alla renderare** | spelbarhet, -14 LUFS, säkra zoner ur `safezones.js`, kontrast, nästan-centrerad text, krockar, läsregeln mätt på bildrutorna, ryck och stillastående partier | `scripts/qa_video.py` → `versioner/vNN/qa/` |
 | **Varje sparad version** | genvägen i `REKLAMMATERIAL/08 Färdigt` uppdateras | `scripts/fardigt.py` |
@@ -47,7 +48,7 @@ Hela filmen på en bild innan något renderas (Jonas 2026-11-26).
 Spara varje version med `python scripts/versioner.py spara <film> <mp4> -m "vad som ändrats" --av Claude`
 (`make.sh` gör det själv). Läs QA och AI-granskningen innan Jonas ser filmen: rätta fel, och visa inte en version som
 granskaren tror underkänns utan att säga varför du ändå visar den. Säg alltid vad som **inte** är kontrollerat
-(t.ex. att ingen människa har lyssnat).
+(t.ex. att ingen människa har lyssnat). Står samma fel kvar efter två försök: byt metod i stället för att putsa en tredje gång.
 
 ## 4. När Jonas tycker något
 
