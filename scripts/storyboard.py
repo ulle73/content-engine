@@ -4,6 +4,8 @@
 Varje scen är ett numrerat kort med bild och fälten Tid · I bild · Rörelse · Blir (hur scenen går över i nästa) ·
 Ljud · Text. Överst: filmens idé, regler och valda tekniker. Arket kontrollerar läsregeln per text och att tidslinjen
 hänger ihop, och ritar plattformens osäkra zoner på varje bild (värdena läses ur edit-renderer/src/safezones.js).
+Främlingstestet (engine/framlingstest.py) visar öppningen för en AI som inte vet något om filmen och skriver svaret på
+arket. Det körs om bara när öppningen eller målet ändrats och stängs av med GK_AI_GRANSKNING=0.
 
   python scripts/storyboard.py work/<film>                     # film.json → "storyboard" → out/storyboard.png
   python scripts/storyboard.py work/<film> --stillbilder       # renderar stillbilder via filmens render.mjs först
@@ -292,7 +294,7 @@ dt{{color:var(--soft);font-size:12.5px;padding-top:1px}}dd{{margin:0}}dd.blir{{f
 dd.txt{{font-weight:600}}dd.poang{{color:var(--clay);font-weight:600}}mark{{background:var(--gold);color:#fff;padding:0 3px}}
 .read{{display:block;font-weight:400;font-size:12px;margin-top:2px}}.read.ok{{color:var(--green)}}.read.bad{{color:#d62828;font-weight:700}}
 .warn{{margin:8px 0 0;padding:0;list-style:none;font-size:12.5px}}.warn li.fel,.general li.fel{{color:#d62828;font-weight:650}}.warn li.varning,.general li.varning{{color:#a16207}}
-.general{{margin:0 0 16px;padding:0;list-style:none}}
+.general li.ok{{color:var(--green)}}.general{{margin:0 0 16px;padding:0;list-style:none}}
 .meta ul.mat li::before{{content:""}}.mat li.saknas{{color:#b42318;font-weight:650}}.mat li.finns{{color:var(--green)}}
 .blender{{padding:10px 12px;border-left:4px solid var(--soft);background:#eeeae0;font-size:14px}}.blender.ja{{border-color:var(--green)}}.blender.delvis{{border-color:var(--gold)}}
 footer{{margin-top:26px;padding-top:12px;border-top:1px solid var(--rule);color:var(--soft);font-size:14px;display:flex;justify-content:space-between;gap:24px}}
@@ -305,6 +307,15 @@ b.bad{{color:#d62828}}b.ok{{color:var(--green)}}
 <main class="shots">{''.join(cards)}</main>
 <footer><span>Röda band = plattformens osäkra zoner ({esc(fmt)}). Läsregeln: max(5/6 s, tecken/12) + 0,9 s.</span><span>{status}</span></footer>
 </body></html>'''
+
+
+def framlingen(board: dict, bilder: list[Path | None], cache: Path):
+    """Förstår en ny tittare öppningen? Råder, spärrar aldrig."""
+    from engine import framlingstest
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import versioner  # noqa: F401 – läser in samma lokala .env som när en version sparas
+
+    return framlingstest.rad(framlingstest.testa(board, bilder, cache))
 
 
 def find_chrome() -> Path:
@@ -401,7 +412,7 @@ def main(argv=None) -> int:
 
     if a.stillbilder:
         render_stills(folder, [still_time(s) for s in scener])
-    frames: list[str | None] = []
+    bilder: list[Path | None] = []
     for n, s in enumerate(scener, 1):
         img = None
         if s.get("bild") and (folder / s["bild"]).exists():
@@ -412,7 +423,10 @@ def main(argv=None) -> int:
             dest = work / f"scen-{n:02d}.jpg"
             if frame_from_video(a.fran_video.resolve(), still_time(s), dest):
                 img = dest
-        frames.append(img.as_uri() if img else None)
+        bilder.append(img)
+    frames = [b.as_uri() if b else None for b in bilder]
+    if scener and not board.get("referensutkast"):
+        problems.append(framlingen(board, bilder, work / "framlingstest.json"))
 
     zones = safe_zones(fmt)
     page = work / "storyboard.html"

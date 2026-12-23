@@ -62,6 +62,19 @@ aldrig `breakdown.json` eller `report.md`. Fullständig dokumentation: `work/_ve
 **Använd inte** rea-videos återskapningsdel (`remake`, `remake-run`, capsule-cinema, ChatCut): den kostar och kopierar
 referensen. Inte heller `reverse-any-video` (HyperFrames Pro, bildruta-för-bildruta-kopia).
 
+### Flera filmer i samma stil
+
+En film ger en kopia, flera filmer ger en stil. Vill Jonas ha "stilen" från flera filmer (3–20, t.ex. ur
+`REKLAMMATERIAL/06 Inspiration`): bryt ner var och en som ovan och jämför dem.
+
+```bash
+.venv/Scripts/python.exe scripts/stil.py <namn> work/references/<slug1> work/references/<slug2> ...
+```
+→ `work/references/_stilar/<namn>/matt.md` (vad som återkommer och vad som bara finns i en film) och `ark.jpg`. Titta på
+arket och skriv 5–9 regler i `STIL.md` i samma mapp: hur det ser ut, hur det rör sig och varför det fungerar på
+tittaren. Varje regel ska gå att underkänna genom att titta ("rubriken är fem gånger brödtexten", inte "känns
+premium"). Reglerna gäller bara filmer i den stilen: lägg dem i storyboardens `"regler"`, aldrig i en skill.
+
 ## 4. Referensens storyboard
 
 ```bash
@@ -74,6 +87,8 @@ ljudgreppen och vilka tekniker vi tar.
 
 ## 5. Vår version
 
+0. **Ta bort-testet:** tänk bort varje steg i referensen. Vad förlorar tittaren? Är svaret "inget" är steget
+   dekoration och följer inte med till vår version.
 1. Spara greppen i teknikbanken (`skills/teknik` B, en post per distinkt teknik, referenslänken som bevis).
 2. Starta filmen i `work/<ny-film>/` (ny mapp eller `../_verktyg/ny-film.sh` från närmaste egna film) och kopiera
    referensens storyboard in som `"storyboard"` i `film.json`. Ta bort `"referensutkast"` och skriv om **varje scen**:
