@@ -18,7 +18,11 @@ import httpx
 from django.conf import settings
 from openai import OpenAI
 
-from .creative_budget import SEEDANCE_25_PRICE_SOURCE, SEEDANCE_25_USD_PER_SECOND, cost_ceiling
+from .creative_budget import (
+    SEEDANCE_25_LEGACY_PRICE_SOURCE,
+    SEEDANCE_25_LEGACY_USD_PER_SECOND,
+    cost_ceiling,
+)
 from .creative_core import ReferenceRole
 from .creative_director import HIGGSFIELD_SAFE_PROMPT_CHARS
 from .media_references import reference_asset
@@ -337,6 +341,30 @@ def _cost_ceiling():
         raise MediaError(str(exc)) from exc
 
 
+# Higgsfield's wording since 2026-12, e.g. "Standard self-serve rates in USD per video second: 480p: $0.1177;
+# 720p: $0.2647; 1080p: $0.6518. Total price = selected rate × output duration in seconds."
+# Matched in full: any other wording still fails closed.
+SEEDANCE_25_RATE_TABLE = re.compile(
+    r"Standard self-serve rates in USD per video second: "
+    r"(?P<rates>(?:[0-9]{3,4}p: \$[0-9]{1,3}\.[0-9]{1,6}; )*[0-9]{3,4}p: \$[0-9]{1,3}\.[0-9]{1,6})\. "
+    r"Total price = selected rate (?:×|x|\*) output duration in seconds\."
+)
+
+
+def _seedance25_rate_table(description):
+    """The per-resolution USD rates in Higgsfield's self-serve wording, or None for any other text."""
+    match = SEEDANCE_25_RATE_TABLE.fullmatch(" ".join(description.split()))
+    if not match:
+        return None
+    rates = {}
+    for item in match.group("rates").split("; "):
+        resolution, rate = item.split(": $")
+        if resolution in rates:
+            return None
+        rates[resolution] = Decimal(rate)
+    return rates
+
+
 def _seedance25_description_estimate(model, body, estimate):
     """Convert Higgsfield's current descriptive price response into a conservative reviewed ceiling."""
     if not model.startswith("bytedance/seedance-2.5/"):
@@ -345,13 +373,14 @@ def _seedance25_description_estimate(model, body, estimate):
         return None
     description = estimate.get("pricing_description")
     normalized_description = " ".join(description.split()).lower() if isinstance(description, str) else ""
+    live_rates = _seedance25_rate_table(description) if isinstance(description, str) else None
     legacy_verified = bool(normalized_description) and all(
         marker in normalized_description for marker in SEEDANCE_25_PRICING_MARKERS
     )
     token_formula_verified = bool(normalized_description) and all(
         marker in normalized_description for marker in SEEDANCE_25_TOKEN_PRICING_MARKERS
     )
-    if not (legacy_verified or token_formula_verified):
+    if not (live_rates or legacy_verified or token_formula_verified):
         raise MediaError(
             "Higgsfields Seedance 2.5-prissättning har ändrats. "
             "Prisregeln måste verifieras innan någon generation kan startas."
@@ -362,12 +391,20 @@ def _seedance25_description_estimate(model, body, estimate):
         raise MediaError("Videons längd kunde inte prissättas säkert. Ingen generation startades.") from exc
 
     resolution = str(body.get("resolution") or "720p")
-    per_second = SEEDANCE_25_USD_PER_SECOND.get(resolution)
-    if per_second is None:
+    if live_rates:
+        # The account's own rate for this resolution, as Higgsfield states it in this estimate.
+        per_second = live_rates.get(resolution)
+        basis = "account_estimate_self_serve_rate"
+        source = "higgsfield-account-estimate-live"
+    else:
+        per_second = SEEDANCE_25_LEGACY_USD_PER_SECOND.get(resolution)
+        basis = "account_estimate_description_resolution_rate"
+        source = SEEDANCE_25_LEGACY_PRICE_SOURCE
+    if per_second is None or per_second <= 0:
         raise MediaError(
             "Seedance 2.5-upplösningen saknar verifierad prisregel. Ingen generation startades."
         )
-    price = (duration * per_second).quantize(Decimal("0.0001"))
+    price = (duration * per_second).quantize(Decimal("0.0001"), rounding=ROUND_CEILING)
     if price > _cost_ceiling():
         raise MediaError(
             "Videons konservativa maxkostnad överskrider serverns kostnadsgräns. "
@@ -376,8 +413,8 @@ def _seedance25_description_estimate(model, body, estimate):
     return {
         "estimate": {
             "usd": str(price),
-            "basis": "account_estimate_description_resolution_rate",
-            "pricing_source": SEEDANCE_25_PRICE_SOURCE,
+            "basis": basis,
+            "pricing_source": source,
             "duration_seconds": str(int(duration)),
             "resolution": resolution,
             "usd_per_second": str(per_second),

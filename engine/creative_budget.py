@@ -2,8 +2,16 @@
 import os
 from decimal import Decimal, InvalidOperation
 
-SEEDANCE_25_PRICE_SOURCE = "higgsfield-account-estimate-2026-09-29"
+# Higgsfield's "Standard self-serve rates" for Seedance 2.5, read from the account estimate 2026-12-09.
+SEEDANCE_25_PRICE_SOURCE = "higgsfield-account-estimate-2026-12-09"
 SEEDANCE_25_USD_PER_SECOND = {
+    "480p": Decimal("0.1177"),
+    "720p": Decimal("0.2647"),
+    "1080p": Decimal("0.6518"),
+}
+# The older token-priced wording (2026-09-29). Only used when Higgsfield still answers with that text.
+SEEDANCE_25_LEGACY_PRICE_SOURCE = "higgsfield-account-estimate-2026-09-29"
+SEEDANCE_25_LEGACY_USD_PER_SECOND = {
     "480p": Decimal("0.2056"),
     "720p": Decimal("0.4622"),
     "1080p": Decimal("1.1372"),

@@ -430,7 +430,8 @@ class AssistantTests(TestCase):
         self.assertNotIn("compiled", plan.spec)
         review = plan.spec["review"]
         self.assertEqual(review["count"], 3)
-        self.assertEqual(review["total_usd"], "3.0840")
+        # Three 5 s transitions; Auto picks 720p now that it fits the $2 ceiling (0.2647 USD/s, 2026-12-09).
+        self.assertEqual(review["total_usd"], "3.9705")
         self.assertEqual(len(review["assets"]), 4)
         self.assertTrue(review["assets"][0]["warnings"])
         self.assertTrue(any("olika proportioner" in warning for warning in review["warnings"]))
@@ -449,8 +450,8 @@ class AssistantTests(TestCase):
         self.assertEqual(project.clips.count(), 3)
 
     def test_max_cost_covers_all_transitions_and_blocks_changed_quote(self):
-        plan = self.scroll_plan(max_cost_usd="3.10")
-        with patch("engine.media_providers.estimate_video", return_value=("test", {}, {"estimate": {"usd": "1.20"}})):
+        plan = self.scroll_plan(max_cost_usd="4.00")
+        with patch("engine.media_providers.estimate_video", return_value=("test", {}, {"estimate": {"usd": "1.40"}})):
             response = self.action(plan)
         self.assertEqual(response.status_code, 200, response.content)
         self.assertTrue(response.json()["turns"][-1]["plan"]["budget"]["over_budget"])
